@@ -8,14 +8,9 @@ import {
   LinkedInIcon,
 } from "@/components/SocialIcons";
 import { buildGmailComposeHref, profileConfig } from "@/data/profile";
-import type { ProjectCategory } from "@/data/projects";
 import { HeroDeskScene } from "./HeroDeskScene";
 
-interface HeroSectionProps {
-  onSelectProjectFilter?: (category: ProjectCategory | "All") => void;
-}
-
-export function HeroSection({ onSelectProjectFilter }: HeroSectionProps) {
+export function HeroSection() {
   const statusLabel =
     profileConfig.availability.labels[profileConfig.availability.mode];
 
@@ -23,11 +18,11 @@ export function HeroSection({ onSelectProjectFilter }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="border-b-2 border-[var(--border-soft)] pt-4 pb-14 sm:pt-8 sm:pb-20"
+      className="border-b-2 border-[var(--border-soft)] pt-4 pb-14 sm:pt-6 sm:pb-18"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Top Centerpiece: Floating Hand-Drawn Desk Illustration */}
-        <HeroDeskScene onSelectProjectFilter={onSelectProjectFilter} />
+        {/* Top Centerpiece: Floating Hand-Drawn Interactive Workdesk */}
+        <HeroDeskScene />
 
         {/* Centered High-Contrast Social Row directly under Desk (>= 44x44 tap targets) */}
         <div

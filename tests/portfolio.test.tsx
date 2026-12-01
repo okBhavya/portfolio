@@ -38,7 +38,13 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(projects.find((p) => p.id === "planpilot")).toBeUndefined();
     expect(projects.find((p) => p.id === "internship-hunter")).toBeUndefined();
     expect(projects.find((p) => p.id === "distributed-task-queue")).toBeUndefined();
-    expect(experiences).toHaveLength(5);
+    expect(experiences).toHaveLength(6);
+    expect(experiences.find((e) => e.id === "vitalize")?.kind).toBe("internship");
+    expect(screen.getByText("Interactive Workdesk")).toBeInTheDocument();
+    expect(screen.getByAltText("BITS Pilani logo")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/intelligent systems, explore ideas/i)
+    ).not.toBeInTheDocument();
     expect(screen.queryByText("Behavioural cohorts")).not.toBeInTheDocument();
     expect(screen.queryByText(/Areas I gravitate toward/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Not a corporate CV/i)).not.toBeInTheDocument();
@@ -72,28 +78,38 @@ describe("Bhavya Gupta Portfolio", () => {
     ).toBeInTheDocument();
   });
 
-  it("toggles Day and Night desk lamp theme", () => {
+  it("toggles Day and Night theme via desk window portal (no top navbar theme button)", () => {
     renderApp();
-    const toggle = screen.getByRole("button", {
-      name: /switch to late-night study lamp/i,
-    });
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    // Header navbar toggle button removed
+    expect(
+      screen.queryByRole("button", { name: /night mode: switch/i })
+    ).not.toBeInTheDocument();
 
-    fireEvent.click(toggle);
+    const portalWindow = screen.getByRole("button", {
+      name: /switch to night theme/i,
+    });
+    expect(portalWindow).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(portalWindow);
     expect(document.documentElement.getAttribute("data-theme")).toBe("night");
     expect(
       screen.getByRole("button", {
-        name: /switch to warm daylight paper/i,
+        name: /switch to day theme/i,
       })
     ).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("spins React Bits 3D circular carousel with arrows & keyboard, filters by domain, and opens/closes case study modal", async () => {
+  it("spins React Bits 3D circular carousel with arrows & keyboard (no category filters), and opens/closes case study modal", async () => {
     renderApp();
 
     const projectsSection = screen.getByRole("region", {
       name: /experiments & systems i've built/i,
     });
+
+    // Category filter strip removed
+    expect(
+      within(projectsSection).queryByRole("button", { name: "AI / ML" })
+    ).not.toBeInTheDocument();
 
     // Circular wrap via Previous project button: 1 of 5 -> 5 of 5 (CalibrAI)
     fireEvent.click(
@@ -117,34 +133,19 @@ describe("Bhavya Gupta Portfolio", () => {
       within(projectsSection).getByText("World Models & MPC, 1 of 5")
     ).toBeInTheDocument();
 
-    const dataFilter = within(projectsSection).getByRole("button", {
-      name: "Data Science",
-    });
-    fireEvent.click(dataFilter);
-
-    await waitFor(() => {
-      expect(
-        within(projectsSection).getByText("Flood Prediction, 1 of 2")
-      ).toBeInTheDocument();
-    });
+    // Step Next to Flood Prediction (2 of 5) and Customer Intelligence (3 of 5)
+    fireEvent.click(
+      within(projectsSection).getByRole("button", { name: "Next project" })
+    );
     expect(
-      within(projectsSection).getByRole("heading", {
-        level: 3,
-        name: "Flood Prediction",
-      })
+      within(projectsSection).getByText("Flood Prediction, 2 of 5")
     ).toBeInTheDocument();
-    expect(
-      within(projectsSection).queryByRole("heading", {
-        level: 3,
-        name: "World Models & MPC",
-      })
-    ).not.toBeInTheDocument();
 
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Next project" })
     );
     expect(
-      within(projectsSection).getByText("Customer Intelligence, 2 of 2")
+      within(projectsSection).getByText("Customer Intelligence, 3 of 5")
     ).toBeInTheDocument();
     expect(
       within(projectsSection).getByRole("heading", {
@@ -218,24 +219,18 @@ describe("Bhavya Gupta Portfolio", () => {
     ).toBeInTheDocument();
   });
 
-  it("cross-links skills in the workbench to verified projects", () => {
+  it("surfaces tools with 1-click verified project and work experience links in section 04", () => {
     renderApp();
 
     const skillsSection = screen.getByRole("region", {
-      name: /tools i actually ship with/i,
+      name: /tools i ship with/i,
     });
 
-    const duckdbBtn = within(skillsSection).getByRole("button", {
-      name: "SQL & DuckDB",
-    });
-    fireEvent.click(duckdbBtn);
-
+    // Zero click hunting required: tools, concrete summary, and 1-click proof links are directly visible
+    expect(within(skillsSection).getByText("SQL & DuckDB")).toBeInTheDocument();
     expect(
-      within(skillsSection).getByRole("heading", {
-        level: 3,
-        name: "SQL & DuckDB",
-      })
-    ).toBeInTheDocument();
+      within(skillsSection).getAllByText("Vitalize Healthcare").length
+    ).toBeGreaterThanOrEqual(1);
     expect(
       within(skillsSection).getByRole("button", {
         name: /Customer Intelligence/i,
@@ -243,7 +238,7 @@ describe("Bhavya Gupta Portfolio", () => {
     ).toBeInTheDocument();
   });
 
-  it("starts Tetris, applies custom presets, and toggles mute safely", async () => {
+  it("starts Tetris, applies custom presets, and categorizes Work Experience cleanly", async () => {
     renderApp();
 
     expect(
@@ -255,24 +250,17 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(screen.getByText(/1\.20x Score Multiplier/i)).toBeInTheDocument();
 
     const expSection = screen.getByRole("region", {
-      name: /where i've shipped, analysed & led/i,
+      name: /work experience/i,
     });
-    const workBadges = within(expSection).getAllByText("Work");
-    expect(workBadges.length).toBe(2);
-    for (const badge of workBadges) {
-      expect(badge.parentElement).toHaveClass("bg-[var(--accent-green-soft)]");
-    }
-    const leadershipNodes = within(expSection).getAllByText("Leadership");
     expect(
-      leadershipNodes.some((node) =>
-        node.parentElement?.classList.contains("bg-[var(--accent-orange-soft)]")
-      )
-    ).toBe(true);
-    const impactBadges = within(expSection).getAllByText("Impact");
-    expect(impactBadges.length).toBe(2);
-    for (const badge of impactBadges) {
-      expect(badge.parentElement).toHaveClass("bg-[var(--accent-blue-soft)]");
-    }
+      within(expSection).getByText(/Vitalize Healthcare/i)
+    ).toBeInTheDocument();
+    expect(
+      within(expSection).getByText(/CRF, spaCy, BiLSTM/i)
+    ).toBeInTheDocument();
+    expect(within(expSection).getAllByText("Internship").length).toBeGreaterThanOrEqual(2);
+    expect(within(expSection).getAllByText("Own Build").length).toBeGreaterThanOrEqual(2);
+    expect(within(expSection).getAllByText("Volunteer").length).toBeGreaterThanOrEqual(2);
 
     const startBtn = screen.getByRole("button", { name: /start tetris/i });
     fireEvent.click(startBtn);

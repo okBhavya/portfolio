@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUp } from "lucide-react";
-import type { ProjectCategory, ProjectItem } from "@/data/projects";
+import type { ProjectItem } from "@/data/projects";
 import { Navbar } from "./Navbar";
 import { CustomCursor } from "./CustomCursor";
 import { HeroSection } from "./hero/HeroSection";
@@ -21,9 +21,6 @@ const LazyProjectModal = dynamic(
 );
 
 export function PortfolioApp() {
-  const [projectFilter, setProjectFilter] = useState<"All" | ProjectCategory>(
-    "All"
-  );
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
@@ -47,14 +44,10 @@ export function PortfolioApp() {
       <CustomCursor />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        <HeroSection onSelectProjectFilter={setProjectFilter} />
+        <HeroSection />
         <AboutSection />
         <ExperienceSection />
-        <ProjectsSection
-          activeCategory={projectFilter}
-          onCategoryChange={setProjectFilter}
-          onOpenProject={setSelectedProject}
-        />
+        <ProjectsSection onOpenProject={setSelectedProject} />
         <SkillsSection onOpenProject={setSelectedProject} />
         <PlaygroundSection />
         <ContactSection />

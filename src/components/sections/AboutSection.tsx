@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   Compass,
   GitMerge,
-  GraduationCap,
   RefreshCw,
 } from "lucide-react";
 import { profileConfig } from "@/data/profile";
@@ -46,28 +46,33 @@ export function AboutSection() {
           {/* Left Column: Compact Positioning, Education & Courses Card (hugs content cleanly, zero dead vertical gap) */}
           <SectionReveal delay={0.06} className="lg:col-span-5 lg:self-start">
             <div className="ink-card rounded-3xl p-6 sm:p-7">
-              <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--accent-green-soft)] px-3 py-1.5 text-xs font-bold text-[var(--ink-primary)]">
-                <GraduationCap
-                  className="h-4 w-4 text-[var(--accent-green)]"
-                  aria-hidden="true"
-                />
-                <span>{profileConfig.education.shortName}</span>
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[var(--border-ink)] bg-[#FFFDF9] p-1 shadow-[0_2px_0_var(--border-ink)]">
+                  <Image
+                    src="/images/bits-pilani-logo.png"
+                    alt="BITS Pilani logo"
+                    width={48}
+                    height={48}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div>
+                  <p className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                    {profileConfig.education.shortName}
+                  </p>
+                  <h3 className="mt-0.5 font-serif-display text-lg font-bold leading-snug text-[var(--ink-primary)] sm:text-xl">
+                    {profileConfig.education.institution}
+                  </h3>
+                </div>
               </div>
 
-              <h3 className="mt-4 font-serif-display text-xl font-bold text-[var(--ink-primary)]">
-                {profileConfig.education.institution}
-              </h3>
-              <p className="mt-1 text-sm font-semibold text-[var(--ink-secondary)]">
+              <p className="mt-4 text-sm font-semibold text-[var(--ink-secondary)]">
                 {profileConfig.education.degree}
               </p>
               <p className="mt-0.5 font-mono-tech text-xs text-[var(--ink-muted)]">
                 {profileConfig.education.period} ·{" "}
                 {profileConfig.education.location}
               </p>
-
-              <blockquote className="mt-5 rounded-2xl border-2 border-dashed border-[var(--border-soft)] bg-[var(--bg-beige)]/65 p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
-                &ldquo;{profileConfig.positioningStatement}&rdquo;
-              </blockquote>
 
               <div className="mt-5">
                 <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">

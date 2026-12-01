@@ -5,9 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, FolderOpen, GitBranch } from "lucide-react";
 import {
-  projectCategories,
   projects,
-  type ProjectCategory,
   type ProjectItem,
 } from "@/data/projects";
 import { SectionReveal } from "@/components/SectionReveal";
@@ -20,8 +18,6 @@ import {
 } from "./CircularCarousel";
 
 interface ProjectsSectionProps {
-  activeCategory: "All" | ProjectCategory;
-  onCategoryChange: (cat: "All" | ProjectCategory) => void;
   onOpenProject: (project: ProjectItem) => void;
 }
 
@@ -263,26 +259,14 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection({
-  activeCategory,
-  onCategoryChange,
-  onOpenProject,
-}: ProjectsSectionProps) {
+export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
   const { theme } = useDeskTheme();
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<CircularCarouselHandle>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const visibleProjects = projects.filter(
-    (p) => activeCategory === "All" || p.categories.includes(activeCategory)
-  );
-  const count = visibleProjects.length;
+  const count = projects.length;
   const safeIndex = count > 0 ? activeIndex % count : 0;
-
-  const handleCategorySwitch = (cat: "All" | ProjectCategory) => {
-    setActiveIndex(0);
-    onCategoryChange(cat);
-  };
 
   // Support global Left/Right arrow keys when the Projects lab is in view (without interfering with Tetris or modals/inputs)
   useEffect(() => {
@@ -316,7 +300,7 @@ export function ProjectsSection({
     return () => window.removeEventListener("keydown", onWindowKeyDown);
   }, []);
 
-  const carouselItems = visibleProjects.map((project) => ({
+  const carouselItems = projects.map((project) => ({
     id: project.id,
     title: project.shortTitle,
     subtitle: project.categories.join(" · "),
@@ -332,55 +316,19 @@ export function ProjectsSection({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
-          <div className="flex flex-col gap-5">
-            <div className="max-w-3xl">
-              <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-orange)] uppercase">
-                03 · Personal Engineering Lab
-              </p>
-              <h2
-                id="projects-heading"
-                className="text-balance mt-1 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl"
-              >
-                Experiments &amp; systems I&apos;ve built
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                Drag, click any card, or use the left and right arrow keys to
-                spin through the 3D circular project carousel—each folder opens
-                a verified case study.
-              </p>
-            </div>
-
-            {/* Domain Filter Strip */}
-            <div className="relative">
-              <div
-                role="group"
-                aria-label="Filter projects by domain"
-                className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 pr-6 sm:flex-wrap sm:overflow-visible sm:pr-0"
-              >
-                {projectCategories.map((cat) => {
-                  const selected = cat === activeCategory;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => handleCategorySwitch(cat)}
-                      aria-pressed={selected}
-                      className={`shrink-0 rounded-xl border-2 px-3.5 py-2 text-xs font-bold transition-all ${
-                        selected
-                          ? "border-[var(--border-ink)] bg-[var(--accent-orange-fill)] text-[#FFFDF9] shadow-[0_2px_0_var(--border-ink)]"
-                          : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-gradient-to-l from-[var(--bg-paper)] to-transparent sm:hidden"
-              />
-            </div>
+          <div className="max-w-3xl">
+            <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-orange)] uppercase">
+              03 · Personal Engineering Lab
+            </p>
+            <h2
+              id="projects-heading"
+              className="text-balance mt-1 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl"
+            >
+              Experiments &amp; systems I&apos;ve built
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              A few projects I&apos;ve enjoyed building. Drag, use the arrow keys, or click any card to check out how they work.
+            </p>
           </div>
         </SectionReveal>
 
@@ -389,7 +337,6 @@ export function ProjectsSection({
           <div className="mt-6">
             <div className="relative h-[500px] w-full sm:h-[595px]">
               <CircularCarousel
-                key={activeCategory}
                 carouselRef={carouselRef}
                 items={carouselItems}
                 preset="orbit"
@@ -429,7 +376,7 @@ export function ProjectsSection({
             {/* Orbital Project Selector Strip */}
             {count > 1 && (
               <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-                {visibleProjects.map((proj, idx) => {
+                {projects.map((proj, idx) => {
                   const selected = idx === safeIndex;
                   return (
                     <button

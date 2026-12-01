@@ -6,7 +6,6 @@ import { X } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { useDeskTheme } from "@/components/ThemeProvider";
 import { profileConfig } from "@/data/profile";
-import type { ProjectCategory } from "@/data/projects";
 
 export type DeskObjectId =
   | "pinboard"
@@ -31,7 +30,6 @@ interface DeskPropMeta {
   description: string;
   actionLabel: string;
   targetSection: string;
-  filterCategory?: ProjectCategory;
   day: SvgHotspotSpec;
   night: SvgHotspotSpec;
 }
@@ -62,8 +60,8 @@ const DESK_PROPS: DeskPropMeta[] = [
   },
   {
     id: "window",
-    label: "BITS Pilani Clock Tower Window — View Journey and Experience",
-    handNote: "Pilani ↔ Kerala",
+    label: "Clock Tower Window Portal — Switch theme",
+    handNote: "Switch theme",
     title: "Where I Study & Build",
     description:
       "Studying Computer Science at BITS Pilani; spent Summer 2025 in Kerala interning at KITE on the Samagra statewide education platform.",
@@ -108,7 +106,6 @@ const DESK_PROPS: DeskPropMeta[] = [
       "From Parseval continual RL and body-frame world models to RAG policy assistants across 40,000+ schools at KITE.",
     actionLabel: "Filter AI / ML Projects",
     targetSection: "projects",
-    filterCategory: "AI / ML",
     day: {
       points: "327,455 457,455 457,620 327,620",
       labelX: 392,
@@ -167,7 +164,7 @@ const DESK_PROPS: DeskPropMeta[] = [
     handNote: "Interests & curiosity",
     title: "Interests, Impact & Off-Clock",
     description:
-      "Raised ₹7 lakh for BOSM leading a 45-member Department of Legacy team, shipped the AgriGyan climate-tech MVP in 48 hrs, mapped 3,656 km² of floods, and unwind on the badminton court.",
+      "Raised ₹7 lakh for BOSM leading a 45-member Department of Legacy team, shipped the AgriGyan climate-tech MVP in 48 hrs, built Sentinel-1 flood segmentation models, and unwind on the badminton court.",
     actionLabel: "Explore Experience & About",
     targetSection: "experience",
     day: {
@@ -183,12 +180,8 @@ const DESK_PROPS: DeskPropMeta[] = [
   },
 ];
 
-interface HeroDeskSceneProps {
-  onSelectProjectFilter?: (category: ProjectCategory | "All") => void;
-}
-
-export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
-  const { theme } = useDeskTheme();
+export function HeroDeskScene() {
+  const { theme, toggleTheme } = useDeskTheme();
   const prefersReduced = usePrefersReducedMotion();
   const [hoveredProp, setHoveredProp] = useState<DeskPropMeta | null>(null);
   const [activePopover, setActivePopover] = useState<DeskPropMeta | null>(null);
@@ -203,10 +196,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const navigateToSection = (sectionId: string, filter?: ProjectCategory) => {
-    if (filter && onSelectProjectFilter) {
-      onSelectProjectFilter(filter);
-    }
+  const navigateToSection = (sectionId: string) => {
     setActivePopover(null);
     const el = document.getElementById(sectionId);
     if (el) {
@@ -215,17 +205,17 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
   };
 
   const handlePropActivate = (prop: DeskPropMeta) => {
-    if (prop.id === "pinboard") {
-      onSelectProjectFilter?.("All");
+    if (prop.id === "window") {
+      setActivePopover(null);
+      toggleTheme();
+      return;
+    }
+    if (prop.id === "pinboard" || prop.id === "owlbot") {
       navigateToSection("projects");
       return;
     }
     if (prop.id === "console") {
       navigateToSection("playground");
-      return;
-    }
-    if (prop.id === "owlbot") {
-      navigateToSection("projects", "AI / ML");
       return;
     }
     setActivePopover(prop);
@@ -269,6 +259,16 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
     >
+      <div className="mb-2.5 flex items-center justify-center">
+        <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-1 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-primary)] uppercase shadow-[0_2px_0_var(--border-ink)]">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-[var(--accent-orange)]"
+          />
+          <span>Interactive Workdesk</span>
+        </span>
+      </div>
+
       {/* Single aspect-ratio locked wrapper containing both images and exact SVG overlay */}
       <div
         className="hero-stage relative mx-auto w-full select-none [-webkit-tap-highlight-color:transparent]"
@@ -277,7 +277,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
           transition: prefersReduced ? "none" : "transform 180ms ease-out",
         }}
       >
-        {/* Behind-window animated sky: drifting clouds, moon/stars, and soaring birds */}
+        {/* Behind-window animated portal sky: Night sky in Day theme; Day sky in Night theme */}
         <svg
           viewBox={`0 0 ${dims.width} ${dims.height}`}
           aria-hidden="true"
@@ -304,8 +304,8 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
           </defs>
 
           <g clipPath="url(#hero-window-sky-clip)">
-            {/* Day sky */}
-            <g className="hero-sky-day">
+            {/* Day sky (shown inside Night room's Day window portal) */}
+            <g className="hero-portal-day">
               <rect x="930" y="62" width="353" height="367" fill="url(#heroDaySkyGrad)" />
 
               {/* Soft inked drifting clouds passing behind the BITS Clock Tower */}
@@ -371,8 +371,8 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
               </g>
             </g>
 
-            {/* Night sky */}
-            <g className="hero-sky-night">
+            {/* Night sky (shown inside Day room's Night window portal) */}
+            <g className="hero-portal-night">
               <rect x="930" y="62" width="353" height="367" fill="url(#heroNightSkyGrad)" />
 
               {/* Twinkling stars */}
@@ -418,7 +418,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
         </svg>
 
         <Image
-          src="/hero/desk-day-v7.png"
+          src="/hero/desk-day-v8.png"
           width={DAY_DIMENSIONS.width}
           height={DAY_DIMENSIONS.height}
           priority
@@ -427,11 +427,11 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
           sizes="(max-width: 820px) 96vw, 780px"
           draggable={false}
           onLoad={() => setPreloadOther(true)}
-          alt="Hand-drawn illustration of Bhavya Gupta wearing a black t-shirt with textured messy hair and no glasses behind his silver Lenovo laptop with a GNU sticker, alongside a mini Nintendo Tetris console, My Projects corkboard, BITS Pilani Clock Tower window, owl, books, headphones, globe, and badminton racket"
+          alt="Hand-drawn illustration of Bhavya Gupta behind his silver Lenovo laptop beside a mini Nintendo console, My Projects corkboard, Night BITS Pilani Clock Tower window portal, owl, books, headphones, globe, and badminton racket"
           className="hero-img-day block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
         />
         <Image
-          src="/hero/desk-night-v7.png"
+          src="/hero/desk-night-v8.png"
           width={NIGHT_DIMENSIONS.width}
           height={NIGHT_DIMENSIONS.height}
           loading={isNight || preloadOther ? "eager" : "lazy"}
@@ -439,7 +439,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
           sizes="(max-width: 820px) 96vw, 780px"
           draggable={false}
           onLoad={() => setPreloadOther(true)}
-          alt="Hand-drawn night-mode illustration of Bhavya Gupta wearing a black t-shirt sleeping at his desk beside his closed silver Lenovo laptop with a GNU sticker, glowing mini Nintendo Tetris console, stacked books, starry BITS Pilani Clock Tower window, headphones, globe, and badminton racket"
+          alt="Hand-drawn night-mode illustration of Bhavya Gupta sleeping at his desk beside a closed silver Lenovo laptop, glowing mini Nintendo console, stacked books, Day BITS Pilani Clock Tower window portal, headphones, globe, and badminton racket"
           className="hero-img-night block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
         />
         {/* Night reading Owl sprite perched cleanly atop the 3 stacked books */}
@@ -478,9 +478,9 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
             </radialGradient>
           </defs>
 
-          {/* Gentle tree-leaf breeze & floating leaves clipped inside the window glass */}
+          {/* Gentle tree-leaf breeze & floating leaves clipped inside the window portal */}
           <g clipPath="url(#hero-window-breeze-clip)" className="pointer-events-none">
-            <g className="hero-sky-day">
+            <g className="hero-portal-day">
               <g className="window-leaf-sway-a" fill="#4C7D46" stroke="#1E242B" strokeWidth="1.4">
                 <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
                 <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
@@ -507,7 +507,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
               />
             </g>
 
-            <g className="hero-sky-night">
+            <g className="hero-portal-night">
               <g className="window-leaf-sway-a" fill="#254238" stroke="#121A21" strokeWidth="1.4">
                 <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
                 <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
@@ -526,19 +526,26 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
             </g>
           </g>
 
-          {/* Subtle breathing golden lamp glow over the owl's open book */}
-          <g className="hero-sky-night pointer-events-none">
+          {/* Subtle breathing golden lamp glow over the owl's open book in Night theme */}
+          <g className="hero-owl-glow pointer-events-none">
             <circle cx="235" cy="482" r="44" fill="url(#heroOwlBookGlow)" className="owl-book-glow" />
           </g>
 
           {DESK_PROPS.map((prop) => {
             const spec = isNight ? prop.night : prop.day;
+            const hotspotLabel =
+              prop.id === "window"
+                ? isNight
+                  ? "Switch to Day theme"
+                  : "Switch to Night theme"
+                : prop.label;
             return (
               <g
                 key={prop.id}
                 role="button"
                 tabIndex={0}
-                aria-label={prop.label}
+                aria-label={hotspotLabel}
+                aria-pressed={prop.id === "window" ? isNight : undefined}
                 className="hero-svg-hotspot"
                 onPointerEnter={(e) => handleHotspotPointerEnter(e, prop)}
                 onPointerLeave={() =>
@@ -586,7 +593,11 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
               hoveredSpec.labelY < 80 ? "translate-y-1" : "-translate-y-full"
             }`}
           >
-            {hoveredProp.handNote}
+            {hoveredProp.id === "window"
+              ? isNight
+                ? "Switch to Day theme"
+                : "Switch to Night theme"
+              : hoveredProp.handNote}
           </div>
         )}
       </div>
@@ -622,12 +633,7 @@ export function HeroDeskScene({ onSelectProjectFilter }: HeroDeskSceneProps) {
           <div className="mt-3 flex justify-end">
             <button
               type="button"
-              onClick={() =>
-                navigateToSection(
-                  activePopover.targetSection,
-                  activePopover.filterCategory
-                )
-              }
+              onClick={() => navigateToSection(activePopover.targetSection)}
               className="ink-button rounded-xl bg-[var(--accent-orange-fill)] px-3.5 py-2 text-xs font-bold text-[#FFFDF9]"
             >
               {activePopover.actionLabel} →

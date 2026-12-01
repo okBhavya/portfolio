@@ -13,7 +13,7 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
-  kind: "work" | "leadership" | "impact";
+  kind: "internship" | "own-build" | "volunteer";
   accent: "terracotta" | "forest" | "mustard" | "slate";
   summary: string;
   achievements: string[];
@@ -72,28 +72,27 @@ export const suttProductPlaybook: SuttCohortRow[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "sutt",
-    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
-    shortOrg: "SUTT · SU App",
-    role: "Product Lead, SU App",
-    period: "July 2025 – July 2026",
-    location: "Pilani, India",
-    kind: "work",
+    id: "vitalize",
+    organization: "Vitalize Healthcare",
+    shortOrg: "Vitalize Healthcare",
+    role: "AI Research Intern",
+    period: "May 2026 – Jul 2026",
+    location: "Internship",
+    kind: "internship",
     accent: "forest",
     summary:
-      "Owned data-driven product strategy and user analytics for the campus super-app powering student payments, dining, and campus services.",
+      "Researched and deployed structured clinical NLP extraction pipelines connecting raw prescriptions and lab reports to automated healthcare workflows.",
     achievements: [
-      "Analysed over ₹12 crore in transactions across 5,000+ students to uncover spending rhythms and retention bottlenecks.",
-      "Engineered behavioural RFM (Recency, Frequency, Monetary) and vendor-affinity features from raw campus transaction logs.",
-      "Segmented 5,000+ students into 4–5 distinct behavioural cohorts using K-Means for targeted engagement and retention.",
-      "Prototyped logistic regression and gradient-boosting propensity models and designed A/B tests for repeat usage and low-balance churn.",
+      "Researched & prototyped ML pipelines extracting diagnoses and medications from prescriptions and lab reports.",
+      "Integrated ML output into Vitalize platform (9 dashboards, 17+ workflows), automating data flow across modules.",
+      "Evaluated 3 NLP/ML models (CRF, spaCy, BiLSTM) on hospital text data for structured data extraction.",
     ],
     metrics: [
-      { value: 12, prefix: "₹", suffix: " Cr+", label: "Transactions analysed" },
-      { value: 5000, suffix: "+", label: "Students segmented" },
+      { value: 9, label: "Dashboards integrated" },
+      { value: 17, suffix: "+", label: "Automated workflows" },
+      { value: 3, label: "NLP/ML models tested" },
     ],
-    tags: ["Product Strategy", "Python", "K-Means", "RFM & Affinity", "Logistic Regression", "Gradient Boosting", "A/B Testing"],
-    hasProductExplorer: true,
+    tags: ["Python", "NLP & NER", "CRF", "spaCy", "BiLSTM", "Healthcare AI"],
   },
   {
     id: "kite",
@@ -102,7 +101,7 @@ export const experiences: ExperienceItem[] = [
     role: "AI/ML Intern, Samagra Platform",
     period: "May 2025 – July 2025",
     location: "Kerala, India",
-    kind: "work",
+    kind: "internship",
     accent: "forest",
     summary:
       "Built production-oriented anomaly detection pipelines, RAG tooling, and monitoring dashboards supporting Kerala's statewide public education data platform.",
@@ -119,14 +118,56 @@ export const experiences: ExperienceItem[] = [
     tags: ["Python", "Anomaly Detection", "LLM & RAG", "FAISS / Pinecone", "Streamlit"],
   },
   {
+    id: "sutt",
+    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
+    shortOrg: "SUTT · SU App",
+    role: "Product Lead, SU App",
+    period: "July 2025 – July 2026",
+    location: "Pilani, India",
+    kind: "own-build",
+    accent: "terracotta",
+    summary:
+      "Owned data-driven product strategy and user analytics for the campus super-app powering student payments, dining, and campus services.",
+    achievements: [
+      "Analysed over ₹12 crore in transactions across 5,000+ students to uncover spending rhythms and retention bottlenecks.",
+      "Engineered behavioural RFM (Recency, Frequency, Monetary) and vendor-affinity features from raw campus transaction logs.",
+      "Segmented 5,000+ students into 4–5 distinct behavioural cohorts using K-Means for targeted engagement and retention.",
+      "Prototyped logistic regression and gradient-boosting propensity models and designed A/B tests for repeat usage and low-balance churn.",
+    ],
+    metrics: [
+      { value: 12, prefix: "₹", suffix: " Cr+", label: "Transactions analysed" },
+      { value: 5000, suffix: "+", label: "Students segmented" },
+    ],
+    tags: ["Product Strategy", "Python", "K-Means", "RFM & Affinity", "Logistic Regression", "Gradient Boosting", "A/B Testing"],
+    hasProductExplorer: true,
+  },
+  {
+    id: "climatetech",
+    organization: "Climate Tech Bootcamp by SusMafia",
+    shortOrg: "SusMafia · AgriGyan",
+    role: "Product & AI Builder — AgriGyan",
+    period: "March 2025",
+    location: "Sprint / MVP",
+    kind: "own-build",
+    accent: "terracotta",
+    summary:
+      "Validated a grassroots climate-resilience pain point and designed a working product concept under 48-hour startup sprint constraints.",
+    achievements: [
+      "Developed AgriGyan, a hyper-local crop advisory concept for farmers integrating soil signals, local market pricing, and remote sensing.",
+      "Practiced rapid startup problem validation around sustainable agriculture and shipped an end-to-end MVP architecture in 48 hours.",
+    ],
+    metrics: [{ value: 48, suffix: " hrs", label: "Problem-to-MVP sprint" }],
+    tags: ["AgriGyan", "Climate Tech", "Remote Sensing", "Product Discovery"],
+  },
+  {
     id: "legacy",
     organization: "Department of Legacy, BITS Pilani",
     shortOrg: "Dept. of Legacy",
     role: "President",
     period: "August 2025 – April 2026",
     location: "Pilani, India",
-    kind: "leadership",
-    accent: "terracotta",
+    kind: "volunteer",
+    accent: "slate",
     summary:
       "Directed alumni relations and fundraising operations for BOSM (BITS Open Sports Meet), blending outreach strategy with operational execution.",
     achievements: [
@@ -138,25 +179,7 @@ export const experiences: ExperienceItem[] = [
       { value: 7, prefix: "₹", suffix: " Lakh", label: "Alumni funds raised" },
       { value: 45, label: "Team members led" },
     ],
-    tags: ["Leadership", "Alumni Relations", "Fundraising Ops", "Team of 45"],
-  },
-  {
-    id: "climatetech",
-    organization: "Climate Tech Bootcamp by SusMafia",
-    shortOrg: "SusMafia Bootcamp",
-    role: "Product & AI Builder — AgriGyan",
-    period: "March 2025",
-    location: "Sprint / MVP",
-    kind: "impact",
-    accent: "slate",
-    summary:
-      "Validated a grassroots climate-resilience pain point and designed a working product concept under 48-hour startup sprint constraints.",
-    achievements: [
-      "Developed AgriGyan, a hyper-local crop advisory concept for farmers integrating soil signals, local market pricing, and remote sensing.",
-      "Practiced rapid startup problem validation around sustainable agriculture and shipped an end-to-end MVP architecture in 48 hours.",
-    ],
-    metrics: [{ value: 48, suffix: " hrs", label: "Problem-to-MVP sprint" }],
-    tags: ["AgriGyan", "Climate Tech", "Remote Sensing", "Product Discovery"],
+    tags: ["Volunteer Leadership", "Alumni Relations", "Fundraising Ops", "Team of 45"],
   },
   {
     id: "nss",
@@ -165,7 +188,7 @@ export const experiences: ExperienceItem[] = [
     role: "Volunteer Mathematics Educator",
     period: "September 2023 – July 2025",
     location: "Pilani, India",
-    kind: "impact",
+    kind: "volunteer",
     accent: "slate",
     summary:
       "Spent nearly two years making secondary-school mathematics approachable and intuitive for underprivileged students in Pilani.",

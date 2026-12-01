@@ -182,8 +182,9 @@ body {
   }
 }
 
-html[data-theme="night"] .hero-sky-day,
-html:not([data-theme="night"]) .hero-sky-night {
+html:not([data-theme="night"]) .hero-portal-day,
+html[data-theme="night"] .hero-portal-night,
+html:not([data-theme="night"]) .hero-owl-glow {
   display: none;
 }
 

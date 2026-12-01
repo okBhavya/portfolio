@@ -128,7 +128,7 @@ export const profileConfig: ProfileConfig = {
     "Human-Computer Interaction",
   ],
   problemApproachIntro:
-    "Before touching architectures or interfaces, I map what actually breaks in the real world—who uses the output, where messy data leaks future information, and what an error costs. Every project follows this repeatable loop from problem framing to shipped product.",
+    "Before touching architectures or interfaces, I map what actually breaks in the real world: who uses the output, where messy data leaks future information, and what an error costs. Every project follows this repeatable loop from problem framing to shipped product.",
   problemApproachFlow: [
     {
       id: "frame",

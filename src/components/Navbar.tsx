@@ -3,8 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { useDeskTheme } from "./ThemeProvider";
+import { Menu, X } from "lucide-react";
 
 export interface NavSection {
   id: string;
@@ -23,7 +22,6 @@ export const NAV_SECTIONS: NavSection[] = [
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-  const { theme, toggleTheme } = useDeskTheme();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -108,11 +106,6 @@ export function Navbar() {
 
   const pathname = usePathname();
   const isHome = pathname === "/";
-
-  const toggleActionLabel =
-    theme === "day"
-      ? "Night mode: switch to late-night study lamp"
-      : "Day mode: switch to warm daylight paper";
 
   return (
     <header
@@ -203,34 +196,7 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={toggleActionLabel}
-            aria-pressed={theme === "night"}
-            title={toggleActionLabel}
-            className="ink-button inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[var(--ink-primary)]"
-          >
-            {theme === "day" ? (
-              <>
-                <Moon
-                  className="h-4 w-4 shrink-0 text-[var(--accent-blue)]"
-                  aria-hidden="true"
-                />
-                <span className="hidden whitespace-nowrap sm:inline">Night mode</span>
-              </>
-            ) : (
-              <>
-                <Sun
-                  className="h-4 w-4 shrink-0 text-[var(--accent-mustard)]"
-                  aria-hidden="true"
-                />
-                <span className="hidden whitespace-nowrap sm:inline">Day mode</span>
-              </>
-            )}
-          </button>
-
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <button
             ref={menuButtonRef}
             type="button"
@@ -240,7 +206,7 @@ export function Navbar() {
             }
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="ink-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] lg:hidden"
+            className="ink-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
