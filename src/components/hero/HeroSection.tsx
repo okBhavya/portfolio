@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ArrowDownRight, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import {
   GitHubIcon,
   InstagramIcon,
@@ -9,6 +10,37 @@ import {
 } from "@/components/SocialIcons";
 import { buildGmailComposeHref, profileConfig } from "@/data/profile";
 import { HeroDeskScene } from "./HeroDeskScene";
+
+const HERO_PROOF_STRIP = [
+  {
+    value: "₹12 Cr+",
+    label: "Campus txns analysed",
+    href: "#experience",
+    isRoute: false,
+    accent: "text-[var(--accent-orange)]",
+  },
+  {
+    value: "40,000+",
+    label: "Schools covered (KITE)",
+    href: "#experience",
+    isRoute: false,
+    accent: "text-[var(--accent-green)]",
+  },
+  {
+    value: "80% vs 20%",
+    label: "MPC vs PID baseline",
+    href: "/projects/world-models",
+    isRoute: true,
+    accent: "text-[var(--accent-blue)]",
+  },
+  {
+    value: "42.4M",
+    label: "Events processed",
+    href: "/projects/customer-intelligence",
+    isRoute: true,
+    accent: "text-[var(--accent-orange)]",
+  },
+] as const;
 
 export function HeroSection() {
   const statusLabel =
@@ -91,17 +123,27 @@ export function HeroSection() {
             {profileConfig.heroSupporting}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#projects"
-              className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--accent-orange-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
+              className="ink-button inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-orange-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
             >
               <span>Explore my work</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Bhavya Gupta Resume PDF"
+              className="ink-button inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
+            <a
               href="#contact"
-              className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-bold text-[var(--ink-primary)]"
+              className="ink-button inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-bold text-[var(--ink-primary)]"
             >
               <Mail
                 className="h-4 w-4 text-[var(--accent-green)]"
@@ -111,9 +153,48 @@ export function HeroSection() {
             </a>
           </div>
 
+          {/* Compact Scannable Proof Strip */}
+          <div
+            role="region"
+            aria-label="Selected impact highlights"
+            className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"
+          >
+            {HERO_PROOF_STRIP.map((stat) => {
+              const cardClass =
+                "ink-card-interactive group flex flex-col justify-between rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left shadow-[0_3px_0_var(--border-ink)]";
+              const inner = (
+                <>
+                  <div className="flex items-center justify-between gap-1">
+                    <span
+                      className={`font-mono-tech text-sm font-extrabold sm:text-base ${stat.accent}`}
+                    >
+                      {stat.value}
+                    </span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink-primary)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <span className="mt-1 text-[11px] font-medium leading-tight text-[var(--ink-secondary)]">
+                    {stat.label}
+                  </span>
+                </>
+              );
+              return stat.isRoute ? (
+                <Link key={stat.label} href={stat.href} className={cardClass}>
+                  {inner}
+                </Link>
+              ) : (
+                <a key={stat.label} href={stat.href} className={cardClass}>
+                  {inner}
+                </a>
+              );
+            })}
+          </div>
+
           <p
             title={profileConfig.availability.detail}
-            className="mt-4 inline-flex items-center gap-2 font-mono-tech text-xs font-medium text-[var(--ink-muted)]"
+            className="mt-5 inline-flex items-center gap-2 font-mono-tech text-xs font-medium text-[var(--ink-muted)]"
           >
             <span
               aria-hidden="true"

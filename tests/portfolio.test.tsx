@@ -31,6 +31,29 @@ describe("Bhavya Gupta Portfolio", () => {
     ).toBeInTheDocument();
 
     expect(screen.getByText(profileConfig.heroGreeting)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Open Resume PDF" })
+    ).toHaveAttribute("href", "/resume.pdf");
+    expect(
+      screen.getByRole("link", { name: "Open Bhavya Gupta Resume PDF" })
+    ).toHaveAttribute("href", "/resume.pdf");
+
+    const proofRegion = screen.getByRole("region", {
+      name: /selected impact highlights/i,
+    });
+    expect(
+      within(proofRegion).getByRole("link", { name: /campus txns analysed/i })
+    ).toHaveAttribute("href", "#experience");
+    expect(
+      within(proofRegion).getByRole("link", { name: /schools covered/i })
+    ).toHaveAttribute("href", "#experience");
+    expect(
+      within(proofRegion).getByRole("link", { name: /mpc vs pid baseline/i })
+    ).toHaveAttribute("href", "/projects/world-models");
+    expect(
+      within(proofRegion).getByRole("link", { name: /events processed/i })
+    ).toHaveAttribute("href", "/projects/customer-intelligence");
+
     expect(screen.getAllByText(profileConfig.email).length).toBeGreaterThanOrEqual(1);
     expect(projects.filter((p) => p.featured)).toHaveLength(5);
     expect(projects.find((p) => p.slug === "flood-prediction")?.featured).toBe(true);

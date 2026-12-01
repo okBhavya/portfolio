@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 
 export interface NavSection {
   id: string;
@@ -194,9 +194,29 @@ export function Navbar() {
               </Link>
             );
           })}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Resume PDF"
+            className="ink-button ml-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[var(--accent-green-fill)] px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-[#FFFDF9]"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Resume PDF"
+            className="ink-button inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-[var(--accent-green-fill)] px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[#FFFDF9]"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
           <button
             ref={menuButtonRef}
             type="button"
@@ -251,6 +271,16 @@ export function Navbar() {
                 </Link>
               );
             })}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="ink-button col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-4 py-2.5 text-sm font-bold text-[#FFFDF9]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>View Resume (PDF)</span>
+            </a>
           </div>
         </div>
       )}
