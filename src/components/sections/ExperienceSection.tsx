@@ -266,7 +266,11 @@ export function ExperienceSection() {
                                     </span>
                                   </div>
 
-                                  <div className="mt-3 flex flex-wrap gap-2">
+                                  <div
+                                    role="group"
+                                    aria-label="SU App behavioral cohort selector"
+                                    className="mt-3 flex flex-wrap gap-2"
+                                  >
                                     {suttProductPlaybook.map((row) => {
                                       const active =
                                         row.id === selectedCohort.id;

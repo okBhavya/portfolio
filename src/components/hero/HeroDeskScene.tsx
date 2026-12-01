@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
@@ -186,15 +186,9 @@ export function HeroDeskScene() {
   const [hoveredProp, setHoveredProp] = useState<DeskPropMeta | null>(null);
   const [activePopover, setActivePopover] = useState<DeskPropMeta | null>(null);
   const [tilt, setTilt] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [preloadOther, setPreloadOther] = useState(false);
 
   const isNight = theme === "night";
   const dims = isNight ? NIGHT_DIMENSIONS : DAY_DIMENSIONS;
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setPreloadOther(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const navigateToSection = (sectionId: string) => {
     setActivePopover(null);
@@ -304,162 +298,169 @@ export function HeroDeskScene() {
           </defs>
 
           <g clipPath="url(#hero-window-sky-clip)">
-            {/* Day sky (shown inside Night room's Day window portal) */}
-            <g className="hero-portal-day">
-              <rect x="930" y="62" width="353" height="367" fill="url(#heroDaySkyGrad)" />
+            {isNight ? (
+              /* Day sky (shown inside Night room's Day window portal) */
+              <g className="hero-portal-day">
+                <rect x="930" y="62" width="353" height="367" fill="url(#heroDaySkyGrad)" />
 
-              {/* Soft inked drifting clouds passing behind the BITS Clock Tower */}
-              <g className="window-cloud-slow">
-                <path
-                  d="M956 128c-12 0-21-7-21-16 0-8 7-15 16-16 4-11 16-18 30-18 16 0 29 9 32 21 9 1 16 7 16 15 0 8-9 14-20 14z"
-                  fill="#FFFDF8"
-                  stroke="#5F86A6"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M1195 168c-10 0-17-6-17-13 0-6 6-12 13-13 3-9 13-14 24-14 13 0 23 7 25 16 8 1 14 6 14 12 0 7-7 12-16 12z"
-                  fill="#FFFDF8"
-                  fillOpacity="0.94"
-                  stroke="#5F86A6"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-              </g>
-              <g className="window-cloud-fast">
-                <path
-                  d="M1046 218c-9 0-15-5-15-11 0-5 5-10 11-11 3-7 11-12 20-12 10 0 18 6 20 13 6 1 11 5 11 10 0 6-6 11-13 11z"
-                  fill="#FFFDF8"
-                  fillOpacity="0.9"
-                  stroke="#6C92B1"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-              </g>
+                {/* Soft inked drifting clouds passing behind the BITS Clock Tower */}
+                <g className="window-cloud-slow">
+                  <path
+                    d="M956 128c-12 0-21-7-21-16 0-8 7-15 16-16 4-11 16-18 30-18 16 0 29 9 32 21 9 1 16 7 16 15 0 8-9 14-20 14z"
+                    fill="#FFFDF8"
+                    stroke="#5F86A6"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M1195 168c-10 0-17-6-17-13 0-6 6-12 13-13 3-9 13-14 24-14 13 0 23 7 25 16 8 1 14 6 14 12 0 7-7 12-16 12z"
+                    fill="#FFFDF8"
+                    fillOpacity="0.94"
+                    stroke="#5F86A6"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                </g>
+                <g className="window-cloud-fast">
+                  <path
+                    d="M1046 218c-9 0-15-5-15-11 0-5 5-10 11-11 3-7 11-12 20-12 10 0 18 6 20 13 6 1 11 5 11 10 0 6-6 11-13 11z"
+                    fill="#FFFDF8"
+                    fillOpacity="0.9"
+                    stroke="#6C92B1"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                </g>
 
-              {/* Flying V-birds soaring smoothly behind clock tower & canopy */}
-              <g className="window-bird-glide-a">
-                <path
-                  d="M960 118c5-7 11-7 15 0c4-7 10-7 15 0"
-                  fill="none"
-                  stroke="#27323F"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="window-bird-flap"
-                />
-                <path
-                  d="M982 134c4-5 9-5 12 0c3-5 8-5 12 0"
-                  fill="none"
-                  stroke="#27323F"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="window-bird-flap"
-                />
+                {/* Flying V-birds soaring smoothly behind clock tower & canopy */}
+                <g className="window-bird-glide-a">
+                  <path
+                    d="M960 118c5-7 11-7 15 0c4-7 10-7 15 0"
+                    fill="none"
+                    stroke="#27323F"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="window-bird-flap"
+                  />
+                  <path
+                    d="M982 134c4-5 9-5 12 0c3-5 8-5 12 0"
+                    fill="none"
+                    stroke="#27323F"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="window-bird-flap"
+                  />
+                </g>
+                <g className="window-bird-glide-b">
+                  <path
+                    d="M1142 152c4-6 9-6 13 0c4-6 9-6 13 0"
+                    fill="none"
+                    stroke="#27323F"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="window-bird-flap"
+                  />
+                </g>
               </g>
-              <g className="window-bird-glide-b">
-                <path
-                  d="M1142 152c4-6 9-6 13 0c4-6 9-6 13 0"
-                  fill="none"
-                  stroke="#27323F"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="window-bird-flap"
-                />
-              </g>
-            </g>
+            ) : (
+              /* Night sky (shown inside Day room's Night window portal) */
+              <g className="hero-portal-night">
+                <rect x="930" y="62" width="353" height="367" fill="url(#heroNightSkyGrad)" />
 
-            {/* Night sky (shown inside Day room's Night window portal) */}
-            <g className="hero-portal-night">
-              <rect x="930" y="62" width="353" height="367" fill="url(#heroNightSkyGrad)" />
+                {/* Twinkling stars */}
+                <g fill="#E2ECFF">
+                  <circle cx="964" cy="96" r="1.7" className="window-star-a" />
+                  <circle cx="998" cy="182" r="1.4" className="window-star-b" />
+                  <circle cx="1058" cy="88" r="1.5" className="window-star-b" />
+                  <circle cx="1116" cy="108" r="1.3" className="window-star-a" />
+                  <circle cx="1182" cy="92" r="1.9" className="window-star-b" />
+                  <circle cx="1226" cy="134" r="1.5" className="window-star-a" />
+                  <circle cx="1256" cy="100" r="1.3" className="window-star-a" />
+                  <circle cx="954" cy="148" r="1.2" className="window-star-b" />
+                  <circle cx="1084" cy="166" r="1.4" className="window-star-a" />
+                  <circle cx="1206" cy="176" r="1.2" className="window-star-b" />
+                </g>
 
-              {/* Twinkling stars */}
-              <g fill="#E2ECFF">
-                <circle cx="964" cy="96" r="1.7" className="window-star-a" />
-                <circle cx="998" cy="182" r="1.4" className="window-star-b" />
-                <circle cx="1058" cy="88" r="1.5" className="window-star-b" />
-                <circle cx="1116" cy="108" r="1.3" className="window-star-a" />
-                <circle cx="1182" cy="92" r="1.9" className="window-star-b" />
-                <circle cx="1226" cy="134" r="1.5" className="window-star-a" />
-                <circle cx="1256" cy="100" r="1.3" className="window-star-a" />
-                <circle cx="954" cy="148" r="1.2" className="window-star-b" />
-                <circle cx="1084" cy="166" r="1.4" className="window-star-a" />
-                <circle cx="1206" cy="176" r="1.2" className="window-star-b" />
-              </g>
-
-              {/* Luminous crescent moon */}
-              <circle cx="1028" cy="134" r="34" fill="url(#heroMoonHalo)" />
-              <path
-                d="M1037 115a19 19 0 1 0 14 31a15 15 0 1 1-14-31z"
-                fill="#FDE68A"
-              />
-
-              {/* Quiet night clouds & moonlit birds */}
-              <g className="window-cloud-slow" opacity="0.5">
+                {/* Luminous crescent moon */}
+                <circle cx="1028" cy="134" r="34" fill="url(#heroMoonHalo)" />
                 <path
-                  d="M962 198c-10 0-17-6-17-12 0-6 6-11 13-12 3-8 13-13 24-13 12 0 22 6 24 15 7 1 12 5 12 11 0 6-7 11-16 11z"
-                  fill="#1C3163"
+                  d="M1037 115a19 19 0 1 0 14 31a15 15 0 1 1-14-31z"
+                  fill="#FDE68A"
                 />
+
+                {/* Quiet night clouds & moonlit birds */}
+                <g className="window-cloud-slow" opacity="0.5">
+                  <path
+                    d="M962 198c-10 0-17-6-17-12 0-6 6-11 13-12 3-8 13-13 24-13 12 0 22 6 24 15 7 1 12 5 12 11 0 6-7 11-16 11z"
+                    fill="#1C3163"
+                  />
+                </g>
+                <g className="window-bird-glide-a" opacity="0.72">
+                  <path
+                    d="M1115 144c4-5 8-5 11 0c3-5 7-5 11 0"
+                    fill="none"
+                    stroke="#BFD4FF"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    className="window-bird-flap"
+                  />
+                </g>
               </g>
-              <g className="window-bird-glide-a" opacity="0.72">
-                <path
-                  d="M1115 144c4-5 8-5 11 0c3-5 7-5 11 0"
-                  fill="none"
-                  stroke="#BFD4FF"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  className="window-bird-flap"
-                />
-              </g>
-            </g>
+            )}
           </g>
         </svg>
 
-        <Image
-          src="/hero/desk-day-v8.png"
-          width={DAY_DIMENSIONS.width}
-          height={DAY_DIMENSIONS.height}
-          priority
-          fetchPriority="high"
-          decoding="sync"
-          sizes="(max-width: 820px) 96vw, 780px"
-          draggable={false}
-          onLoad={() => setPreloadOther(true)}
-          alt="Hand-drawn illustration of Bhavya Gupta behind his silver Lenovo laptop beside a mini Nintendo console, My Projects corkboard, Night BITS Pilani Clock Tower window portal, owl, books, headphones, globe, and badminton racket"
-          className="hero-img-day block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
-        />
-        <Image
-          src="/hero/desk-night-v9.png"
-          width={NIGHT_DIMENSIONS.width}
-          height={NIGHT_DIMENSIONS.height}
-          loading={isNight || preloadOther ? "eager" : "lazy"}
-          decoding="sync"
-          sizes="(max-width: 820px) 96vw, 780px"
-          draggable={false}
-          onLoad={() => setPreloadOther(true)}
-          alt="Hand-drawn night-mode illustration of Bhavya Gupta sleeping at his desk beside a closed silver Lenovo laptop, glowing mini Nintendo console, stacked books, Day BITS Pilani Clock Tower window portal, headphones, globe, and badminton racket"
-          className="hero-img-night block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
-        />
-        {/* Night reading Owl sprite perched cleanly atop the 3 stacked books */}
-        <Image
-          src="/hero/owl-reading-v7.png"
-          width={159}
-          height={159}
-          loading={isNight || preloadOther ? "eager" : "lazy"}
-          decoding="sync"
-          sizes="160px"
-          draggable={false}
-          alt="Owl perched atop stack of three books reading its glowing book"
-          style={{
-            left: "10.174%",
-            top: "53.516%",
-            width: "10.174%",
-            height: "18.229%",
-          }}
-          className="hero-owl-perched pointer-events-none select-none [-webkit-tap-highlight-color:transparent]"
-        />
+        {/* Render only active theme hero illustration so mobile & Day visitors never download both full-res assets */}
+        {!isNight ? (
+          <Image
+            src="/hero/desk-day-v8.png"
+            width={DAY_DIMENSIONS.width}
+            height={DAY_DIMENSIONS.height}
+            priority
+            fetchPriority="high"
+            decoding="async"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
+            draggable={false}
+            alt="Illustrated workspace showing Bhavya Gupta coding beside a night window of the BITS Clock Tower, mini console, owl, and project board"
+            className="hero-img-day block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
+          />
+        ) : (
+          <>
+            <Image
+              src="/hero/desk-night-v9.png"
+              width={NIGHT_DIMENSIONS.width}
+              height={NIGHT_DIMENSIONS.height}
+              priority
+              fetchPriority="high"
+              decoding="async"
+              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
+              draggable={false}
+              alt="Night-mode workspace illustration with Bhavya resting beside a glowing mini console, reading owl, and sunlit BITS Clock Tower window"
+              className="hero-img-night block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
+            />
+            {/* Night reading Owl sprite perched cleanly atop the 3 stacked books */}
+            <Image
+              src="/hero/owl-reading-v7.png"
+              width={159}
+              height={159}
+              loading="eager"
+              decoding="async"
+              sizes="110px"
+              draggable={false}
+              alt="Owl reading a glowing book"
+              style={{
+                left: "10.174%",
+                top: "53.516%",
+                width: "10.174%",
+                height: "18.229%",
+              }}
+              className="hero-owl-perched pointer-events-none select-none [-webkit-tap-highlight-color:transparent]"
+            />
+          </>
+        )}
 
         {/* Inline SVG hotspot map & gentle foreground breeze/glow overlay locked to natural coordinates */}
         <svg
@@ -480,56 +481,60 @@ export function HeroDeskScene() {
 
           {/* Gentle tree-leaf breeze & floating leaves clipped inside the window portal */}
           <g clipPath="url(#hero-window-breeze-clip)" className="pointer-events-none">
-            <g className="hero-portal-day">
-              <g className="window-leaf-sway-a" fill="#4C7D46" stroke="#1E242B" strokeWidth="1.4">
-                <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
-                <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
-                <path d="M944 282c8-8 18-8 23-1c-8 6-17 6-23 1z" />
+            {isNight ? (
+              <g className="hero-portal-day">
+                <g className="window-leaf-sway-a" fill="#4C7D46" stroke="#1E242B" strokeWidth="1.4">
+                  <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
+                  <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
+                  <path d="M944 282c8-8 18-8 23-1c-8 6-17 6-23 1z" />
+                </g>
+                <g className="window-leaf-sway-b" fill="#477641" stroke="#1E242B" strokeWidth="1.4">
+                  <path d="M1268 192c-10-9-22-8-26 1c9 7 19 6 26-1z" />
+                  <path d="M1254 222c-11-7-22-5-26 3c9 5 19 4 26-3z" />
+                  <path d="M1272 248c-9-7-19-6-23 2c8 5 17 4 23-2z" />
+                </g>
+                <path
+                  d="M1006 232c6-4 13-2 15 3c-6 4-12 3-15-3z"
+                  fill="#5A9252"
+                  stroke="#1E242B"
+                  strokeWidth="1.1"
+                  className="window-wind-leaf-a"
+                />
+                <path
+                  d="M1214 210c-6-4-12-2-14 3c5 4 11 3 14-3z"
+                  fill="#5A9252"
+                  stroke="#1E242B"
+                  strokeWidth="1.1"
+                  className="window-wind-leaf-b"
+                />
               </g>
-              <g className="window-leaf-sway-b" fill="#477641" stroke="#1E242B" strokeWidth="1.4">
-                <path d="M1268 192c-10-9-22-8-26 1c9 7 19 6 26-1z" />
-                <path d="M1254 222c-11-7-22-5-26 3c9 5 19 4 26-3z" />
-                <path d="M1272 248c-9-7-19-6-23 2c8 5 17 4 23-2z" />
+            ) : (
+              <g className="hero-portal-night">
+                <g className="window-leaf-sway-a" fill="#254238" stroke="#121A21" strokeWidth="1.4">
+                  <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
+                  <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
+                </g>
+                <g className="window-leaf-sway-b" fill="#223D34" stroke="#121A21" strokeWidth="1.4">
+                  <path d="M1268 192c-10-9-22-8-26 1c9 7 19 6 26-1z" />
+                  <path d="M1254 222c-11-7-22-5-26 3c9 5 19 4 26-3z" />
+                </g>
+                <path
+                  d="M1008 236c6-4 12-2 14 3c-5 3-11 2-14-3z"
+                  fill="#2F5447"
+                  stroke="#121A21"
+                  strokeWidth="1.1"
+                  className="window-wind-leaf-a"
+                />
               </g>
-              <path
-                d="M1006 232c6-4 13-2 15 3c-6 4-12 3-15-3z"
-                fill="#5A9252"
-                stroke="#1E242B"
-                strokeWidth="1.1"
-                className="window-wind-leaf-a"
-              />
-              <path
-                d="M1214 210c-6-4-12-2-14 3c5 4 11 3 14-3z"
-                fill="#5A9252"
-                stroke="#1E242B"
-                strokeWidth="1.1"
-                className="window-wind-leaf-b"
-              />
-            </g>
-
-            <g className="hero-portal-night">
-              <g className="window-leaf-sway-a" fill="#254238" stroke="#121A21" strokeWidth="1.4">
-                <path d="M948 242c9-10 21-10 26-2c-9 7-20 8-26 2z" />
-                <path d="M962 262c10-8 21-6 25 2c-9 6-19 5-25-2z" />
-              </g>
-              <g className="window-leaf-sway-b" fill="#223D34" stroke="#121A21" strokeWidth="1.4">
-                <path d="M1268 192c-10-9-22-8-26 1c9 7 19 6 26-1z" />
-                <path d="M1254 222c-11-7-22-5-26 3c9 5 19 4 26-3z" />
-              </g>
-              <path
-                d="M1008 236c6-4 12-2 14 3c-5 3-11 2-14-3z"
-                fill="#2F5447"
-                stroke="#121A21"
-                strokeWidth="1.1"
-                className="window-wind-leaf-a"
-              />
-            </g>
+            )}
           </g>
 
           {/* Subtle breathing golden lamp glow over the owl's open book in Night theme */}
-          <g className="hero-owl-glow pointer-events-none">
-            <circle cx="235" cy="482" r="44" fill="url(#heroOwlBookGlow)" className="owl-book-glow" />
-          </g>
+          {isNight && (
+            <g className="hero-owl-glow pointer-events-none">
+              <circle cx="235" cy="482" r="44" fill="url(#heroOwlBookGlow)" className="owl-book-glow" />
+            </g>
+          )}
 
           {DESK_PROPS.map((prop) => {
             const spec = isNight ? prop.night : prop.day;

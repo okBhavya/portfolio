@@ -32,32 +32,61 @@ export function Navbar() {
 
     if (elements.length === 0) return;
 
-    const updateActiveFromScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 120) {
+    const visibilityRatios = new Map<string, number>();
+
+    const onTopEdgeScroll = () => {
+      if (window.scrollY < 100) {
         setActiveId("home");
-        return;
-      }
-      if (
-        window.innerHeight + scrollY >=
+      } else if (
+        window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40
       ) {
         setActiveId("contact");
-        return;
       }
-      const probe = scrollY + 140;
-      let current = elements[0].id;
-      for (const el of elements) {
-        if (el.offsetTop <= probe) {
-          current = el.id;
-        }
-      }
-      setActiveId(current);
     };
 
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveFromScroll);
+    if (typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            visibilityRatios.set(
+              entry.target.id,
+              entry.isIntersecting ? entry.intersectionRatio : 0
+            );
+          }
+          if (window.scrollY < 100) {
+            setActiveId("home");
+            return;
+          }
+          let bestId: string | null = null;
+          let bestRatio = 0;
+          for (const s of NAV_SECTIONS) {
+            const r = visibilityRatios.get(s.id) ?? 0;
+            if (r > bestRatio) {
+              bestRatio = r;
+              bestId = s.id;
+            }
+          }
+          if (bestId) setActiveId(bestId);
+        },
+        {
+          rootMargin: "-18% 0px -55% 0px",
+          threshold: [0, 0.15, 0.35, 0.6],
+        }
+      );
+
+      for (const el of elements) {
+        observer.observe(el);
+      }
+      window.addEventListener("scroll", onTopEdgeScroll, { passive: true });
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("scroll", onTopEdgeScroll);
+      };
+    }
+
+    window.addEventListener("scroll", onTopEdgeScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onTopEdgeScroll);
   }, []);
 
   useEffect(() => {

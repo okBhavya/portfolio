@@ -46,7 +46,7 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="border-b-2 border-[var(--border-soft)] bg-[var(--bg-beige)]/35 py-16 sm:py-24"
+      className="cv-deferred border-b-2 border-[var(--border-soft)] bg-[var(--bg-beige)]/35 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>

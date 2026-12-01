@@ -93,7 +93,7 @@ export function LazyProjectVideo({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster={posterSrc}
           width={width}
           height={height}

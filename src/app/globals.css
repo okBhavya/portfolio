@@ -18,7 +18,7 @@
   --accent-green: #1b5745;
   --accent-green-fill: #1b5745;
   --accent-green-soft: #d8ece4;
-  --accent-mustard: #8c6209;
+  --accent-mustard: #785206;
   --accent-mustard-soft: #f6ead0;
   --accent-blue: #2f5e7d;
   --accent-blue-soft: #dce8f0;
@@ -41,7 +41,7 @@
   --border-soft: #334158;
 
   --accent-orange: #f09255;
-  --accent-orange-fill: #c05212;
+  --accent-orange-fill: #b2480b;
   --accent-orange-soft: rgba(240, 146, 85, 0.18);
   --accent-green: #63c5a1;
   --accent-green-fill: #1f6b53;
@@ -222,6 +222,7 @@ html[data-theme="night"] .hero-owl-perched {
 
 .hero-stage {
   aspect-ratio: 1376 / 768;
+  contain: layout style paint;
 }
 
 @keyframes surfaceEnter {
@@ -509,6 +510,11 @@ html[data-theme="night"] .hero-owl-perched {
 
 .cursor-ripple {
   animation: cursorRippleExpand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cv-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 760px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -94,8 +94,32 @@ export default async function ProjectCaseStudyPage({
     { label: "Context", value: project.context },
   ];
 
+  const creativeWorkJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    headline: project.title,
+    description: project.tagline,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    codeRepository: project.repoUrl,
+    keywords: project.technologies.join(", "),
+    author: {
+      "@type": "Person",
+      name: profileConfig.name,
+      url: SITE_URL,
+    },
+  };
+  const creativeWorkString = JSON.stringify(creativeWorkJsonLd).replace(
+    /</g,
+    "\\u003c"
+  );
+
   return (
     <div className="min-h-dvh border-x-0 border-[var(--border-ink)] bg-[var(--bg-paper)] sm:mx-auto sm:border-x-4 xl:max-w-[1480px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: creativeWorkString }}
+      />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

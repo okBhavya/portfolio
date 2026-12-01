@@ -22,7 +22,7 @@ function observeReveal(el: Element, cb: RevealCallback): () => void {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "40px 0px" }
+      { threshold: 0.01, rootMargin: "160px 0px" }
     );
   }
   revealCallbacks.set(el, cb);
@@ -67,9 +67,9 @@ export function SectionReveal({
   return (
     <div
       ref={ref}
-      style={delay ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-500 ease-out ${
-        revealed ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      style={delay ? { transitionDelay: `${Math.min(Math.round(delay * 1000), 60)}ms` } : undefined}
+      className={`transition-[opacity,transform] duration-200 ease-out ${
+        revealed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       } ${className}`}
     >
       {children}

@@ -49,7 +49,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-de
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileConfig.name} — AI, Engineering & Product Portfolio`,
+    default: `${profileConfig.name} — BITS Pilani '27 · AI, Engineering & Product`,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -109,25 +109,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profileConfig.name,
-    url: SITE_URL,
-    email: `mailto:${profileConfig.email}`,
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: profileConfig.education.institution,
-    },
-    sameAs: profileConfig.socials
-      .filter((s) => s.id !== "email")
-      .map((s) => s.href),
-    jobTitle: "Computer Science Student, AI & Product Builder",
-    description: profileConfig.positioningStatement,
-  };
-
-  const jsonLdString = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
-
   return (
     <html
       lang="en"
@@ -152,11 +133,6 @@ export default function RootLayout({
             <SpeedInsights />
           </>
         )}
-        <script
-          type="application/ld+json"
-          // Safe static schema serialized with '<' escaped
-          dangerouslySetInnerHTML={{ __html: jsonLdString }}
-        />
       </body>
     </html>
   );
