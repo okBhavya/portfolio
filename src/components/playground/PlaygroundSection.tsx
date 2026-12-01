@@ -90,7 +90,7 @@ export function PlaygroundSection() {
                 id="playground-heading"
                 className="text-balance mt-1 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl"
               >
-                Play fun game Tetris
+                Play Tetris
               </h2>
             </div>
             <p className="font-hand text-xl text-[var(--accent-blue)]">

@@ -54,7 +54,7 @@ export const suttProductPlaybook: SuttCohortRow[] = [
     id: "episodic",
     cohort: "Event & Fest Burst Users",
     share: "Spiky seasonal activity",
-    pattern: "Sharp wallet top-ups during BOSM/Oasis/Apogee followed by quiet weeks.",
+    pattern: "Sharp wallet top-ups during BOSM followed by quiet weeks.",
     productAction: "Convert one-off fest top-ups into habitual everyday SU App usage.",
     experimentHypothesis:
       "Compare post-event retention messages triggered by gradient-boosting propensity scores.",

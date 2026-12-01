@@ -9,16 +9,15 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
+  Flame,
   Gamepad2,
+  Gauge,
   Layers,
   Pause,
   Play,
   RotateCcw,
-  RotateCw,
   SlidersHorizontal,
+  Sparkles,
   Trophy,
   Volume2,
   VolumeX,
@@ -66,6 +65,7 @@ interface HudSnapshot {
   bestScore: number;
   level: number;
   lines: number;
+  tetrises: number;
   combo: number;
   maxCombo: number;
   holdPiece: PieceKind | null;
@@ -83,8 +83,10 @@ const BOARD_W = COLS * CELL;
 const BOARD_H = ROWS * CELL;
 const MAX_LOCK_RESETS = 8;
 const LOCK_DELAY_MS = 450;
-const DAS_DELAY_MS = 145;
-const ARR_INTERVAL_MS = 48;
+const DAS_DELAY_MS = 140;
+const ARR_INTERVAL_MS = 45;
+const GESTURE_STEP_X = 24;
+const GESTURE_STEP_Y = 22;
 const BEST_SCORE_KEY = "bhavya-tetris-best-v1";
 const LEGACY_BEST_SCORE_KEY = "bhavya-hard-tetris-best-v1";
 const BEST_SCORE_EVENT = "bhavya-tetris-best-change";
@@ -299,7 +301,15 @@ function generateBag(pentominoesEnabled: boolean): PieceKind[] {
 }
 
 function getDropIntervalMs(level: number): number {
-  return Math.max(60, Math.round(760 * Math.pow(0.84, level - 1)));
+  return Math.max(55, Math.round(760 * Math.pow(0.84, level - 1)));
+}
+
+function getPaceLabel(level: number): string {
+  if (level <= 2) return "Chill";
+  if (level <= 4) return "Arcade";
+  if (level <= 7) return "Brisk";
+  if (level <= 11) return "Turbo";
+  return "Hyper";
 }
 
 function computeRuleMultiplier(rules: GameRules): number {
@@ -317,10 +327,16 @@ function computeRuleMultiplier(rules: GameRules): number {
   return Math.max(0.9, Math.round(mult * 100) / 100);
 }
 
-function MiniPiecePreview({ kind }: { kind: PieceKind | null }) {
+function MiniPiecePreview({
+  kind,
+  cellSize = 9,
+}: {
+  kind: PieceKind | null;
+  cellSize?: number;
+}) {
   if (!kind) {
     return (
-      <div className="flex h-12 w-full items-center justify-center font-mono-tech text-[10px] text-[#9BA6B8]">
+      <div className="flex h-10 w-full items-center justify-center font-mono-tech text-[10px] tracking-wider text-[#9BA6B8]">
         EMPTY
       </div>
     );
@@ -336,7 +352,7 @@ function MiniPiecePreview({ kind }: { kind: PieceKind | null }) {
       className="mx-auto grid gap-[2px]"
       style={{
         gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
-        width: `${n * 11}px`,
+        width: `${n * (cellSize + 2)}px`,
       }}
       aria-label={`Piece ${kind}`}
     >
@@ -344,16 +360,18 @@ function MiniPiecePreview({ kind }: { kind: PieceKind | null }) {
         row.map((cell, c) => (
           <span
             key={`${r}-${c}`}
-            className="block h-[9px] w-[9px] rounded-[2px]"
-            style={
-              cell
+            className="block rounded-[2px]"
+            style={{
+              width: `${cellSize}px`,
+              height: `${cellSize}px`,
+              ...(cell
                 ? {
                     backgroundColor: color.fill,
                     borderTop: `1.5px solid ${color.glow}`,
                     borderBottom: `1.5px solid ${color.shade}`,
                   }
-                : { backgroundColor: "transparent" }
-            }
+                : { backgroundColor: "transparent" }),
+            }}
           />
         ))
       )}
@@ -393,6 +411,7 @@ export function TetrisGame() {
   const scoreRef = useRef<number>(0);
   const levelRef = useRef<number>(PRESETS.classic.rules.startLevel);
   const linesRef = useRef<number>(0);
+  const tetrisesRef = useRef<number>(0);
   const comboRef = useRef<number>(-1);
   const maxComboRef = useRef<number>(0);
   const lockTimerRef = useRef<number>(0);
@@ -400,28 +419,42 @@ export function TetrisGame() {
   const dropAccRef = useRef<number>(0);
   const garbageAccRef = useRef<number>(0);
   const flashRowsRef = useRef<{ rows: number[]; ttlMs: number } | null>(null);
+  const bannerRef = useRef<{ title: string; sub: string; ttlMs: number } | null>(
+    null
+  );
   const shakeMsRef = useRef<number>(0);
-  const calloutRef = useRef<string>("Pick a preset & press Start");
+  const calloutRef = useRef<string>("Ready to drop");
   const gameOverReasonRef = useRef<string>("");
 
-  // Continuous hold tracking for responsive DAS/ARR movement (desktop keyboard & touch buttons)
+  // Keyboard DAS/ARR hold state
   const heldDirectionRef = useRef<"left" | "right" | "down" | null>(null);
   const dasElapsedRef = useRef<number>(0);
   const arrElapsedRef = useRef<number>(0);
-  const touchRepeatTimerRef = useRef<number | null>(null);
+
+  // Touch-only playfield gesture state (tap 1 = rotate, drag ←/→ = move, drag/flick ↓ = drop)
+  const gestureRef = useRef<{
+    id: number;
+    startX: number;
+    startY: number;
+    anchorX: number;
+    anchorY: number;
+    startTime: number;
+    moved: boolean;
+  } | null>(null);
 
   const [hud, setHud] = useState<HudSnapshot>({
     score: 0,
     bestScore: 0,
     level: rules.startLevel,
     lines: 0,
+    tetrises: 0,
     combo: 0,
     maxCombo: 0,
     holdPiece: null,
     canHold: true,
     nextQueue: ["T", "I", "L"],
     garbageProgress: 0,
-    lastCallout: "Pick a preset & press Start",
+    lastCallout: "Ready to drop",
     gameOverReason: "",
   });
 
@@ -438,16 +471,6 @@ export function TetrisGame() {
   useEffect(() => {
     rulesRef.current = rules;
   }, [rules]);
-
-  const stopTouchRepeat = useCallback(() => {
-    if (touchRepeatTimerRef.current !== null) {
-      window.clearTimeout(touchRepeatTimerRef.current);
-      window.clearInterval(touchRepeatTimerRef.current);
-      touchRepeatTimerRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => stopTouchRepeat, [stopTouchRepeat]);
 
   const playSfx = useCallback(
     (
@@ -557,6 +580,7 @@ export function TetrisGame() {
       bestScore: best,
       level: levelRef.current,
       lines: linesRef.current,
+      tetrises: tetrisesRef.current,
       combo: Math.max(0, comboRef.current),
       maxCombo: maxComboRef.current,
       holdPiece: holdRef.current,
@@ -605,7 +629,7 @@ export function TetrisGame() {
       calloutRef.current = "Topped Out";
       statusRef.current = "gameover";
       heldDirectionRef.current = null;
-      stopTouchRepeat();
+      gestureRef.current = null;
       setStatus("gameover");
       playSfx("gameover");
 
@@ -620,7 +644,7 @@ export function TetrisGame() {
       }
       syncHud();
     },
-    [playSfx, stopTouchRepeat, syncHud]
+    [playSfx, syncHud]
   );
 
   const spawnPiece = useCallback(
@@ -692,8 +716,12 @@ export function TetrisGame() {
     const mult = computeRuleMultiplier(rulesRef.current);
 
     if (fullRows.length > 0) {
-      flashRowsRef.current = { rows: fullRows, ttlMs: 120 };
+      flashRowsRef.current = { rows: fullRows, ttlMs: 140 };
       const cleared = fullRows.length;
+      if (cleared >= 4) {
+        tetrisesRef.current += 1;
+      }
+
       const basePoints = [0, 100, 300, 500, 800, 1200][Math.min(5, cleared)];
       comboRef.current += 1;
       maxComboRef.current = Math.max(maxComboRef.current, comboRef.current);
@@ -711,16 +739,36 @@ export function TetrisGame() {
       );
 
       if (cleared >= 4) {
-        calloutRef.current = `TETRIS x${mult} (+${gained})`;
-        shakeMsRef.current = 160;
+        calloutRef.current = `TETRIS! +${gained}`;
+        bannerRef.current = {
+          title: "TETRIS!",
+          sub: `+${gained} PTS`,
+          ttlMs: 950,
+        };
+        shakeMsRef.current = 170;
         playSfx("tetris");
       } else if (levelRef.current > prevLevel) {
-        calloutRef.current = `LEVEL UP -> Lv ${levelRef.current}!`;
+        calloutRef.current = `LEVEL UP -> Lv ${levelRef.current}`;
+        bannerRef.current = {
+          title: `LEVEL ${levelRef.current}`,
+          sub: `${getPaceLabel(levelRef.current)} Pace`,
+          ttlMs: 950,
+        };
         playSfx("clear");
       } else {
-        calloutRef.current = `${
-          cleared === 3 ? "TRIPLE" : cleared === 2 ? "DOUBLE" : "CLEAR"
-        }${comboRef.current > 0 ? ` · ${comboRef.current + 1}x COMBO` : ""}`;
+        const label =
+          cleared === 3 ? "TRIPLE" : cleared === 2 ? "DOUBLE" : "SINGLE";
+        calloutRef.current = `${label}${
+          comboRef.current > 0 ? ` · ${comboRef.current + 1}x COMBO` : ` +${gained}`
+        }`;
+        bannerRef.current = {
+          title: label,
+          sub:
+            comboRef.current > 0
+              ? `+${gained} (${comboRef.current + 1}x COMBO)`
+              : `+${gained} PTS`,
+          ttlMs: 750,
+        };
         playSfx("clear");
       }
 
@@ -800,6 +848,7 @@ export function TetrisGame() {
       scoreRef.current = 0;
       levelRef.current = activeRules.startLevel;
       linesRef.current = 0;
+      tetrisesRef.current = 0;
       comboRef.current = -1;
       maxComboRef.current = 0;
       lockTimerRef.current = 0;
@@ -807,11 +856,13 @@ export function TetrisGame() {
       dropAccRef.current = 0;
       garbageAccRef.current = 0;
       flashRowsRef.current = null;
+      bannerRef.current = null;
       shakeMsRef.current = 0;
       heldDirectionRef.current = null;
+      gestureRef.current = null;
       calloutRef.current = `${
         activeRules.pentominoesEnabled ? "Pentomino" : "Tetris"
-      } Run Started!`;
+      } Run Active`;
       gameOverReasonRef.current = "";
 
       statusRef.current = "playing";
@@ -831,7 +882,7 @@ export function TetrisGame() {
       startGame(presetRules);
     } else {
       levelRef.current = presetRules.startLevel;
-      calloutRef.current = `${PRESETS[presetId].label} selected`;
+      calloutRef.current = `${PRESETS[presetId].label} ready`;
       syncHud();
     }
   };
@@ -859,7 +910,7 @@ export function TetrisGame() {
   const togglePause = useCallback(() => {
     if (statusRef.current === "playing") {
       heldDirectionRef.current = null;
-      stopTouchRepeat();
+      gestureRef.current = null;
       statusRef.current = "paused";
       setStatus("paused");
     } else if (statusRef.current === "paused") {
@@ -867,7 +918,7 @@ export function TetrisGame() {
       statusRef.current = "playing";
       setStatus("playing");
     }
-  }, [stopTouchRepeat]);
+  }, []);
 
   const moveHorizontal = useCallback(
     (dx: -1 | 1) => {
@@ -911,7 +962,7 @@ export function TetrisGame() {
     }
     const mult = computeRuleMultiplier(rulesRef.current);
     scoreRef.current += Math.round(droppedRows * 2 * mult);
-    shakeMsRef.current = Math.max(shakeMsRef.current, 60);
+    shakeMsRef.current = Math.max(shakeMsRef.current, 65);
     playSfx("drop");
     lockActivePiece();
   }, [canPlace, lockActivePiece, playSfx]);
@@ -922,17 +973,34 @@ export function TetrisGame() {
       const p = activeRef.current;
       if (p.kind === "O") return;
       const rotated = rotateMatrix(p.matrix, dir);
-      const kicks: [number, number][] = [
-        [0, 0],
-        [-1, 0],
-        [1, 0],
-        [0, -1],
-        [-1, -1],
-        [1, -1],
-        [-2, 0],
-        [2, 0],
-        [0, -2],
-      ];
+
+      // Improved Guideline-inspired SRS wall kicks for I & 3x3 / Pentomino shapes
+      const kicks: [number, number][] =
+        p.kind === "I"
+          ? [
+              [0, 0],
+              [-1, 0],
+              [1, 0],
+              [-2, 0],
+              [2, 0],
+              [0, -1],
+              [0, 1],
+              [-2, -1],
+              [2, -1],
+            ]
+          : [
+              [0, 0],
+              [-1, 0],
+              [1, 0],
+              [-1, 1],
+              [1, 1],
+              [0, -1],
+              [-1, -1],
+              [1, -1],
+              [-2, 0],
+              [2, 0],
+              [0, -2],
+            ];
 
       for (const [kc, kr] of kicks) {
         if (canPlace(rotated, p.row + kr, p.col + kc)) {
@@ -980,12 +1048,80 @@ export function TetrisGame() {
     syncHud();
   }, [playSfx, spawnPiece, syncHud]);
 
-  const startTouchRepeat = (action: () => void) => {
-    stopTouchRepeat();
-    action();
-    touchRepeatTimerRef.current = window.setTimeout(() => {
-      touchRepeatTimerRef.current = window.setInterval(action, 58);
-    }, 165);
+  // Mobile touch gesture handlers directly on playfield (tap = rotate, drag L/R = move, drag/flick down = drop)
+  const handlePlayfieldPointerDown = (
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    if (statusRef.current !== "playing") return;
+    if (e.pointerType === "mouse") return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button")) return;
+
+    gestureRef.current = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      anchorX: e.clientX,
+      anchorY: e.clientY,
+      startTime: performance.now(),
+      moved: false,
+    };
+
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore capture failure cleanly
+    }
+  };
+
+  const handlePlayfieldPointerMove = (
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    const g = gestureRef.current;
+    if (!g || g.id !== e.pointerId || statusRef.current !== "playing") return;
+
+    const dx = e.clientX - g.anchorX;
+    const dy = e.clientY - g.anchorY;
+
+    if (Math.abs(dx) >= GESTURE_STEP_X && Math.abs(dx) >= Math.abs(dy) * 0.85) {
+      const steps = Math.trunc(dx / GESTURE_STEP_X);
+      const dir = steps > 0 ? 1 : -1;
+      for (let i = 0; i < Math.abs(steps); i++) {
+        moveHorizontal(dir);
+      }
+      g.anchorX += steps * GESTURE_STEP_X;
+      g.anchorY = e.clientY;
+      g.moved = true;
+    } else if (dy >= GESTURE_STEP_Y && dy > Math.abs(dx) * 1.15) {
+      const steps = Math.trunc(dy / GESTURE_STEP_Y);
+      for (let i = 0; i < steps; i++) {
+        softDrop();
+      }
+      g.anchorY += steps * GESTURE_STEP_Y;
+      g.anchorX = e.clientX;
+      g.moved = true;
+    }
+  };
+
+  const handlePlayfieldPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gestureRef.current;
+    if (!g || g.id !== e.pointerId) return;
+    gestureRef.current = null;
+
+    if (statusRef.current !== "playing") return;
+
+    const totalDx = e.clientX - g.startX;
+    const totalDy = e.clientY - g.startY;
+    const elapsed = performance.now() - g.startTime;
+
+    if (!g.moved && Math.hypot(totalDx, totalDy) < 12 && elapsed < 320) {
+      rotatePiece(1);
+      return;
+    }
+
+    if (totalDy >= 52 && elapsed < 240 && Math.abs(totalDx) < 42) {
+      hardDrop();
+    }
   };
 
   // Keyboard bindings with smooth DAS/ARR hold support
@@ -1110,7 +1246,7 @@ export function TetrisGame() {
     const pauseIfPlaying = (reason: string) => {
       if (statusRef.current !== "playing") return;
       heldDirectionRef.current = null;
-      stopTouchRepeat();
+      gestureRef.current = null;
       statusRef.current = "paused";
       setStatus("paused");
       calloutRef.current = reason;
@@ -1144,7 +1280,7 @@ export function TetrisGame() {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       observer?.disconnect();
     };
-  }, [stopTouchRepeat, syncHud]);
+  }, [syncHud]);
 
   // Main animation, DAS/ARR input repeat, and gravity loop
   useEffect(() => {
@@ -1163,12 +1299,12 @@ export function TetrisGame() {
       ctx.fillStyle = palette.fill;
       ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
 
-      // Top/left crisp bevel
+      // Crisp specular highlight
       ctx.fillStyle = palette.glow;
       ctx.fillRect(x + 1, y + 1, CELL - 2, 3);
       ctx.fillRect(x + 1, y + 1, 3, CELL - 2);
 
-      // Bottom/right shadow bevel
+      // Crisp bevel shade
       ctx.fillStyle = palette.shade;
       ctx.fillRect(x + 1, y + CELL - 4, CELL - 2, 3);
       ctx.fillRect(x + CELL - 4, y + 1, 3, CELL - 2);
@@ -1199,7 +1335,6 @@ export function TetrisGame() {
       lastTimeRef.current = now;
 
       if (statusRef.current === "playing" && activeRef.current) {
-        // Handle smooth DAS / ARR horizontal or soft-drop hold
         const held = heldDirectionRef.current;
         if (held) {
           dasElapsedRef.current += dt;
@@ -1234,7 +1369,6 @@ export function TetrisGame() {
           lockTimerRef.current = 0;
         }
 
-        // Rising stack row push timer
         const intervalSec = rulesRef.current.garbageIntervalSec;
         if (intervalSec > 0) {
           garbageAccRef.current += dt;
@@ -1259,11 +1393,17 @@ export function TetrisGame() {
         }
       }
 
+      if (bannerRef.current) {
+        bannerRef.current.ttlMs -= dt;
+        if (bannerRef.current.ttlMs <= 0) {
+          bannerRef.current = null;
+        }
+      }
+
       if (shakeMsRef.current > 0) {
         shakeMsRef.current = Math.max(0, shakeMsRef.current - dt);
       }
 
-      // Draw well
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (shakeMsRef.current > 0) {
         const shakeX = (Math.random() - 0.5) * 3.2;
@@ -1274,12 +1414,12 @@ export function TetrisGame() {
       ctx.fillStyle = "#151A22";
       ctx.fillRect(0, 0, BOARD_W, BOARD_H);
 
-      // Danger top 3-row tint
+      // Subtle top danger zone gradient
       ctx.fillStyle = "rgba(217, 79, 79, 0.08)";
       ctx.fillRect(0, 0, BOARD_W, CELL * 3);
 
       // Subtle coordinate grid
-      ctx.strokeStyle = "rgba(247, 243, 235, 0.06)";
+      ctx.strokeStyle = "rgba(247, 243, 235, 0.055)";
       ctx.lineWidth = 1;
       for (let c = 1; c < COLS; c++) {
         ctx.beginPath();
@@ -1303,7 +1443,7 @@ export function TetrisGame() {
         }
       }
 
-      // Active piece + ghost shadow
+      // Active piece + soft tinted landing ghost silhouette
       const piece = activeRef.current;
       if (piece) {
         if (rulesRef.current.ghostEnabled) {
@@ -1320,6 +1460,10 @@ export function TetrisGame() {
                 const gc = piece.col + c;
                 if (gr >= 0 && gr < ROWS) {
                   ctx.save();
+                  ctx.globalAlpha = 0.16;
+                  ctx.fillStyle = pColor.fill;
+                  ctx.fillRect(gc * CELL + 2, gr * CELL + 2, CELL - 4, CELL - 4);
+                  ctx.globalAlpha = 0.85;
                   ctx.strokeStyle = pColor.fill;
                   ctx.lineWidth = 1.6;
                   ctx.setLineDash([4, 3]);
@@ -1347,19 +1491,37 @@ export function TetrisGame() {
           }
         }
 
-        // Subtle lock-delay indicator strip at top of well when grounded
         if (lockTimerRef.current > 0) {
           const lockRatio = Math.min(1, lockTimerRef.current / LOCK_DELAY_MS);
-          ctx.fillStyle = "rgba(217, 107, 39, 0.85)";
+          ctx.fillStyle = "rgba(217, 107, 39, 0.9)";
           ctx.fillRect(0, 0, BOARD_W * (1 - lockRatio), 3);
         }
       }
 
       if (flashRowsRef.current) {
-        ctx.fillStyle = "rgba(255, 253, 249, 0.38)";
+        ctx.fillStyle = "rgba(255, 253, 249, 0.45)";
         for (const r of flashRowsRef.current.rows) {
           ctx.fillRect(0, r * CELL, BOARD_W, CELL);
         }
+      }
+
+      if (bannerRef.current && ctx.fillText) {
+        const bAlpha = Math.min(1, bannerRef.current.ttlMs / 250);
+        ctx.save();
+        ctx.globalAlpha = bAlpha;
+        ctx.fillStyle = "rgba(21, 26, 34, 0.84)";
+        ctx.fillRect(BOARD_W / 2 - 74, 24, 148, 40);
+        ctx.strokeStyle = "#EA8343";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(BOARD_W / 2 - 74, 24, 148, 40);
+        ctx.fillStyle = "#F7F3EB";
+        ctx.font = "bold 13px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(bannerRef.current.title, BOARD_W / 2, 41);
+        ctx.fillStyle = "#E5B94C";
+        ctx.font = "bold 10px monospace";
+        ctx.fillText(bannerRef.current.sub, BOARD_W / 2, 56);
+        ctx.restore();
       }
 
       rafRef.current = requestAnimationFrame(renderFrame);
@@ -1380,6 +1542,9 @@ export function TetrisGame() {
   ]);
 
   const effectiveBest = Math.max(storedBest, hud.bestScore);
+  const isNewBest = hud.score > 0 && hud.score >= effectiveBest;
+  const levelProgressPct = Math.round(((hud.lines % 10) / 10) * 100);
+  const linesToNext = 10 - (hud.lines % 10);
 
   return (
     <div ref={cabinetRef} className="ink-card overflow-hidden rounded-3xl">
@@ -1393,8 +1558,8 @@ export function TetrisGame() {
           <span className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-[var(--ink-primary)]">
             {ruleMultiplier.toFixed(2)}x Score Multiplier
           </span>
-          <span className="hidden font-mono-tech text-xs text-[var(--ink-secondary)] md:inline">
-            ← → Move (Hold glides) · ↑/X Rotate · Z CCW · C Hold · Space Drop
+          <span className="hidden font-mono-tech text-xs text-[var(--ink-secondary)] lg:inline">
+            ← → Move · ↑ / X Rotate · Z CCW · C Hold · Space Drop
           </span>
         </div>
 
@@ -1448,9 +1613,58 @@ export function TetrisGame() {
 
       {/* Main Cabinet Body */}
       <div className="grid gap-6 bg-[var(--bg-paper)] p-4 sm:p-6 lg:grid-cols-12">
-        {/* Left/Center: 10x20 Canvas Playfield */}
+        {/* Left/Center: Playfield + Mobile Mini Next Preview & Hold Only */}
         <div className="flex flex-col items-center lg:col-span-5">
-          <div className="relative flex min-h-[430px] w-full max-w-[290px] items-center justify-center rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-2 shadow-[0_4px_0_var(--border-ink)]">
+          {/* Mobile Compact Strip: Score, Lv & Small Visual Preview of Next Block */}
+          <div className="mb-3 flex w-full max-w-[300px] items-center justify-between gap-2 rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] px-3 py-2 shadow-[0_3px_0_var(--border-ink)] lg:hidden">
+            <div className="flex items-center gap-3">
+              <div>
+                <p className="font-mono-tech text-[9px] font-bold text-[var(--ink-muted)] uppercase">
+                  Score
+                </p>
+                <p className="font-mono-tech text-sm font-extrabold tabular-nums text-[var(--ink-primary)]">
+                  {hud.score}
+                </p>
+              </div>
+              <div className="h-6 w-[1.5px] bg-[var(--border-soft)]" />
+              <div>
+                <p className="font-mono-tech text-[9px] font-bold text-[var(--ink-muted)] uppercase">
+                  Level
+                </p>
+                <p className="font-mono-tech text-sm font-extrabold tabular-nums text-[var(--accent-blue)]">
+                  Lv {hud.level}
+                </p>
+              </div>
+              <div className="h-6 w-[1.5px] bg-[var(--border-soft)]" />
+              <div>
+                <p className="font-mono-tech text-[9px] font-bold text-[var(--ink-muted)] uppercase">
+                  Lines
+                </p>
+                <p className="font-mono-tech text-sm font-extrabold tabular-nums text-[var(--accent-green)]">
+                  {hud.lines}
+                </p>
+              </div>
+            </div>
+
+            {/* Small visual preview of next block in mobile view */}
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--border-ink)] bg-[#151A22] px-2.5 py-1.5">
+              <span className="font-mono-tech text-[9px] font-bold text-[#9BA6B8] uppercase">
+                Next
+              </span>
+              <div className="flex h-7 w-9 items-center justify-center">
+                <MiniPiecePreview kind={hud.nextQueue[0] ?? null} cellSize={6} />
+              </div>
+            </div>
+          </div>
+
+          {/* 10x20 Playfield with native touch-only gesture support (tap rotate, drag L/R/down) */}
+          <div
+            onPointerDown={handlePlayfieldPointerDown}
+            onPointerMove={handlePlayfieldPointerMove}
+            onPointerUp={handlePlayfieldPointerEnd}
+            onPointerCancel={handlePlayfieldPointerEnd}
+            className="relative flex min-h-[430px] w-full max-w-[290px] touch-none select-none items-center justify-center rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-2 shadow-[0_4px_0_var(--border-ink)]"
+          >
             <canvas
               ref={canvasRef}
               aria-label="Tetris playfield"
@@ -1461,7 +1675,7 @@ export function TetrisGame() {
             {status === "start" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/88 p-5 text-center backdrop-blur-[2px]">
                 <p className="font-mono-tech text-[11px] font-bold tracking-widest text-[#EA8343] uppercase">
-                  Custom Arcade Engine
+                  Arcade Engine
                 </p>
                 <h3 className="mt-2 font-serif-display text-2xl font-bold text-[#F7F3EB]">
                   Tetris
@@ -1491,7 +1705,7 @@ export function TetrisGame() {
                   Paused
                 </h3>
                 <p className="mt-1 font-mono-tech text-xs text-[#CBD3DF]">
-                  Press P or Resume to keep playing
+                  Tap Resume or press P to keep playing
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                   <button
@@ -1563,173 +1777,216 @@ export function TetrisGame() {
             )}
           </div>
 
-          {/* Mobile & Touch Controls (with hold-to-slide support) */}
-          <div className="mt-4 w-full max-w-[320px] space-y-2">
-            <div className="grid grid-cols-5 gap-1.5">
-              <button
-                type="button"
-                onPointerDown={() => startTouchRepeat(() => moveHorizontal(-1))}
-                onPointerUp={stopTouchRepeat}
-                onPointerLeave={stopTouchRepeat}
-                onPointerCancel={stopTouchRepeat}
-                aria-label="Move piece left"
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => rotatePiece(-1)}
-                aria-label="Rotate counterclockwise"
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onPointerDown={() => startTouchRepeat(() => softDrop())}
-                onPointerUp={stopTouchRepeat}
-                onPointerLeave={stopTouchRepeat}
-                onPointerCancel={stopTouchRepeat}
-                aria-label="Soft drop"
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
-              >
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => rotatePiece(1)}
-                aria-label="Rotate clockwise"
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
-              >
-                <RotateCw className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onPointerDown={() => startTouchRepeat(() => moveHorizontal(1))}
-                onPointerUp={stopTouchRepeat}
-                onPointerLeave={stopTouchRepeat}
-                onPointerCancel={stopTouchRepeat}
-                aria-label="Move piece right"
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => holdCurrentPiece()}
-                disabled={!rules.holdEnabled}
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-beige)] px-3 text-xs font-bold text-[var(--ink-primary)] disabled:opacity-45"
-              >
-                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Hold (C)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => hardDrop()}
-                className="ink-button flex h-11 touch-manipulation select-none items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-orange-fill)] px-3 text-xs font-bold text-[#FFFDF9]"
-              >
-                <span>Drop Now (Space)</span>
-              </button>
-            </div>
+          {/* Mobile Touch Guide + Hold-only action bar (removed arrow/rotate/drop buttons for mobile) */}
+          <div className="mt-3 flex w-full max-w-[300px] items-center justify-between gap-3 lg:hidden">
+            <p className="font-mono-tech text-[11px] leading-snug text-[var(--ink-secondary)]">
+              <strong className="text-[var(--ink-primary)]">Tap</strong> rotate ·{" "}
+              <strong className="text-[var(--ink-primary)]">Drag</strong> ←/→ &amp; ↓
+            </p>
+            <button
+              type="button"
+              onClick={() => holdCurrentPiece()}
+              disabled={!rules.holdEnabled || !hud.canHold}
+              aria-label="Hold piece"
+              className="ink-button inline-flex min-h-[44px] shrink-0 touch-manipulation select-none items-center gap-1.5 rounded-xl bg-[var(--bg-beige)] px-4 py-2 text-xs font-bold text-[var(--ink-primary)] disabled:opacity-45"
+            >
+              <Layers className="h-3.5 w-3.5 text-[var(--accent-orange)]" aria-hidden="true" />
+              <span>Hold</span>
+            </button>
           </div>
         </div>
 
-        {/* Right Panel: Telemetry, Next/Hold Queues, and Rule Customizer */}
+        {/* Right Panel: Upgraded Telemetry Cards, Hold/Next Queues & Customizer */}
         <div className="flex flex-col justify-between gap-5 lg:col-span-7">
           {/* Scoreboard + Hold/Next Queues */}
           <div className="grid gap-4 sm:grid-cols-12">
             <div className="grid grid-cols-2 gap-3 sm:col-span-7">
-              <div className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-surface)] p-3.5">
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Score
-                </p>
-                <p className="mt-1 font-mono-tech text-2xl font-extrabold text-[var(--ink-primary)]">
-                  {hud.score}
-                </p>
-                <p className="mt-0.5 break-words font-mono-tech text-[11px] font-semibold leading-snug text-[var(--accent-orange)]">
-                  {hud.lastCallout}
-                </p>
+              {/* Score Card */}
+              <div className="ink-card flex flex-col justify-between overflow-hidden rounded-2xl">
+                <div className="h-1.5 w-full bg-[var(--accent-orange)]" />
+                <div className="p-3.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      Score
+                    </span>
+                    <span className="rounded-md bg-[var(--accent-orange-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-orange)]">
+                      {ruleMultiplier.toFixed(2)}x
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-mono-tech text-2xl font-extrabold tabular-nums tracking-tight text-[var(--ink-primary)]">
+                    {hud.score.toLocaleString()}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1 truncate font-mono-tech text-[11px] font-semibold text-[var(--accent-orange)]">
+                    <Flame className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{hud.lastCallout}</span>
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-surface)] p-3.5">
-                <p className="flex items-center gap-1 font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  <Trophy
-                    className="h-3 w-3 text-[var(--accent-mustard)]"
-                    aria-hidden="true"
-                  />
-                  <span>Best</span>
-                </p>
-                <p className="mt-1 font-mono-tech text-2xl font-extrabold text-[var(--ink-primary)]">
-                  {effectiveBest}
-                </p>
-                <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--ink-secondary)]">
-                  Max Combo: {hud.maxCombo}
-                </p>
+              {/* Best Card */}
+              <div className="ink-card flex flex-col justify-between overflow-hidden rounded-2xl">
+                <div className="h-1.5 w-full bg-[var(--accent-mustard)]" />
+                <div className="p-3.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      <Trophy
+                        className="h-3 w-3 text-[var(--accent-mustard)]"
+                        aria-hidden="true"
+                      />
+                      <span>Best</span>
+                    </span>
+                    {isNewBest && (
+                      <span className="rounded-md bg-[var(--accent-mustard-soft)] px-1.5 py-0.5 font-mono-tech text-[9.5px] font-bold text-[var(--accent-mustard)] uppercase">
+                        New Best
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1.5 font-mono-tech text-2xl font-extrabold tabular-nums tracking-tight text-[var(--ink-primary)]">
+                    {effectiveBest.toLocaleString()}
+                  </p>
+                  <p className="mt-1 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]">
+                    Peak Streak: {hud.maxCombo}x
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-surface)] p-3.5">
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Speed Level
-                </p>
-                <p className="mt-1 font-mono-tech text-xl font-extrabold text-[var(--accent-blue)]">
-                  Lv {hud.level}
-                </p>
-                <p className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
-                  {getDropIntervalMs(hud.level)} ms/drop
-                </p>
+              {/* Speed Level Card */}
+              <div className="ink-card flex flex-col justify-between overflow-hidden rounded-2xl">
+                <div className="h-1.5 w-full bg-[var(--accent-blue)]" />
+                <div className="p-3.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      <Gauge
+                        className="h-3 w-3 text-[var(--accent-blue)]"
+                        aria-hidden="true"
+                      />
+                      <span>Level</span>
+                    </span>
+                    <span className="rounded-md bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-blue)]">
+                      {getPaceLabel(hud.level)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                    <p className="font-mono-tech text-2xl font-extrabold tabular-nums text-[var(--accent-blue)]">
+                      Lv {hud.level}
+                    </p>
+                    <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                      {getDropIntervalMs(hud.level)} ms
+                    </span>
+                  </div>
+                  <div className="mt-2">
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-beige)]"
+                    >
+                      <div
+                        className="h-full rounded-full bg-[var(--accent-blue)] transition-[width] duration-200"
+                        style={{ width: `${levelProgressPct}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 font-mono-tech text-[10px] text-[var(--ink-muted)]">
+                      {linesToNext} line{linesToNext === 1 ? "" : "s"} to Lv{" "}
+                      {Math.min(18, hud.level + 1)}
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-surface)] p-3.5">
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Lines Cleared
-                </p>
-                <p className="mt-1 font-mono-tech text-xl font-extrabold text-[var(--accent-green)]">
-                  {hud.lines}
-                </p>
-                <p className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
-                  {rules.garbageIntervalSec > 0
-                    ? `Row push ${Math.round(hud.garbageProgress * 100)}%`
-                    : "Row push OFF"}
-                </p>
+              {/* Lines Cleared Card */}
+              <div className="ink-card flex flex-col justify-between overflow-hidden rounded-2xl">
+                <div className="h-1.5 w-full bg-[var(--accent-green)]" />
+                <div className="p-3.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      <Sparkles
+                        className="h-3 w-3 text-[var(--accent-green)]"
+                        aria-hidden="true"
+                      />
+                      <span>Lines</span>
+                    </span>
+                    <span className="rounded-md bg-[var(--accent-green-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-green)]">
+                      {hud.tetrises} Tetris
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-mono-tech text-2xl font-extrabold tabular-nums text-[var(--accent-green)]">
+                    {hud.lines}
+                  </p>
+                  {rules.garbageIntervalSec > 0 ? (
+                    <div className="mt-2">
+                      <div
+                        aria-hidden="true"
+                        className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-beige)]"
+                      >
+                        <div
+                          className="h-full rounded-full bg-[var(--accent-orange)] transition-[width] duration-100"
+                          style={{
+                            width: `${Math.round(hud.garbageProgress * 100)}%`,
+                          }}
+                        />
+                      </div>
+                      <p className="mt-1 font-mono-tech text-[10px] text-[var(--accent-orange)]">
+                        Row push {Math.round(hud.garbageProgress * 100)}%
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-2 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                      Floor: Steady
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Hold & Next 3 Preview */}
+            {/* Hold & Next 3 Queue */}
             <div className="flex flex-col gap-3 sm:col-span-5">
-              <div className="rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3">
+              <div className="rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3.5 shadow-[0_3px_0_var(--border-ink)]">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[10px] font-bold text-[#9AA5B5] uppercase">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#CBD3DF] uppercase">
                     Hold Slot
                   </span>
-                  <span className="font-mono-tech text-[10px] text-[#EA8343]">
-                    {rules.holdEnabled ? "C / Shift" : "DISABLED"}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => holdCurrentPiece()}
+                    disabled={!rules.holdEnabled || !hud.canHold || status !== "playing"}
+                    className="rounded-md border border-[#334158] bg-[#1E2736] px-2 py-0.5 font-mono-tech text-[10px] font-bold text-[#EA8343] hover:border-[#EA8343] disabled:opacity-50"
+                  >
+                    {rules.holdEnabled ? "C / Tap" : "LOCKED"}
+                  </button>
                 </div>
-                <div className="mt-2 flex min-h-[48px] items-center justify-center">
+                <div className="mt-2 flex min-h-[46px] items-center justify-center rounded-xl border border-[#283344] bg-[#1B222E] py-1.5">
                   {rules.holdEnabled ? (
                     <MiniPiecePreview kind={hud.holdPiece} />
                   ) : (
-                    <span className="font-mono-tech text-[11px] text-[#9BA6B8]">
-                      LOCKED RULE
+                    <span className="font-mono-tech text-[10px] text-[#9BA6B8]">
+                      HOLD DISABLED
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="flex-1 rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3">
-                <span className="font-mono-tech text-[10px] font-bold text-[#9AA5B5] uppercase">
-                  Next 3 Pieces
-                </span>
+              <div className="flex-1 rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3.5 shadow-[0_3px_0_var(--border-ink)]">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#CBD3DF] uppercase">
+                    Up Next
+                  </span>
+                  <span className="font-mono-tech text-[10px] text-[#9BA6B8]">
+                    Queue (3)
+                  </span>
+                </div>
                 <div className="mt-2.5 grid grid-cols-3 gap-2">
                   {hud.nextQueue.slice(0, 3).map((kind, i) => (
                     <div
                       key={`${kind}-${i}`}
-                      className="flex min-h-[46px] items-center justify-center rounded-lg border border-[#283344] bg-[#1B222E] p-1"
+                      className={`flex min-h-[50px] items-center justify-center rounded-xl border p-1 ${
+                        i === 0
+                          ? "border-[#EA8343]/70 bg-[#222B3B]"
+                          : "border-[#283344] bg-[#1B222E]"
+                      }`}
                     >
-                      <MiniPiecePreview kind={kind} />
+                      <MiniPiecePreview
+                        kind={kind}
+                        cellSize={i === 0 ? 10 : 8}
+                      />
                     </div>
                   ))}
                 </div>
@@ -1745,14 +2002,13 @@ export function TetrisGame() {
                   className="h-3.5 w-3.5 text-[var(--accent-orange)]"
                   aria-hidden="true"
                 />
-                <span>Customize Rules</span>
+                <span>Game Modes &amp; Rules</span>
               </p>
               <span className="font-hand text-base text-[var(--accent-blue)]">
-                Extra challenge = bigger score multiplier
+                Higher challenge boosts multiplier
               </span>
             </div>
 
-            {/* 4 Presets */}
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {(Object.keys(PRESETS) as PresetId[]).map((id) => {
                 const preset = PRESETS[id];
@@ -1789,7 +2045,7 @@ export function TetrisGame() {
             <div className="mt-4 grid gap-2.5 border-t border-[var(--border-soft)] pt-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Start Gravity
+                  Start Level
                 </p>
                 <div className="mt-1 flex gap-1">
                   {([1, 3, 5, 8] as const).map((lv) => (

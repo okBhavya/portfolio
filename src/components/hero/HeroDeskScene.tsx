@@ -431,7 +431,7 @@ export function HeroDeskScene() {
           className="hero-img-day block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
         />
         <Image
-          src="/hero/desk-night-v8.png"
+          src="/hero/desk-night-v9.png"
           width={NIGHT_DIMENSIONS.width}
           height={NIGHT_DIMENSIONS.height}
           loading={isNight || preloadOther ? "eager" : "lazy"}

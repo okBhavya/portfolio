@@ -68,6 +68,7 @@ describe("Bhavya Gupta Portfolio", () => {
 
     expect(screen.getByText(/Courses I've Learnt/i)).toBeInTheDocument();
     expect(screen.getByText("Human-Computer Interaction")).toBeInTheDocument();
+    expect(screen.queryByText(/Oasis|Apogee/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: /How I Approach a Problem/i })
     ).toBeInTheDocument();
@@ -242,12 +243,20 @@ describe("Bhavya Gupta Portfolio", () => {
     renderApp();
 
     expect(
-      screen.getByRole("heading", { level: 2, name: /play fun game tetris/i })
+      screen.getByRole("heading", { level: 2, name: /^play tetris$/i })
     ).toBeInTheDocument();
 
     const blindBtn = await screen.findByRole("button", { name: /^Blind Drop/i });
     fireEvent.click(blindBtn);
-    expect(screen.getByText(/1\.20x Score Multiplier/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/1\.20x/i).length).toBeGreaterThanOrEqual(1);
+
+    // Bottom D-pad buttons removed cleanly in favor of touch gestures + single Hold button
+    expect(
+      screen.queryByRole("button", { name: "Move piece left" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Hold piece" })
+    ).toBeInTheDocument();
 
     const expSection = screen.getByRole("region", {
       name: /work experience/i,

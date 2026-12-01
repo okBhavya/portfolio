@@ -12,6 +12,25 @@ import { profileConfig } from "@/data/profile";
 import { SignatureSvg } from "@/components/SignatureSvg";
 import { SectionReveal } from "@/components/SectionReveal";
 
+const FOCUS_PILLARS = [
+  {
+    label: "Applied AI & Control",
+    detail: "World models, continual RL & safety filters",
+  },
+  {
+    label: "Clinical & Geo ML",
+    detail: "Hospital NER & Sentinel-1 SAR segmentation",
+  },
+  {
+    label: "Product & Analytics",
+    detail: "SU App ₹12 Cr+ logs, DuckDB & CUPED A/B",
+  },
+  {
+    label: "Full-Stack Systems",
+    detail: "TypeScript MV3, FastAPI & automated tests",
+  },
+];
+
 export function AboutSection() {
   const [selectedStepId, setSelectedStepId] = useState<string>(
     profileConfig.problemApproachFlow[0].id
@@ -42,51 +61,73 @@ export function AboutSection() {
           </div>
         </SectionReveal>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          {/* Left Column: Compact Positioning, Education & Courses Card (hugs content cleanly, zero dead vertical gap) */}
-          <SectionReveal delay={0.06} className="lg:col-span-5 lg:self-start">
-            <div className="ink-card rounded-3xl p-6 sm:p-7">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[var(--border-ink)] bg-[#FFFDF9] p-1 shadow-[0_2px_0_var(--border-ink)]">
+        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
+          {/* Left Column: Full-height Education, Focus Areas & Courses Card (matches right card height on laptop) */}
+          <SectionReveal delay={0.06} className="flex lg:col-span-5">
+            <div className="ink-card flex h-full w-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+              <div>
+                <div className="flex items-center gap-3.5">
                   <Image
                     src="/images/bits-pilani-logo.png"
                     alt="BITS Pilani logo"
-                    width={48}
-                    height={48}
-                    className="h-full w-full object-contain"
+                    width={56}
+                    height={56}
+                    className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_0_2px_rgba(255,253,249,0.75)]"
                   />
+                  <div>
+                    <p className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                      {profileConfig.education.shortName}
+                    </p>
+                    <h3 className="mt-0.5 font-serif-display text-lg font-bold leading-snug text-[var(--ink-primary)] sm:text-xl">
+                      {profileConfig.education.institution}
+                    </h3>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                    {profileConfig.education.shortName}
-                  </p>
-                  <h3 className="mt-0.5 font-serif-display text-lg font-bold leading-snug text-[var(--ink-primary)] sm:text-xl">
-                    {profileConfig.education.institution}
-                  </h3>
-                </div>
-              </div>
 
-              <p className="mt-4 text-sm font-semibold text-[var(--ink-secondary)]">
-                {profileConfig.education.degree}
-              </p>
-              <p className="mt-0.5 font-mono-tech text-xs text-[var(--ink-muted)]">
-                {profileConfig.education.period} ·{" "}
-                {profileConfig.education.location}
-              </p>
-
-              <div className="mt-5">
-                <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                  Courses I&apos;ve Learnt
+                <p className="mt-4 text-sm font-semibold text-[var(--ink-secondary)]">
+                  {profileConfig.education.degree}
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {profileConfig.courses.map((course) => (
-                    <span
-                      key={course}
-                      className="rounded-lg border border-[var(--border-ink)]/35 bg-[var(--bg-beige)]/75 px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)]"
-                    >
-                      {course}
-                    </span>
-                  ))}
+                <p className="mt-0.5 font-mono-tech text-xs text-[var(--ink-muted)]">
+                  {profileConfig.education.period} ·{" "}
+                  {profileConfig.education.location}
+                </p>
+
+                {/* Focus Pillars fill vertical rhythm naturally on laptop view */}
+                <div className="mt-6">
+                  <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                    Where I Spend My Time
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {FOCUS_PILLARS.map((pillar) => (
+                      <div
+                        key={pillar.label}
+                        className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3"
+                      >
+                        <p className="font-mono-tech text-[11px] font-bold text-[var(--accent-orange)]">
+                          {pillar.label}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                          {pillar.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                    Courses I&apos;ve Learnt
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {profileConfig.courses.map((course) => (
+                      <span
+                        key={course}
+                        className="rounded-lg border border-[var(--border-ink)]/35 bg-[var(--bg-beige)]/75 px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)]"
+                      >
+                        {course}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -100,24 +141,26 @@ export function AboutSection() {
           </SectionReveal>
 
           {/* Right Column: Dedicated How I Approach a Problem Flowchart & Fixed-Height Breakdown */}
-          <SectionReveal delay={0.12} className="lg:col-span-7">
-            <div className="ink-card rounded-3xl p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                  <GitMerge className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Engineering Workflow</span>
-                </span>
-                <span className="font-hand text-base font-semibold text-[var(--accent-blue)]">
-                  Click any stage in the flow to inspect
-                </span>
-              </div>
+          <SectionReveal delay={0.12} className="flex lg:col-span-7">
+            <div className="ink-card flex h-full w-full flex-col justify-between rounded-3xl p-6 sm:p-8">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                    <GitMerge className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Engineering Workflow</span>
+                  </span>
+                  <span className="font-hand text-base font-semibold text-[var(--accent-blue)]">
+                    Click any stage in the flow to inspect
+                  </span>
+                </div>
 
-              <h3 className="text-balance mt-2 font-serif-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
-                How I Approach a Problem
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                {profileConfig.problemApproachIntro}
-              </p>
+                <h3 className="text-balance mt-2 font-serif-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
+                  How I Approach a Problem
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                  {profileConfig.problemApproachIntro}
+                </p>
+              </div>
 
               {/* Interactive Engineering Decision Flowchart */}
               <div className="bg-notebook-grid mt-6 rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-paper)] p-4 sm:p-5">
@@ -169,7 +212,7 @@ export function AboutSection() {
                   })}
                 </div>
 
-                {/* Feedback Loop Indicator (keeps Step 01 together) */}
+                {/* Feedback Loop Indicator */}
                 <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-soft)] bg-[var(--bg-surface)]/85 px-3 py-2 font-mono-tech text-[11px] text-[var(--ink-secondary)]">
                   <RefreshCw
                     className="h-3.5 w-3.5 shrink-0 text-[var(--accent-orange)]"
@@ -184,7 +227,7 @@ export function AboutSection() {
                   </span>
                 </div>
 
-                {/* Active Stage Deep-Dive (consistent min-height avoids layout jump) */}
+                {/* Active Stage Deep-Dive */}
                 <div className="mt-4 flex min-h-[245px] flex-col justify-between rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-surface)] p-4 sm:min-h-[215px] sm:p-5">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
