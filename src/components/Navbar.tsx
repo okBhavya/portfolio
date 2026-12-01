@@ -32,7 +32,7 @@ export function Navbar() {
 
     if (elements.length === 0) return;
 
-    const visibilityRatios = new Map<string, number>();
+    const intersectingHeights = new Map<string, number>();
 
     const onTopEdgeScroll = () => {
       if (window.scrollY < 100) {
@@ -49,9 +49,9 @@ export function Navbar() {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            visibilityRatios.set(
+            intersectingHeights.set(
               entry.target.id,
-              entry.isIntersecting ? entry.intersectionRatio : 0
+              entry.isIntersecting ? entry.intersectionRect.height : 0
             );
           }
           if (window.scrollY < 100) {
@@ -59,19 +59,19 @@ export function Navbar() {
             return;
           }
           let bestId: string | null = null;
-          let bestRatio = 0;
+          let bestHeight = 0;
           for (const s of NAV_SECTIONS) {
-            const r = visibilityRatios.get(s.id) ?? 0;
-            if (r > bestRatio) {
-              bestRatio = r;
+            const h = intersectingHeights.get(s.id) ?? 0;
+            if (h > 0 && h >= bestHeight) {
+              bestHeight = h;
               bestId = s.id;
             }
           }
           if (bestId) setActiveId(bestId);
         },
         {
-          rootMargin: "-18% 0px -55% 0px",
-          threshold: [0, 0.15, 0.35, 0.6],
+          rootMargin: "-84px 0px -60% 0px",
+          threshold: [0, 0.02, 0.1, 0.25, 0.5, 0.8],
         }
       );
 

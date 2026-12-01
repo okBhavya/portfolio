@@ -33,6 +33,14 @@ export default function NotFound() {
           >
             <span>View Projects</span>
           </Link>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
+          >
+            <span>Resume PDF</span>
+          </a>
         </div>
       </div>
     </div>

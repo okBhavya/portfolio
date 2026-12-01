@@ -50,7 +50,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="border-b-2 border-[var(--border-soft)] pt-4 pb-14 sm:pt-6 sm:pb-18"
+      className="border-b-2 border-[var(--border-soft)] pt-4 pb-16 sm:pt-6 sm:pb-20"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Top Centerpiece: Floating Hand-Drawn Interactive Workdesk */}
