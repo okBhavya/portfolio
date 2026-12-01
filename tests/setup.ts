@@ -58,7 +58,9 @@ Object.defineProperty(window, "matchMedia", {
   writable: true,
   configurable: true,
   value: (query: string) => ({
-    matches: false,
+    matches: query.includes("min-width: 768px")
+      ? window.innerWidth >= 768
+      : false,
     media: query,
     onchange: null,
     addListener: () => {},

@@ -50,3 +50,56 @@ function getServerSnapshot(): boolean {
 export function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
+
+const DESKTOP_QUERY = "(min-width: 768px)";
+let desktopMql: MediaQueryList | null = null;
+const desktopListeners = new Set<() => void>();
+
+function getDesktopMql(): MediaQueryList | null {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return null;
+  }
+  if (!desktopMql) {
+    desktopMql = window.matchMedia(DESKTOP_QUERY);
+  }
+  return desktopMql;
+}
+
+function handleDesktopChange() {
+  for (const cb of desktopListeners) cb();
+}
+
+function subscribeDesktop(callback: () => void): () => void {
+  const mql = getDesktopMql();
+  if (!mql) return () => {};
+  if (desktopListeners.size === 0) {
+    mql.addEventListener("change", handleDesktopChange);
+  }
+  desktopListeners.add(callback);
+  return () => {
+    desktopListeners.delete(callback);
+    if (desktopListeners.size === 0) {
+      mql.removeEventListener("change", handleDesktopChange);
+    }
+  };
+}
+
+function getDesktopSnapshot(): boolean {
+  return getDesktopMql()?.matches ?? true;
+}
+
+function getDesktopServerSnapshot(): boolean {
+  return true;
+}
+
+/** Tracks whether the viewport meets desktop carousel width (>= 768px). */
+export function useIsDesktopViewport(): boolean {
+  return useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
+}

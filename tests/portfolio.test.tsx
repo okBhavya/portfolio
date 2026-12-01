@@ -130,17 +130,35 @@ describe("Bhavya Gupta Portfolio", () => {
       name: /experiments & systems i've built/i,
     });
 
+    // Wait for dynamic-imported desktop CircularCarousel chunk in jsdom
+    const carouselEl = await within(projectsSection).findByRole("region", {
+      name: "Projects circular carousel",
+    });
+
     // Category filter strip removed
     expect(
       within(projectsSection).queryByRole("button", { name: "AI / ML" })
     ).not.toBeInTheDocument();
+
+    // Global window ArrowRight must NOT hijack carousel when carousel lacks focus
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(
+      within(projectsSection).getByText("Project 1 of 5: World Models & MPC")
+    ).toBeInTheDocument();
+
+    // Every card in the carousel is directly openable (all 5 "Open Case Study" buttons rendered)
+    expect(
+      within(projectsSection).getAllByRole("button", {
+        name: /open case study/i,
+      }).length
+    ).toBeGreaterThanOrEqual(5);
 
     // Circular wrap via Previous project button: 1 of 5 -> 5 of 5 (CalibrAI)
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Previous project" })
     );
     expect(
-      within(projectsSection).getByText("CalibrAI Extension, 5 of 5")
+      within(projectsSection).getByText("Project 5 of 5: CalibrAI Extension")
     ).toBeInTheDocument();
     expect(
       within(projectsSection).getByRole("button", {
@@ -148,13 +166,11 @@ describe("Bhavya Gupta Portfolio", () => {
       })
     ).toHaveAttribute("aria-pressed", "true");
 
-    // Keyboard ArrowRight wraps forward from 5 of 5 back to 1 of 5 (World Models & MPC)
-    const carouselEl = within(projectsSection).getByRole("region", {
-      name: "Projects circular carousel",
-    });
+    // Keyboard ArrowRight wraps forward when carousel itself has focus: 5 of 5 -> 1 of 5
+    carouselEl.focus();
     fireEvent.keyDown(carouselEl, { key: "ArrowRight" });
     expect(
-      within(projectsSection).getByText("World Models & MPC, 1 of 5")
+      within(projectsSection).getByText("Project 1 of 5: World Models & MPC")
     ).toBeInTheDocument();
 
     // Step Next to Flood Prediction (2 of 5) and Customer Intelligence (3 of 5)
@@ -162,14 +178,14 @@ describe("Bhavya Gupta Portfolio", () => {
       within(projectsSection).getByRole("button", { name: "Next project" })
     );
     expect(
-      within(projectsSection).getByText("Flood Prediction, 2 of 5")
+      within(projectsSection).getByText("Project 2 of 5: Flood Prediction")
     ).toBeInTheDocument();
 
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Next project" })
     );
     expect(
-      within(projectsSection).getByText("Customer Intelligence, 3 of 5")
+      within(projectsSection).getByText("Project 3 of 5: Customer Intelligence")
     ).toBeInTheDocument();
     expect(
       within(projectsSection).getByRole("heading", {

@@ -34,6 +34,12 @@ export interface ProjectItem {
   title: string;
   shortTitle: string;
   tagline: string;
+  role: string;
+  timeline: string;
+  context: string;
+  plainEnglish: string;
+  evaluationProtocol: string;
+  limitationsAndNextSteps: string;
   categories: ProjectCategory[];
   featured: boolean;
   repoUrl: string;
@@ -65,6 +71,15 @@ export const projects: ProjectItem[] = [
     shortTitle: "World Models & MPC",
     tagline:
       "Neural dynamics rollouts powering real-time, constraint-safe Model Predictive Control for autonomous driving in MetaDrive.",
+    role: "TODO: Confirm exact role (e.g., Solo Builder / ML Researcher)",
+    timeline: "TODO: Add project timeline",
+    context: "Autonomous Driving Simulation (MetaDrive)",
+    plainEnglish:
+      "Instead of reacting one frame at a time, a self-driving controller learns a compact neural simulator to predict the next second of motion. Before turning the wheel, it tests hundreds of candidate steering paths and discards any path that breaks safety margins.",
+    evaluationProtocol:
+      "Offline transition split across driving trajectories (686 held-out transitions for 1-step state error) plus closed-loop evaluation across unseen procedural seeds, benchmarked against a Stanley PID controller and an unconstrained ablation.",
+    limitationsAndNextSteps:
+      "Evaluated strictly inside the simulated MetaDrive environment rather than physical vehicle hardware. Next: add sensor noise stress tests and TODO: confirm whether further sim-to-real validation is planned.",
     categories: ["AI / ML"],
     featured: true,
     repoUrl:
@@ -179,6 +194,15 @@ export const projects: ProjectItem[] = [
     shortTitle: "Flood Prediction",
     tagline:
       "4-band Sentinel-1 SAR Attention U-Net mapping monsoon flood extent across Chhatarpur & Satna with 0.9101 test IoU.",
+    role: "Team 26 Member — TODO: Confirm exact team contribution",
+    timeline: "TODO: Add project timeline (evaluated on 2026 monsoon scenes)",
+    context: "Team 26 Satellite SAR Flood Mapping",
+    plainEnglish:
+      "Optical satellites cannot see Earth beneath thick monsoon storm clouds when floods actually hit. This pipeline compares radar satellite passes from before and after the storm to highlight newly flooded ground at 10-meter resolution.",
+    evaluationProtocol:
+      "Non-overlapping spatial-block train/validation splits across Dataset-I (3,464 / 447), Chhatarpur Dataset_II (3,722 / 809), and Satna (9,413 / 1,994) to block adjacent-patch leakage, comparing 4-gate Attention U-Net against a plain U-Net baseline.",
+    limitationsAndNextSteps:
+      "Trained and validated on Madhya Pradesh Sentinel-1 GRD scenes, where urban radar layover and permanent river channels require careful pre-flood pairing. Next: benchmark cross-basin generalization and add matched full-frame before/after PNGs if interactive inspection is desired.",
     categories: ["AI / ML", "Data Science"],
     featured: true,
     repoUrl: "https://github.com/okBhavya/Flood-Prediction",
@@ -292,6 +316,15 @@ export const projects: ProjectItem[] = [
     shortTitle: "Customer Intelligence",
     tagline:
       "Behavioral segmentation, calibrated propensity scoring, LambdaRank personalization, and CUPED A/B design across 42.4M eCommerce events.",
+    role: "TODO: Confirm exact role (e.g., Solo Data Scientist / ML Engineer)",
+    timeline: "TODO: Add project timeline",
+    context: "End-to-End Decisioning on REES46 Logs",
+    plainEnglish:
+      "Most online shoppers browse without buying, which causes naive targeting rules to waste marketing budget. This system predicts calibrated purchase probabilities from raw clickstreams and withholds outreach whenever marginal contact cost exceeds expected payoff.",
+    evaluationProtocol:
+      "Strict out-of-time 10-day lookback / 7-day forward windows over 42.4M REES46 events (3.02M users) with SQL-vs-pandas parity checks and shuffled-label leakage audits, comparing calibrated LightGBM against RFM baselines, LambdaRank against Global Popularity with SNIPS, and CUPED against raw A/B sample sizing.",
+    limitationsAndNextSteps:
+      "Expected-value campaign lift (+$310,266) and banner CTR metrics come from offline counterfactual simulation and observational SNIPS reweighting rather than a live randomized A/B test. Next: validate seasonal drift and deploy behind a live experiment gate.",
     categories: ["Data Science", "AI / ML"],
     featured: true,
     repoUrl: "https://github.com/okBhavya/Customer-Segmentation",
@@ -403,6 +436,15 @@ export const projects: ProjectItem[] = [
     shortTitle: "CAR-SR Continual RL",
     tagline:
       "Conflict-aware orthogonal gradient projection and Parseval spectral regularization resolving the stability-plasticity trilemma in RL.",
+    role: "Co-author (Team of 2) — TODO: Clarify individual ownership split",
+    timeline: "TODO: Add project timeline",
+    context: "Team of 2 Continual RL Research Benchmark",
+    plainEnglish:
+      "Reinforcement learning agents forget earlier skills whenever a new task flips which action is rewarded. CAR-SR cancels out training updates that fight saved memories while keeping layer weights balanced so the agent keeps learning new tasks quickly.",
+    evaluationProtocol:
+      "Evaluated over 63 multi-seed runs (3 random seeds × 3 graduated no-task-ID CartPole-v1 conflict curricula: similar, partial, dissimilar) comparing 5 continual RL baselines and 2 ablations with Welch's t-tests on forgetting and forward transfer.",
+    limitationsAndNextSteps:
+      "Current experiments cover discrete CartPole-v1 control curricula without task identifiers rather than high-dimensional robotics benchmarks. Next: evaluate orthogonal replay projection on continuous MuJoCo suites and larger multi-task buffers.",
     categories: ["AI / ML"],
     featured: true,
     repoUrl: "https://github.com/okBhavya/Continual-Learning",
@@ -507,6 +549,15 @@ export const projects: ProjectItem[] = [
     shortTitle: "CalibrAI Extension",
     tagline:
       "Chrome Manifest V3 extension & consent-aware FastAPI backend rendering non-invasive reliability signals below LLM responses.",
+    role: "TODO: Confirm exact role (e.g., Lead Author / Full-Stack & HCI Builder)",
+    timeline: "TODO: Add project timeline",
+    context: "Browser Extension & Consent Architecture (Phase 2A)",
+    plainEnglish:
+      "AI chatbots state guesses in the exact same fluent tone as reliable facts, making over-trust easy. CalibrAI safely displays unobtrusive reliability pills inside ChatGPT, Claude, and Gemini without breaking pages or logging raw chats.",
+    evaluationProtocol:
+      "Validated isolation and study-consent gates with 24 automated tests (12 extension Vitest + 12 FastAPI pytest tests) plus offline statistical helpers for AUROC, fixed-bin ECE, and Brier score under a deterministic mock SignalProvider.",
+    limitationsAndNextSteps:
+      "Currently uses a deterministic mock SignalProvider (Phase 2A instrumentation foundation) rather than live multi-judge inference or human-subject trials. Next: wire live uncertainty estimators in Phase 2B and run consented calibration studies.",
     categories: ["Product / Tools", "AI / ML"],
     featured: true,
     repoUrl:

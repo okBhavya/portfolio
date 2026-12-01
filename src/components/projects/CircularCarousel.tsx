@@ -125,7 +125,7 @@ const rotateY = (p: [number, number, number], degrees: number): [number, number,
 
 function Digits({ value }: { value: number }) {
   return (
-    <span className="circular-carousel__digits">
+    <span className="circular-carousel__digits" aria-hidden="true">
       {String(value)
         .padStart(2, "0")
         .split("")
@@ -966,7 +966,6 @@ export function CircularCarousel<T extends CarouselItem>({
                     data-active={isActiveCard ? "true" : undefined}
                     role="group"
                     aria-roledescription="slide"
-                    aria-hidden={isActiveCard ? undefined : true}
                     aria-label={`${item.title || item.alt || `Item ${index + 1}`}, ${index + 1} of ${count}`}
                   >
                     <div
@@ -1030,7 +1029,7 @@ export function CircularCarousel<T extends CarouselItem>({
               </span>
             )}
           </span>
-          <span className="circular-carousel__count">
+          <span className="circular-carousel__count" aria-hidden="true">
             <Digits value={active + 1} />
             <span className="circular-carousel__slash">/</span>
             <span>{String(count).padStart(2, "0")}</span>
@@ -1039,7 +1038,7 @@ export function CircularCarousel<T extends CarouselItem>({
       )}
 
       <div className="circular-carousel__live" aria-live="polite" aria-atomic="true">
-        {`${label}, ${active + 1} of ${count}`}
+        {`Project ${active + 1} of ${count}: ${label}`}
       </div>
     </div>
   );

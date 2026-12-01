@@ -3,13 +3,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   ExternalLink,
+  FileText,
+  FlaskConical,
   GitBranch,
   Info,
   Layers,
+  Mail,
 } from "lucide-react";
 import { profileConfig, SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -37,6 +42,7 @@ export async function generateMetadata({
   }
 
   const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+  const ogImageUrl = `/projects/${project.slug}/opengraph-image`;
   return {
     title: project.title,
     description: project.tagline,
@@ -50,10 +56,10 @@ export async function generateMetadata({
       description: project.tagline,
       images: [
         {
-          url: "/opengraph-image",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: project.title,
+          alt: `${project.title} — case study overview`,
         },
       ],
     },
@@ -61,7 +67,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${project.title} | ${profileConfig.name}`,
       description: project.tagline,
-      images: ["/opengraph-image"],
+      images: [ogImageUrl],
     },
   };
 }
@@ -72,8 +78,21 @@ export default async function ProjectCaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug || p.id === slug);
-  if (!project) notFound();
+  const projectIndex = projects.findIndex(
+    (p) => p.slug === slug || p.id === slug
+  );
+  if (projectIndex === -1) notFound();
+  const project = projects[projectIndex];
+  const prevProject =
+    projects[(projectIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(projectIndex + 1) % projects.length];
+
+  const metaItems = [
+    { label: "Role", value: project.role },
+    { label: "Timeline", value: project.timeline },
+    { label: "Stack", value: project.technologies.slice(0, 4).join(" · ") },
+    { label: "Context", value: project.context },
+  ];
 
   return (
     <div className="min-h-dvh border-x-0 border-[var(--border-ink)] bg-[var(--bg-paper)] sm:mx-auto sm:border-x-4 xl:max-w-[1480px]">
@@ -117,6 +136,40 @@ export default async function ProjectCaseStudyPage({
             <p className="mt-2.5 text-base leading-relaxed text-[var(--ink-secondary)]">
               {project.tagline}
             </p>
+
+            {/* Case-Study Metadata Row */}
+            <dl className="mt-5 grid grid-cols-1 gap-3 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:grid-cols-2 lg:grid-cols-4">
+              {metaItems.map((item) => {
+                const isTodo = item.value.includes("TODO:");
+                return (
+                  <div key={item.label}>
+                    <dt className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      {item.label}
+                    </dt>
+                    <dd
+                      className={`mt-1 text-xs font-semibold leading-snug ${
+                        isTodo
+                          ? "text-[var(--accent-orange)]"
+                          : "text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {item.value}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+
+            {/* Plain-English Summary */}
+            <section className="mt-5 rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-beige)]/65 p-4 sm:p-5">
+              <h2 className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-blue)] uppercase">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>In plain English</span>
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                {project.plainEnglish}
+              </p>
+            </section>
 
             {project.statusNote && (
               <div className="mt-5 flex items-start gap-2.5 rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--accent-mustard-soft)] p-3.5 text-xs font-medium text-[var(--ink-primary)] sm:text-sm">
@@ -219,7 +272,7 @@ export default async function ProjectCaseStudyPage({
             {project.highlights.length > 0 && (
               <section className="mt-6">
                 <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                  Verification &amp; Key Takeaways
+                  Evaluation &amp; Key Takeaways
                 </h2>
                 <ul className="mt-2.5 space-y-2 text-sm text-[var(--ink-primary)]">
                   {project.highlights.map((item) => (
@@ -234,6 +287,34 @@ export default async function ProjectCaseStudyPage({
                 </ul>
               </section>
             )}
+
+            {/* Evaluation Protocol + Limitations & Next Steps */}
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <section className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
+                <h2 className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                  <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Evaluation protocol</span>
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
+                  {project.evaluationProtocol}
+                </p>
+              </section>
+              <section className="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
+                <h2 className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-orange)] uppercase">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Limitations &amp; next steps</span>
+                </h2>
+                <p
+                  className={`mt-2 text-sm leading-relaxed ${
+                    project.limitationsAndNextSteps.includes("TODO:")
+                      ? "text-[var(--ink-primary)]"
+                      : "text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {project.limitationsAndNextSteps}
+                </p>
+              </section>
+            </div>
 
             <div className="mt-7 flex flex-col gap-4 border-t-2 border-[var(--border-soft)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-1.5">
@@ -270,6 +351,73 @@ export default async function ProjectCaseStudyPage({
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Previous / Next Case Study + Contact CTA */}
+          <nav
+            aria-label="More case studies"
+            className="mt-8 grid gap-4 sm:grid-cols-2"
+          >
+            <Link
+              href={`/projects/${prevProject.slug}`}
+              className="ink-card ink-card-interactive group flex flex-col justify-between rounded-2xl p-4 sm:p-5"
+            >
+              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                <ArrowLeft
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span>Previous project</span>
+              </span>
+              <span className="mt-2 font-serif-display text-lg font-bold text-[var(--ink-primary)]">
+                {prevProject.shortTitle}
+              </span>
+            </Link>
+
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              className="ink-card ink-card-interactive group flex flex-col justify-between rounded-2xl p-4 text-left sm:p-5 sm:text-right"
+            >
+              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase sm:justify-end">
+                <span>Next project</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="mt-2 font-serif-display text-lg font-bold text-[var(--ink-primary)]">
+                {nextProject.shortTitle}
+              </span>
+            </Link>
+          </nav>
+
+          <div className="ink-card mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[var(--bg-beige)]/55 p-6 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-serif-display text-xl font-bold text-[var(--ink-primary)]">
+                Want to walk through {project.shortTitle}?
+              </h2>
+              <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                Happy to discuss methodology, ablations, or engineering trade-offs over a quick call or email.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ink-button inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-4 py-2 text-xs font-bold text-[#FFFDF9]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <span>Resume</span>
+              </a>
+              <Link
+                href="/#contact"
+                className="ink-button inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-orange-fill)] px-4 py-2 text-xs font-bold text-[#FFFDF9]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Get in touch</span>
+              </Link>
             </div>
           </div>
         </article>

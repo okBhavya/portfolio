@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, FolderOpen, GitBranch } from "lucide-react";
@@ -8,14 +9,44 @@ import {
   projects,
   type ProjectItem,
 } from "@/data/projects";
+import {
+  useIsDesktopViewport,
+  usePrefersReducedMotion,
+} from "@/lib/usePrefersReducedMotion";
 import { SectionReveal } from "@/components/SectionReveal";
 import { useDeskTheme } from "@/components/ThemeProvider";
 import { LazyProjectVideo } from "./LazyProjectVideo";
 import { ProjectSketchVisual } from "./ProjectSketchVisual";
-import {
-  CircularCarousel,
-  type CircularCarouselHandle,
+import type {
+  CircularCarouselHandle,
+  CircularCarouselProps,
 } from "./CircularCarousel";
+
+interface CarouselProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  project: ProjectItem;
+}
+
+const LazyCircularCarousel = dynamic(
+  () =>
+    import("./CircularCarousel").then((mod) => ({
+      default: mod.CircularCarousel as React.ComponentType<
+        CircularCarouselProps<CarouselProjectItem>
+      >,
+    })),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="ink-card flex h-full w-full items-center justify-center rounded-3xl bg-[var(--bg-surface)] p-6 text-center">
+        <p className="font-mono-tech text-xs font-semibold text-[var(--ink-muted)]">
+          Loading interactive project carousel…
+        </p>
+      </div>
+    ),
+  }
+);
 
 interface ProjectsSectionProps {
   onOpenProject: (project: ProjectItem) => void;
@@ -50,15 +81,16 @@ function ProjectCard({
   expIndex,
   isActive,
   onOpenProject,
-  onSelectCard,
+  alwaysDirectOpen = false,
 }: {
   project: ProjectItem;
   expIndex: number;
   isActive: boolean;
   onOpenProject: (project: ProjectItem) => void;
-  onSelectCard?: () => void;
+  alwaysDirectOpen?: boolean;
 }) {
   const firstMedia = project.media[0];
+  const playLivePreview = isActive || alwaysDirectOpen;
 
   return (
     <article className="ink-card flex h-full flex-col overflow-hidden rounded-3xl">
@@ -83,84 +115,64 @@ function ProjectCard({
         </div>
       </div>
 
-      {/* Visual Preview Thumbnail */}
-      {isActive ? (
-        <div className="group relative h-40 w-full shrink-0 overflow-hidden border-b-2 border-[var(--border-soft)] bg-[#FAF6EE]">
-          {firstMedia ? (
-            firstMedia.mediaKind === "video" &&
-            firstMedia.videoMp4 &&
-            firstMedia.videoWebm &&
-            firstMedia.posterSrc ? (
-              <LazyProjectVideo
-                mp4Src={firstMedia.videoMp4}
-                webmSrc={firstMedia.videoWebm}
-                posterSrc={firstMedia.posterSrc}
-                alt={firstMedia.alt}
-                width={firstMedia.width ?? 690}
-                height={firstMedia.height ?? 340}
-                objectFit={
-                  project.id === "continual-learning" ? "contain" : "cover"
-                }
-                className="transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            ) : (
-              <Image
-                src={firstMedia.src}
-                alt={firstMedia.alt}
-                width={firstMedia.width ?? 1200}
-                height={firstMedia.height ?? 720}
-                sizes="(max-width: 768px) 92vw, 440px"
-                className={`h-full w-full ${
-                  firstMedia.mediaKind === "chart" ||
-                  firstMedia.mediaKind === "diagram"
-                    ? "object-contain p-1.5"
-                    : "object-cover object-center"
-                } transition-transform duration-300 group-hover:scale-[1.03]`}
-              />
-            )
+      {/* Visual Preview Thumbnail — every card is directly openable */}
+      <div className="group relative h-40 w-full shrink-0 overflow-hidden border-b-2 border-[var(--border-soft)] bg-[#FAF6EE]">
+        {firstMedia ? (
+          playLivePreview &&
+          firstMedia.mediaKind === "video" &&
+          firstMedia.videoMp4 &&
+          firstMedia.videoWebm &&
+          firstMedia.posterSrc ? (
+            <LazyProjectVideo
+              mp4Src={firstMedia.videoMp4}
+              webmSrc={firstMedia.videoWebm}
+              posterSrc={firstMedia.posterSrc}
+              alt={firstMedia.alt}
+              width={firstMedia.width ?? 690}
+              height={firstMedia.height ?? 340}
+              objectFit={
+                project.id === "continual-learning" ? "contain" : "cover"
+              }
+              className="transition-transform duration-300 group-hover:scale-[1.03]"
+            />
           ) : (
-            <ProjectSketchVisual sketchType={project.sketchType} />
-          )}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-2.5 bottom-2 z-10 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--ink-primary)] shadow-xs"
-          >
-            {getPreviewBadgeLabel(project)}
-          </span>
-          <button
-            type="button"
-            onClick={() => onOpenProject(project)}
-            aria-label={`Open case study for ${project.title}`}
-            className="absolute inset-0 z-20 cursor-pointer bg-transparent focus-visible:outline-offset-[-4px]"
-          />
-        </div>
-      ) : (
-        <div className="relative h-40 w-full shrink-0 overflow-hidden border-b-2 border-[var(--border-soft)] bg-[#FAF6EE]">
-          {firstMedia ? (
             <Image
-              src={firstMedia.posterSrc ?? firstMedia.src}
-              alt=""
+              src={
+                playLivePreview
+                  ? firstMedia.src
+                  : firstMedia.posterSrc ?? firstMedia.src
+              }
+              alt={firstMedia.alt}
               width={firstMedia.width ?? 1200}
               height={firstMedia.height ?? 720}
-              sizes="360px"
+              sizes="(max-width: 768px) 92vw, 380px"
               className={`h-full w-full ${
                 firstMedia.mediaKind === "chart" ||
                 firstMedia.mediaKind === "diagram"
                   ? "object-contain p-1.5"
                   : "object-cover object-center"
-              }`}
+              } transition-transform duration-300 group-hover:scale-[1.03]`}
             />
-          ) : (
-            <ProjectSketchVisual sketchType={project.sketchType} />
-          )}
-          <span
-            aria-hidden="true"
-            className="absolute right-2.5 bottom-2 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--ink-primary)] shadow-xs"
-          >
-            {getPreviewBadgeLabel(project)}
-          </span>
-        </div>
-      )}
+          )
+        ) : (
+          <ProjectSketchVisual sketchType={project.sketchType} />
+        )}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 bottom-2 z-10 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--ink-primary)] shadow-xs"
+        >
+          {getPreviewBadgeLabel(project)}
+        </span>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenProject(project);
+          }}
+          aria-label={`Open case study for ${project.title}`}
+          className="absolute inset-0 z-20 cursor-pointer bg-transparent focus-visible:outline-offset-[-4px]"
+        />
+      </div>
 
       {/* Card Body */}
       <div className="flex min-h-0 flex-1 flex-col justify-between p-4">
@@ -206,53 +218,41 @@ function ProjectCard({
             )}
           </div>
 
-          {isActive ? (
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border-soft)] pt-3">
-              <button
-                type="button"
-                onClick={() => onOpenProject(project)}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-orange)] hover:underline"
-              >
-                <span>Open Case Study</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border-soft)] pt-3">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenProject(project);
+              }}
+              className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-bold text-[var(--accent-orange)] hover:underline"
+            >
+              <span>Open Case Study</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
 
-              <div className="flex items-center gap-1.5">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  aria-label={`Page — shareable link to ${project.shortTitle} case study`}
-                  className="rounded-lg border border-[var(--border-soft)] px-2 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
-                >
-                  Page
-                </Link>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Repo — ${project.shortTitle} on GitHub`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
-                >
-                  <GitBranch className="h-3 w-3" aria-hidden="true" />
-                  <span>Repo</span>
-                </a>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-3 flex items-center justify-center border-t border-[var(--border-soft)] pt-3">
-              <button
-                type="button"
-                tabIndex={-1}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectCard?.();
-                }}
-                aria-label={`Bring to center — ${project.shortTitle}`}
-                className="inline-flex h-[28px] items-center font-mono-tech text-xs font-bold text-[var(--accent-orange)] hover:underline"
+            <div className="flex items-center gap-1.5">
+              <Link
+                href={`/projects/${project.slug}`}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Page — shareable link to ${project.shortTitle} case study`}
+                className="inline-flex min-h-[32px] items-center rounded-lg border border-[var(--border-soft)] px-2 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
               >
-                Bring to center ↻
-              </button>
+                Page
+              </Link>
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Repo — ${project.shortTitle} on GitHub`}
+                className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[var(--border-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
+              >
+                <GitBranch className="h-3 w-3" aria-hidden="true" />
+                <span>Repo</span>
+              </a>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </article>
@@ -261,46 +261,16 @@ function ProjectCard({
 
 export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
   const { theme } = useDeskTheme();
+  const isDesktop = useIsDesktopViewport();
+  const prefersReduced = usePrefersReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<CircularCarouselHandle>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
   const count = projects.length;
   const safeIndex = count > 0 ? activeIndex % count : 0;
+  const useCarousel = isDesktop && !prefersReduced;
 
-  // Support global Left/Right arrow keys when the Projects lab is in view (without interfering with Tetris or modals/inputs)
-  useEffect(() => {
-    const onWindowKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const activeTag = document.activeElement?.tagName;
-      if (
-        activeTag === "INPUT" ||
-        activeTag === "TEXTAREA" ||
-        activeTag === "SELECT"
-      ) {
-        return;
-      }
-      if (document.querySelector('[role="dialog"]')) return;
-      const activeEl = document.activeElement;
-      if (activeEl?.closest("#playground")) return;
-      if (activeEl?.closest('[aria-roledescription="carousel"]')) return;
-
-      const sec = sectionRef.current;
-      if (!sec) return;
-      const rect = sec.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const inFocusBand = rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
-      if (!inFocusBand) return;
-
-      e.preventDefault();
-      carouselRef.current?.stepBy(e.key === "ArrowRight" ? 1 : -1);
-    };
-
-    window.addEventListener("keydown", onWindowKeyDown);
-    return () => window.removeEventListener("keydown", onWindowKeyDown);
-  }, []);
-
-  const carouselItems = projects.map((project) => ({
+  const carouselItems: CarouselProjectItem[] = projects.map((project) => ({
     id: project.id,
     title: project.shortTitle,
     subtitle: project.categories.join(" · "),
@@ -310,7 +280,6 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      ref={sectionRef}
       aria-labelledby="projects-heading"
       className="border-b-2 border-[var(--border-soft)] py-16 sm:py-24"
     >
@@ -327,16 +296,17 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
               Experiments &amp; systems I&apos;ve built
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              A few projects I&apos;ve enjoyed building. Drag, use the arrow keys, or click any card to check out how they work.
+              {useCarousel
+                ? "A few projects I've enjoyed building. Drag, focus the carousel and use Left/Right keys, or click any card to inspect the full case study."
+                : "A few projects I've enjoyed building. Open any card to inspect architecture notes, benchmarks, and repositories."}
             </p>
           </div>
         </SectionReveal>
 
-        {/* React Bits 3D Circular Orbit Carousel Stage */}
-        {count > 0 && (
+        {count > 0 && useCarousel && (
           <div className="mt-6">
             <div className="relative h-[500px] w-full sm:h-[595px]">
-              <CircularCarousel
+              <LazyCircularCarousel
                 carouselRef={carouselRef}
                 items={carouselItems}
                 preset="orbit"
@@ -359,15 +329,13 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                 captions
                 showArrows
                 onChange={setActiveIndex}
+                onItemClick={(item) => onOpenProject(item.project)}
                 renderItem={(item, idx, isActive) => (
                   <ProjectCard
                     project={item.project}
-                    expIndex={projects.findIndex(
-                      (p) => p.id === item.project.id
-                    )}
+                    expIndex={idx}
                     isActive={isActive}
                     onOpenProject={onOpenProject}
-                    onSelectCard={() => carouselRef.current?.focusIndex(idx)}
                   />
                 )}
               />
@@ -405,6 +373,22 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                 })}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Plain accessible grid on mobile (< 768px) and when prefers-reduced-motion is active */}
+        {count > 0 && !useCarousel && (
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                expIndex={idx}
+                isActive
+                alwaysDirectOpen
+                onOpenProject={onOpenProject}
+              />
+            ))}
           </div>
         )}
       </div>
