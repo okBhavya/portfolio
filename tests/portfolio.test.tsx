@@ -89,8 +89,11 @@ describe("Bhavya Gupta Portfolio", () => {
     Object.defineProperty(window, "scrollY", { value: 0, writable: true });
     fireEvent.scroll(window);
 
-    expect(screen.getByText(/Courses I've Learnt/i)).toBeInTheDocument();
+    expect(screen.getByText(/Selected Coursework/i)).toBeInTheDocument();
     expect(screen.getByText("Human-Computer Interaction")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Object-Oriented Programming")
+    ).not.toBeInTheDocument();
     expect(screen.queryByText(/Oasis|Apogee/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: /How I Approach a Problem/i })

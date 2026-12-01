@@ -16,7 +16,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
           This route doesn&apos;t exist in Bhavya&apos;s workbench. Head back to the
-          main portfolio or explore verified project case studies from there.
+          main portfolio or explore reproducible project case studies from there.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

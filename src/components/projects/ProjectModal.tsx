@@ -162,7 +162,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             )}
 
-            {/* Verified Metrics Strip */}
+            {/* Benchmark Metrics Strip */}
             {project.metrics.length > 0 && (
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {project.metrics.map((m) => (
@@ -254,7 +254,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            {/* Verified Highlights */}
+            {/* Key Evaluation Highlights */}
             {project.highlights.length > 0 && (
               <div className="mt-6">
                 <h3 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">

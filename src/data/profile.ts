@@ -118,9 +118,7 @@ export const profileConfig: ProfileConfig = {
     },
   ],
   courses: [
-    "Data Structures & Algorithms",
     "Algorithms",
-    "Object-Oriented Programming",
     "Database Management",
     "Computer Networks",
     "Deep Learning",
@@ -188,7 +186,7 @@ export const profileConfig: ProfileConfig = {
       shortTitle: "Ship & Iterate",
       title: "5. Package Usable Product & Measure Impact",
       summary:
-        "Wrap verified systems in fast, intuitive interfaces and measure downstream adoption with calibrated experiments—then feed insights back to Step 01.",
+        "Wrap tested systems in fast, intuitive interfaces and measure downstream adoption with calibrated experiments—then feed insights back to Step 01.",
       checkQuestion:
         "Can non-specialists inspect, trust, and act on the output immediately without manual babysitting?",
       proofExample:

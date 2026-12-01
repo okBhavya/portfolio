@@ -563,7 +563,7 @@ export const projects: ProjectItem[] = [
     repoUrl:
       "https://github.com/okBhavya/Designing-Trust-Calibration-Signals-for-AI-Assistants",
     problem:
-      "Users routinely over-trust fluent AI assistant outputs because chat UIs present uncertain guesses and verified answers with identical visual confidence. Researching trust calibration across ChatGPT, Claude, and Gemini requires consistent UI instrumentation without breaking host pages or leaking user text.",
+      "Users routinely over-trust fluent AI assistant outputs because chat UIs present uncertain guesses and fact-checked answers with identical visual confidence. Researching trust calibration across ChatGPT, Claude, and Gemini requires consistent UI instrumentation without breaking host pages or leaking user text.",
     whatIBuilt:
       "Built a Manifest V3 Chrome extension (WXT + React 18 + strict TypeScript) with provider-neutral site adapters and an isolated Shadow DOM signal overlay, paired with a consent-enforced FastAPI + SQLAlchemy + PostgreSQL/SQLite backend and statistical calibration helpers.",
     architectureSummary:

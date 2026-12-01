@@ -116,7 +116,7 @@ export function AboutSection() {
 
                 <div className="mt-6">
                   <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                    Courses I&apos;ve Learnt
+                    Selected Coursework
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {profileConfig.courses.map((course) => (
