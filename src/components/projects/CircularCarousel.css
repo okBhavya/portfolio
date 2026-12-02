@@ -333,7 +333,23 @@
 }
 
 .circular-carousel__reel > span {
+  display: block;
   height: 1em;
+  line-height: 1;
+}
+
+.circular-carousel__reel > span[data-digit]::before,
+.circular-carousel__slash[data-token]::before,
+.circular-carousel__total[data-token]::before {
+  content: attr(data-digit);
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.circular-carousel__slash[data-token]::before,
+.circular-carousel__total[data-token]::before {
+  content: attr(data-token);
 }
 
 .circular-carousel__live {

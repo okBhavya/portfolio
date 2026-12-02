@@ -1,6 +1,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { AnimatedCounter, animateCount } from "@/components/AnimatedCounter";
 import { PortfolioApp } from "@/components/PortfolioApp";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import {
@@ -124,6 +125,82 @@ describe("Bhavya Gupta Portfolio", () => {
         name: /switch to day theme/i,
       })
     ).toHaveAttribute("aria-pressed", "true");
+
+    const heroSection = document.getElementById("home");
+    expect(heroSection).not.toBeNull();
+    const nightImages = within(heroSection!).getAllByRole("img");
+    expect(nightImages).toHaveLength(1);
+    expect(nightImages[0].getAttribute("alt")).toMatch(/night-mode workspace illustration/i);
+    expect(heroSection!.querySelector('img[src*="owl-reading"]')).toHaveAttribute("aria-hidden", "true");
+    expect(heroSection!.querySelector('img[src*="owl-reading"]')).toHaveAttribute("alt", "");
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /switch to day theme/i,
+      })
+    );
+    const dayImages = within(heroSection!).getAllByRole("img");
+    expect(dayImages).toHaveLength(1);
+    expect(dayImages[0].getAttribute("alt")).toMatch(/illustrated workspace showing bhavya gupta/i);
+  });
+
+  it("clamps AnimatedCounter rAF timestamps to [0, 1] and never produces negative or overshoot values", () => {
+    const emitted: number[] = [];
+    const callbacks: FrameRequestCallback[] = [];
+    const schedule = (cb: FrameRequestCallback) => {
+      callbacks.push(cb);
+      return callbacks.length;
+    };
+
+    const cancel = animateCount(40000, 380, (v) => emitted.push(v), schedule, () => {});
+    // Simulated crawler/browser edge cases: early timestamp -> clock rewind -> partial progress -> huge overshoot
+    callbacks.shift()?.(-5000);
+    callbacks.shift()?.(-500000);
+    callbacks.shift()?.(-4810);
+    callbacks.shift()?.(999999);
+
+    expect(emitted.length).toBeGreaterThanOrEqual(3);
+    for (const val of emitted) {
+      expect(val).toBeGreaterThanOrEqual(0);
+      expect(val).toBeLessThanOrEqual(40000);
+    }
+    expect(emitted[0]).toBe(0);
+    expect(emitted[emitted.length - 1]).toBe(40000);
+    cancel();
+
+    // Verify component stays non-negative even if performance.now() > rAF timestamp
+    const perfSpy = vi.spyOn(performance, "now").mockReturnValue(500000);
+    const rafQueue: FrameRequestCallback[] = [];
+    const rafSpy = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((cb) => {
+        rafQueue.push(cb);
+        return rafQueue.length;
+      });
+    const cancelSpy = vi
+      .spyOn(window, "cancelAnimationFrame")
+      .mockImplementation(() => {});
+
+    try {
+      const { container } = render(
+        <AnimatedCounter value={12} prefix="₹" suffix=" Cr+" />
+      );
+      expect(container).toHaveTextContent("₹12 Cr+");
+
+      act(() => {
+        rafQueue.shift()?.(120);
+      });
+      expect(container.textContent).not.toContain("-");
+
+      act(() => {
+        rafQueue.shift()?.(620);
+      });
+      expect(container).toHaveTextContent("₹12 Cr+");
+    } finally {
+      perfSpy.mockRestore();
+      rafSpy.mockRestore();
+      cancelSpy.mockRestore();
+    }
   });
 
   it("spins React Bits 3D circular carousel with arrows & keyboard (no category filters), and opens/closes case study modal", async () => {
@@ -142,6 +219,16 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(
       within(projectsSection).queryByRole("button", { name: "AI / ML" })
     ).not.toBeInTheDocument();
+
+    // Odometer stacked digits & fraction tokens must not leak into DOM text or screen readers
+    expect(carouselEl.textContent).not.toContain("0123456789");
+    expect(carouselEl.textContent).not.toContain("/05");
+    expect(
+      carouselEl.querySelector(".circular-carousel__digits")
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(
+      carouselEl.querySelector(".circular-carousel__count")
+    ).toHaveAttribute("aria-hidden", "true");
 
     // Global window ArrowRight must NOT hijack carousel when carousel lacks focus
     fireEvent.keyDown(window, { key: "ArrowRight" });

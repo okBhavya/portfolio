@@ -136,7 +136,7 @@ function Digits({ value }: { value: number }) {
               style={{ transform: `translateY(${-Number(digit) * 10}%)` }}
             >
               {"0123456789".split("").map((n) => (
-                <span key={n}>{n}</span>
+                <span key={n} data-digit={n} />
               ))}
             </span>
           </span>
@@ -1031,8 +1031,11 @@ export function CircularCarousel<T extends CarouselItem>({
           </span>
           <span className="circular-carousel__count" aria-hidden="true">
             <Digits value={active + 1} />
-            <span className="circular-carousel__slash">/</span>
-            <span>{String(count).padStart(2, "0")}</span>
+            <span className="circular-carousel__slash" data-token="/" />
+            <span
+              className="circular-carousel__total"
+              data-token={String(count).padStart(2, "0")}
+            />
           </span>
         </div>
       )}

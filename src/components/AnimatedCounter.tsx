@@ -12,6 +12,44 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
+export function animateCount(
+  target: number,
+  durationMs = 380,
+  onUpdate: (val: number) => void,
+  scheduleFrame: (cb: FrameRequestCallback) => number = (cb) =>
+    window.requestAnimationFrame(cb),
+  cancelFrame: (id: number) => void = (id) => window.cancelAnimationFrame(id)
+): () => void {
+  let startTime: number | null = null;
+  let frameId = 0;
+  let cancelled = false;
+
+  const step: FrameRequestCallback = (timestamp: number) => {
+    if (cancelled) return;
+    if (startTime === null) startTime = timestamp;
+
+    const rawProgress =
+      durationMs > 0 ? (timestamp - startTime) / durationMs : 1;
+    const progress = Number.isFinite(rawProgress)
+      ? Math.min(Math.max(rawProgress, 0), 1)
+      : 1;
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    onUpdate(progress >= 1 ? target : target * eased);
+
+    if (progress < 1) {
+      frameId = scheduleFrame(step);
+    }
+  };
+
+  frameId = scheduleFrame(step);
+
+  return () => {
+    cancelled = true;
+    if (frameId) cancelFrame(frameId);
+  };
+}
+
 export function AnimatedCounter({
   value,
   prefix = "",
@@ -33,7 +71,7 @@ export function AnimatedCounter({
     const node = ref.current;
     if (!node) return;
 
-    let rafId = 0;
+    let cancelAnimation: (() => void) | null = null;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -41,23 +79,7 @@ export function AnimatedCounter({
         if (!entry?.isIntersecting || hasAnimatedRef.current) return;
         hasAnimatedRef.current = true;
         observer.disconnect();
-
-        const start = performance.now();
-
-        const tick = (now: number) => {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / durationMs, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setAnimatedValue(value * eased);
-
-          if (progress < 1) {
-            rafId = window.requestAnimationFrame(tick);
-          } else {
-            setAnimatedValue(value);
-          }
-        };
-
-        rafId = window.requestAnimationFrame(tick);
+        cancelAnimation = animateCount(value, durationMs, setAnimatedValue);
       },
       { threshold: 0.05, rootMargin: "120px 0px" }
     );
@@ -65,7 +87,7 @@ export function AnimatedCounter({
     observer.observe(node);
     return () => {
       observer.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
+      cancelAnimation?.();
     };
   }, [value, durationMs, prefersReduced]);
 

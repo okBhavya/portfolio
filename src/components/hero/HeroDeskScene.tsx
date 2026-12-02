@@ -450,7 +450,8 @@ export function HeroDeskScene() {
               decoding="async"
               sizes="110px"
               draggable={false}
-              alt="Owl reading a glowing book"
+              alt=""
+              aria-hidden="true"
               style={{
                 left: "10.174%",
                 top: "53.516%",
