@@ -103,7 +103,7 @@ const DESK_PROPS: DeskPropMeta[] = [
     handNote: "AI / ML builds!",
     title: "Applied AI, RL & RAG Systems",
     description:
-      "From Parseval continual RL and body-frame world models to RAG policy assistants across 40,000+ schools at KITE.",
+      "From Parseval continual RL and body-frame world models to RAG policy assistants across 16,000+ schools at KITE.",
     actionLabel: "Filter AI / ML Projects",
     targetSection: "projects",
     day: {

@@ -20,7 +20,7 @@ const HERO_PROOF_STRIP = [
     accent: "text-[var(--accent-orange)]",
   },
   {
-    value: "40,000+",
+    value: "16,000+",
     label: "Schools covered (KITE)",
     href: "#experience",
     isRoute: false,

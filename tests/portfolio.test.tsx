@@ -48,6 +48,8 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(
       within(proofRegion).getByRole("link", { name: /schools covered/i })
     ).toHaveAttribute("href", "#experience");
+    expect(within(proofRegion).getByText("16,000+")).toBeInTheDocument();
+    expect(screen.queryByText(/40,000/)).not.toBeInTheDocument();
     expect(
       within(proofRegion).getByRole("link", { name: /mpc vs pid baseline/i })
     ).toHaveAttribute("href", "/projects/world-models");
@@ -152,7 +154,7 @@ describe("Bhavya Gupta Portfolio", () => {
       return callbacks.length;
     };
 
-    const cancel = animateCount(40000, 380, (v) => emitted.push(v), schedule, () => {});
+    const cancel = animateCount(16000, 380, (v) => emitted.push(v), schedule, () => {});
     // Simulated crawler/browser edge cases: early timestamp -> clock rewind -> partial progress -> huge overshoot
     callbacks.shift()?.(-5000);
     callbacks.shift()?.(-500000);
@@ -162,10 +164,10 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(emitted.length).toBeGreaterThanOrEqual(3);
     for (const val of emitted) {
       expect(val).toBeGreaterThanOrEqual(0);
-      expect(val).toBeLessThanOrEqual(40000);
+      expect(val).toBeLessThanOrEqual(16000);
     }
     expect(emitted[0]).toBe(0);
-    expect(emitted[emitted.length - 1]).toBe(40000);
+    expect(emitted[emitted.length - 1]).toBe(16000);
     cancel();
 
     // Verify component stays non-negative even if performance.now() > rAF timestamp
@@ -211,9 +213,13 @@ describe("Bhavya Gupta Portfolio", () => {
     });
 
     // Wait for dynamic-imported desktop CircularCarousel chunk in jsdom
-    const carouselEl = await within(projectsSection).findByRole("region", {
-      name: "Projects circular carousel",
-    });
+    const carouselEl = await within(projectsSection).findByRole(
+      "region",
+      {
+        name: "Projects circular carousel",
+      },
+      { timeout: 3500 }
+    );
 
     // Category filter strip removed
     expect(

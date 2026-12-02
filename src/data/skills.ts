@@ -49,7 +49,7 @@ export const skillCategories: SkillCategory[] = [
     title: "LLMs, Agents & Retrieval",
     subtitle: "Policy search workflows & calibrated AI UI signals",
     summary:
-      "Cut school policy-query latency by 60% across 40,000+ schools via FAISS/Pinecone RAG and built isolated trust calibration overlays for ChatGPT, Claude, and Gemini.",
+      "Cut school policy-query latency by 60% across 16,000+ schools via FAISS/Pinecone RAG and built isolated trust calibration overlays for ChatGPT, Claude, and Gemini.",
     accent: "mustard",
     tools: [
       "LLM & RAG Pipelines",

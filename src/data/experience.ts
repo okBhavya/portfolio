@@ -106,12 +106,12 @@ export const experiences: ExperienceItem[] = [
     summary:
       "Built production-oriented anomaly detection pipelines, RAG tooling, and monitoring dashboards supporting Kerala's statewide public education data platform.",
     achievements: [
-      "Built Python ML pipelines for anomaly detection across 40,000+ schools, reducing manual data-review effort by 70%.",
+      "Built Python ML pipelines for anomaly detection across 16,000+ schools, reducing manual data-review effort by 70%.",
       "Architected a RAG-based AI assistant using FAISS/Pinecone and LLMs, cutting policy-query response times by 60%.",
       "Created Streamlit analytics dashboards for real-time data-quality monitoring and AI-driven insights for policy teams.",
     ],
     metrics: [
-      { value: 40000, suffix: "+", label: "Schools covered" },
+      { value: 16000, suffix: "+", label: "Schools covered" },
       { value: 70, suffix: "%", label: "Less manual review" },
       { value: 60, suffix: "%", label: "Faster policy queries" },
     ],

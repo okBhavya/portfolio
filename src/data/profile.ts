@@ -190,7 +190,7 @@ export const profileConfig: ProfileConfig = {
       checkQuestion:
         "Can non-specialists inspect, trust, and act on the output immediately without manual babysitting?",
       proofExample:
-        "Streamlit monitoring dashboards across 40,000+ schools at KITE, Shadow DOM overlays, and CUPED A/B power sizing.",
+        "Streamlit monitoring dashboards across 16,000+ schools at KITE, Shadow DOM overlays, and CUPED A/B power sizing.",
       accent: "orange",
     },
   ],
