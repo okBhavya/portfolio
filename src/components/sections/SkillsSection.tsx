@@ -41,7 +41,9 @@ function getAccentStyles(accent: SkillCategory["accent"]) {
   }
 }
 
-export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
+export const SkillsSection = React.memo(function SkillsSection({
+  onOpenProject,
+}: SkillsSectionProps) {
   return (
     <section
       id="skills"
@@ -153,4 +155,4 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
       </div>
     </section>
   );
-}
+});

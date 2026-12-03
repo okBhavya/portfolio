@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
@@ -180,15 +180,84 @@ const DESK_PROPS: DeskPropMeta[] = [
   },
 ];
 
-export function HeroDeskScene() {
+export const HeroDeskScene = React.memo(function HeroDeskScene() {
   const { theme, toggleTheme } = useDeskTheme();
   const prefersReduced = usePrefersReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
   const [hoveredProp, setHoveredProp] = useState<DeskPropMeta | null>(null);
   const [activePopover, setActivePopover] = useState<DeskPropMeta | null>(null);
   const [tilt, setTilt] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [scenePaused, setScenePaused] = useState(false);
+  const [otherThemeWarmed, setOtherThemeWarmed] = useState(false);
 
   const isNight = theme === "night";
   const dims = isNight ? NIGHT_DIMENSIONS : DAY_DIMENSIONS;
+
+  const warmOtherTheme = useCallback(() => {
+    setOtherThemeWarmed(true);
+  }, []);
+
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node) return;
+
+    let inView = true;
+    let docHidden = typeof document !== "undefined" ? document.hidden : false;
+
+    const syncPause = () => {
+      setScenePaused(!inView || docHidden);
+    };
+
+    const onVisibility = () => {
+      docHidden = document.hidden;
+      syncPause();
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          inView = Boolean(entry?.isIntersecting);
+          syncPause();
+        },
+        { threshold: 0.02 }
+      );
+      observer.observe(node);
+    }
+
+    // Warm/pre-decode alternate theme artwork only after idle so initial LCP payload stays lean
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    const win =
+      typeof window !== "undefined"
+        ? (window as Window & {
+            requestIdleCallback?: (
+              cb: () => void,
+              opts?: { timeout: number }
+            ) => number;
+            cancelIdleCallback?: (id: number) => void;
+          })
+        : undefined;
+
+    if (win) {
+      if (typeof win.requestIdleCallback === "function") {
+        idleId = win.requestIdleCallback(warmOtherTheme, { timeout: 1400 });
+      } else {
+        timerId = window.setTimeout(warmOtherTheme, 900);
+      }
+    }
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      observer?.disconnect();
+      if (idleId !== undefined && typeof win?.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [warmOtherTheme]);
 
   const navigateToSection = (sectionId: string) => {
     setActivePopover(null);
@@ -216,6 +285,7 @@ export function HeroDeskScene() {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!otherThemeWarmed) warmOtherTheme();
     if (prefersReduced || e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -279,6 +349,9 @@ export function HeroDeskScene() {
 
       {/* Single aspect-ratio locked wrapper containing both images and exact SVG overlay */}
       <div
+        ref={stageRef}
+        data-paused={scenePaused ? "true" : undefined}
+        onFocus={warmOtherTheme}
         className="hero-stage relative mx-auto w-full select-none [-webkit-tap-highlight-color:transparent]"
         style={{
           transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0)`,
@@ -427,32 +500,49 @@ export function HeroDeskScene() {
           </g>
         </svg>
 
-        {/* Render only active theme hero illustration so mobile & Day visitors never download both full-res assets */}
-        {!isNight ? (
+        {/* Keep initial load lean (active theme only); after idle/hover, mount & pre-decode alternate layer with GPU opacity swap */}
+        {(!isNight || otherThemeWarmed) && (
           <Image
             src="/hero/desk-day-v8.png"
             width={DAY_DIMENSIONS.width}
             height={DAY_DIMENSIONS.height}
-            priority
-            fetchPriority="high"
+            priority={!isNight}
+            fetchPriority={!isNight ? "high" : "low"}
             decoding="async"
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
             draggable={false}
-            alt="Illustrated workspace showing Bhavya Gupta coding beside a night window of the BITS Clock Tower, mini console, owl, and project board"
+            alt={
+              !isNight
+                ? "Illustrated workspace showing Bhavya Gupta coding beside a night window of the BITS Clock Tower, mini console, owl, and project board"
+                : ""
+            }
+            aria-hidden={isNight || undefined}
+            onLoad={(e) => {
+              (e.currentTarget as HTMLImageElement).decode?.().catch(() => {});
+            }}
             className="hero-img-day block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
           />
-        ) : (
+        )}
+        {(isNight || otherThemeWarmed) && (
           <>
             <Image
               src="/hero/desk-night-v9.png"
               width={NIGHT_DIMENSIONS.width}
               height={NIGHT_DIMENSIONS.height}
-              priority
-              fetchPriority="high"
+              priority={isNight}
+              fetchPriority={isNight ? "high" : "low"}
               decoding="async"
               sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
               draggable={false}
-              alt="Night-mode workspace illustration with Bhavya resting beside a glowing mini console, reading owl, and sunlit BITS Clock Tower window"
+              alt={
+                isNight
+                  ? "Night-mode workspace illustration with Bhavya resting beside a glowing mini console, reading owl, and sunlit BITS Clock Tower window"
+                  : ""
+              }
+              aria-hidden={!isNight || undefined}
+              onLoad={(e) => {
+                (e.currentTarget as HTMLImageElement).decode?.().catch(() => {});
+              }}
               className="hero-img-night block h-full w-full select-none [-webkit-tap-highlight-color:transparent]"
             />
             {/* Night reading Owl sprite perched cleanly atop the 3 stacked books */}
@@ -663,4 +753,4 @@ export function HeroDeskScene() {
       )}
     </div>
   );
-}
+});

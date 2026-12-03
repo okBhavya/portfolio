@@ -13,7 +13,7 @@ import { SignatureSvg } from "@/components/SignatureSvg";
 import { SectionReveal } from "@/components/SectionReveal";
 import { StudyingScene } from "./StudyingScene";
 
-export function AboutSection() {
+export const AboutSection = React.memo(function AboutSection() {
   const [selectedStepId, setSelectedStepId] = useState<string>(
     profileConfig.problemApproachFlow[0].id
   );
@@ -38,7 +38,7 @@ export function AboutSection() {
               id="about-heading"
               className="text-balance mt-1 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl"
             >
-              A bit about how I think &amp; build
+              Education and Personality
             </h2>
           </div>
         </SectionReveal>
@@ -142,7 +142,7 @@ export function AboutSection() {
                           type="button"
                           onClick={() => setSelectedStepId(node.id)}
                           aria-pressed={isSelected}
-                          className={`flex flex-1 flex-row items-center justify-between gap-2 rounded-xl border-2 px-3 py-2.5 text-left transition-all lg:flex-col lg:items-start lg:px-2.5 lg:py-3 ${
+                          className={`flex flex-1 flex-row items-center justify-between gap-2 rounded-xl border-2 px-3 py-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-150 lg:flex-col lg:items-start lg:px-2.5 lg:py-3 ${
                             isSelected
                               ? "border-[var(--border-ink)] bg-[var(--accent-orange-fill)] text-[#FFFDF9] shadow-[0_3px_0_var(--border-ink)]"
                               : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:-translate-y-0.5 hover:border-[var(--border-ink)]"
@@ -233,4 +233,4 @@ export function AboutSection() {
       </div>
     </section>
   );
-}
+});

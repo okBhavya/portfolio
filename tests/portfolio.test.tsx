@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { AnimatedCounter, animateCount } from "@/components/AnimatedCounter";
 import { PortfolioApp } from "@/components/PortfolioApp";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { switchTheme } from "@/lib/themeTransition";
 import {
   buildMailtoHref,
   sanitizeField,
@@ -70,6 +71,12 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(
       screen.queryByText(/where i spend my time/i)
     ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /^education and personality$/i,
+      })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: /studying at his desk/i })
     ).toBeInTheDocument();
@@ -150,6 +157,27 @@ describe("Bhavya Gupta Portfolio", () => {
     const dayImages = within(heroSection!).getAllByRole("img");
     expect(dayImages).toHaveLength(1);
     expect(dayImages[0].getAttribute("alt")).toMatch(/illustrated workspace showing bhavya gupta/i);
+
+    // Pre-warming alternate theme on pointer move must still expose strictly one accessible hero image
+    fireEvent.pointerMove(heroSection!.querySelector(".hero-stage")!.parentElement!, {
+      pointerType: "mouse",
+      clientX: 100,
+      clientY: 100,
+    });
+    expect(within(heroSection!).getAllByRole("img")).toHaveLength(1);
+
+    // Verify switchTheme uses startViewTransition when available and theme-switching fallback cleanly
+    const mockStartViewTransition = vi.fn((cb: () => void) => cb());
+    Object.defineProperty(document, "startViewTransition", {
+      value: mockStartViewTransition,
+      configurable: true,
+      writable: true,
+    });
+    const applied: string[] = [];
+    switchTheme("night", (t) => applied.push(t));
+    expect(mockStartViewTransition).toHaveBeenCalledTimes(1);
+    expect(applied).toEqual(["night"]);
+    Reflect.deleteProperty(document, "startViewTransition");
   });
 
   it("clamps AnimatedCounter rAF timestamps to [0, 1] and never produces negative or overshoot values", () => {

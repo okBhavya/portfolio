@@ -54,7 +54,7 @@ export function buildMailtoHref(
   return `mailto:${email}?${params.toString()}`;
 }
 
-export function ContactSection() {
+export const ContactSection = React.memo(function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
@@ -342,4 +342,4 @@ export function ContactSection() {
       </div>
     </section>
   );
-}
+});

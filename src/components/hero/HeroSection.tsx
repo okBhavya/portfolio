@@ -42,7 +42,7 @@ const HERO_PROOF_STRIP = [
   },
 ] as const;
 
-export function HeroSection() {
+export const HeroSection = React.memo(function HeroSection() {
   const statusLabel =
     profileConfig.availability.labels[profileConfig.availability.mode];
 
@@ -206,4 +206,4 @@ export function HeroSection() {
       </div>
     </section>
   );
-}
+});

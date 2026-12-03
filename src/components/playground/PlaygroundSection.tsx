@@ -26,7 +26,7 @@ const LazyTetrisGame = dynamic(
   }
 );
 
-export function PlaygroundSection() {
+export const PlaygroundSection = React.memo(function PlaygroundSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [shouldLoadGame, setShouldLoadGame] = useState(false);
 
@@ -105,4 +105,4 @@ export function PlaygroundSection() {
       </div>
     </section>
   );
-}
+});

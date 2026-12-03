@@ -6,7 +6,7 @@ import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./SocialIcons";
 import { buildGmailComposeHref, profileConfig } from "@/data/profile";
 import { SignatureSvg } from "./SignatureSvg";
 
-export function Footer() {
+export const Footer = React.memo(function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -163,4 +163,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+});

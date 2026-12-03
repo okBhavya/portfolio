@@ -5,8 +5,11 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
+import { switchTheme } from "@/lib/themeTransition";
 
 export type DeskTheme = "day" | "night";
 
@@ -59,21 +62,30 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const setTheme = useCallback((next: DeskTheme) => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage failures in restricted browsing contexts
-    }
-    document.documentElement.setAttribute("data-theme", next);
-    window.dispatchEvent(new Event(THEME_EVENT));
+    switchTheme(next, (resolved) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, resolved);
+      } catch {
+        // Ignore storage failures in restricted browsing contexts
+      }
+      document.documentElement.setAttribute("data-theme", resolved);
+      flushSync(() => {
+        window.dispatchEvent(new Event(THEME_EVENT));
+      });
+    });
   }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme(theme === "day" ? "night" : "day");
   }, [theme, setTheme]);
 
+  const value = useMemo(
+    () => ({ theme, toggleTheme, setTheme }),
+    [theme, toggleTheme, setTheme]
+  );
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

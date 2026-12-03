@@ -14,7 +14,6 @@ import {
   usePrefersReducedMotion,
 } from "@/lib/usePrefersReducedMotion";
 import { SectionReveal } from "@/components/SectionReveal";
-import { useDeskTheme } from "@/components/ThemeProvider";
 import { LazyProjectVideo } from "./LazyProjectVideo";
 import { ProjectSketchVisual } from "./ProjectSketchVisual";
 import type {
@@ -259,8 +258,9 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
-  const { theme } = useDeskTheme();
+export const ProjectsSection = React.memo(function ProjectsSection({
+  onOpenProject,
+}: ProjectsSectionProps) {
   const isDesktop = useIsDesktopViewport();
   const prefersReduced = usePrefersReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -323,8 +323,8 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                 draggable
                 focusOnClick
                 parallax={0.24}
-                depthFade={theme === "night" ? 0.38 : 0.22}
-                fadeColor={theme === "night" ? "#111722" : "#F7F3EB"}
+                depthFade={0.28}
+                fadeColor="var(--bg-paper)"
                 cornerRadius={24}
                 captions
                 showArrows
@@ -353,7 +353,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                       onClick={() => carouselRef.current?.focusIndex(idx)}
                       aria-label={`Focus ${proj.shortTitle}`}
                       aria-pressed={selected}
-                      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-mono-tech text-[11px] font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-mono-tech text-[11px] font-bold transition-[transform,border-color,background-color,color,box-shadow] duration-150 ${
                         selected
                           ? "border-[var(--border-ink)] bg-[var(--ink-primary)] text-[var(--bg-paper)] shadow-[0_2px_0_var(--accent-orange)]"
                           : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
@@ -394,4 +394,4 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
       </div>
     </section>
   );
-}
+});

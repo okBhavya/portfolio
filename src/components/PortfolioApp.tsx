@@ -61,7 +61,7 @@ export function PortfolioApp() {
         title="Back to top"
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
-        className={`fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[var(--accent-orange)] bg-[#D96B27]/20 text-[var(--accent-orange)] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:bg-[#D96B27]/32 active:translate-y-0 sm:right-6 sm:bottom-6 ${
+        className={`fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[var(--accent-orange)] bg-[var(--bg-surface)] text-[var(--accent-orange)] shadow-[0_2px_0_var(--border-ink)] transition-[transform,opacity,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-orange-soft)] active:translate-y-0 sm:right-6 sm:bottom-6 ${
           showBackToTop
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none translate-y-2 opacity-0"

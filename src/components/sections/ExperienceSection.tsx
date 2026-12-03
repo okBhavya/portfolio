@@ -58,7 +58,7 @@ const EXPERIENCE_GROUPS: Array<{
   { kind: "volunteer", title: "Volunteer" },
 ];
 
-export function ExperienceSection() {
+export const ExperienceSection = React.memo(function ExperienceSection() {
   const [selectedCohortId, setSelectedCohortId] = useState<string>(
     suttProductPlaybook[0].id
   );
@@ -351,4 +351,4 @@ export function ExperienceSection() {
       </div>
     </section>
   );
-}
+});

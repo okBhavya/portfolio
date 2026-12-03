@@ -385,6 +385,8 @@ export function TetrisGame() {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
+  const isVisibleRef = useRef<boolean>(true);
+  const wakeRenderRef = useRef<() => void>(() => {});
 
   const [rules, setRules] = useState<GameRules>(PRESETS.classic.rules);
   const rulesRef = useRef<GameRules>(PRESETS.classic.rules);
@@ -470,7 +472,12 @@ export function TetrisGame() {
 
   useEffect(() => {
     rulesRef.current = rules;
+    wakeRenderRef.current();
   }, [rules]);
+
+  useEffect(() => {
+    wakeRenderRef.current();
+  }, [status]);
 
   const playSfx = useCallback(
     (
@@ -1256,6 +1263,13 @@ export function TetrisGame() {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         pauseIfPlaying("Paused on tab switch");
+        if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+      } else {
+        lastTimeRef.current = performance.now();
+        wakeRenderRef.current();
       }
     };
 
@@ -1267,8 +1281,17 @@ export function TetrisGame() {
       observer = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
-          if (entry && !entry.isIntersecting && entry.intersectionRatio < 0.1) {
+          const inView = Boolean(entry?.isIntersecting);
+          isVisibleRef.current = inView;
+          if (!inView && entry && entry.intersectionRatio < 0.1) {
             pauseIfPlaying("Paused off-screen");
+          }
+          if (inView && !document.hidden) {
+            lastTimeRef.current = performance.now();
+            wakeRenderRef.current();
+          } else if (!inView && rafRef.current !== null) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
           }
         },
         { threshold: [0, 0.1] }
@@ -1524,13 +1547,42 @@ export function TetrisGame() {
         ctx.restore();
       }
 
-      rafRef.current = requestAnimationFrame(renderFrame);
+      const needsAnotherFrame =
+        isVisibleRef.current &&
+        !(typeof document !== "undefined" && document.hidden) &&
+        (statusRef.current === "playing" ||
+          flashRowsRef.current !== null ||
+          bannerRef.current !== null ||
+          shakeMsRef.current > 0);
+
+      if (needsAnotherFrame) {
+        rafRef.current = requestAnimationFrame(renderFrame);
+      } else {
+        rafRef.current = null;
+      }
     };
 
+    const wakeLoop = () => {
+      if (
+        !isVisibleRef.current ||
+        (typeof document !== "undefined" && document.hidden)
+      ) {
+        return;
+      }
+      if (rafRef.current === null) {
+        lastTimeRef.current = performance.now();
+        rafRef.current = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    wakeRenderRef.current = wakeLoop;
     lastTimeRef.current = performance.now();
     rafRef.current = requestAnimationFrame(renderFrame);
     return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
   }, [
     canPlace,
@@ -1673,7 +1725,7 @@ export function TetrisGame() {
             />
 
             {status === "start" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/88 p-5 text-center backdrop-blur-[2px]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/94 p-5 text-center">
                 <p className="font-mono-tech text-[11px] font-bold tracking-widest text-[#EA8343] uppercase">
                   Arcade Engine
                 </p>
@@ -1700,7 +1752,7 @@ export function TetrisGame() {
             )}
 
             {status === "paused" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/88 p-5 text-center backdrop-blur-[2px]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/94 p-5 text-center">
                 <h3 className="font-serif-display text-2xl font-bold text-[#F7F3EB]">
                   Paused
                 </h3>
@@ -1729,7 +1781,7 @@ export function TetrisGame() {
             )}
 
             {status === "gameover" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/92 p-5 text-center backdrop-blur-[2px]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/95 p-5 text-center">
                 <p className="font-mono-tech text-[11px] font-bold tracking-wider text-[#E06A6A] uppercase">
                   Stack Overflowed
                 </p>
@@ -2019,7 +2071,7 @@ export function TetrisGame() {
                     type="button"
                     onClick={() => selectPreset(id)}
                     aria-pressed={isSelected}
-                    className={`rounded-xl border-2 p-3 text-left transition-all ${
+                    className={`rounded-xl border-2 p-3 text-left transition-[transform,border-color,background-color,box-shadow] duration-150 ${
                       isSelected
                         ? "border-[var(--border-ink)] bg-[var(--accent-orange-soft)] shadow-[0_2px_0_var(--border-ink)]"
                         : "border-[var(--border-soft)] bg-[var(--bg-paper)] hover:border-[var(--border-ink)]"
