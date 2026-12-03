@@ -67,6 +67,12 @@ describe("Bhavya Gupta Portfolio", () => {
     expect(experiences).toHaveLength(6);
     expect(experiences.find((e) => e.id === "vitalize")?.kind).toBe("internship");
     expect(screen.getByText("Interactive Workdesk")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/where i spend my time/i)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /studying at his desk/i })
+    ).toBeInTheDocument();
     expect(screen.getByAltText("BITS Pilani logo")).toBeInTheDocument();
     expect(
       screen.queryByText(/intelligent systems, explore ideas/i)

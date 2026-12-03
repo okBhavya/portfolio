@@ -11,25 +11,7 @@ import {
 import { profileConfig } from "@/data/profile";
 import { SignatureSvg } from "@/components/SignatureSvg";
 import { SectionReveal } from "@/components/SectionReveal";
-
-const FOCUS_PILLARS = [
-  {
-    label: "Applied AI & Control",
-    detail: "World models, continual RL & safety filters",
-  },
-  {
-    label: "Clinical & Geo ML",
-    detail: "Hospital NER & Sentinel-1 SAR segmentation",
-  },
-  {
-    label: "Product & Analytics",
-    detail: "SU App ₹12 Cr+ logs, DuckDB & CUPED A/B",
-  },
-  {
-    label: "Full-Stack Systems",
-    detail: "TypeScript MV3, FastAPI & automated tests",
-  },
-];
+import { StudyingScene } from "./StudyingScene";
 
 export function AboutSection() {
   const [selectedStepId, setSelectedStepId] = useState<string>(
@@ -92,28 +74,6 @@ export function AboutSection() {
                   {profileConfig.education.location}
                 </p>
 
-                {/* Focus Pillars fill vertical rhythm naturally on laptop view */}
-                <div className="mt-6">
-                  <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                    Where I Spend My Time
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {FOCUS_PILLARS.map((pillar) => (
-                      <div
-                        key={pillar.label}
-                        className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3"
-                      >
-                        <p className="font-mono-tech text-[11px] font-bold text-[var(--accent-orange)]">
-                          {pillar.label}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
-                          {pillar.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
                 <div className="mt-6">
                   <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
                     Selected Coursework
@@ -129,6 +89,9 @@ export function AboutSection() {
                     ))}
                   </div>
                 </div>
+
+                {/* Animated study desk illustration filling freed lower left card space */}
+                <StudyingScene />
               </div>
 
               <div className="mt-6 flex items-center justify-between border-t-2 border-[var(--border-soft)] pt-4">

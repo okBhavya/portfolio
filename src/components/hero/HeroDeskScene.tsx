@@ -254,13 +254,27 @@ export function HeroDeskScene() {
       onPointerLeave={resetPointer}
     >
       <div className="mb-2.5 flex items-center justify-center">
-        <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-1 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-primary)] uppercase shadow-[0_2px_0_var(--border-ink)]">
+        <p className="inline-flex cursor-default items-center gap-2 rounded-lg border border-dashed border-[var(--border-soft)] bg-transparent px-3 py-1 font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-secondary)]">
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[var(--accent-orange)]"
+            className="h-1.5 w-1.5 rounded-full bg-[var(--accent-orange)]"
           />
-          <span>Interactive Workdesk</span>
-        </span>
+          <span className="font-bold text-[var(--ink-primary)] uppercase">
+            Interactive Workdesk
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden text-[10.5px] font-medium text-[var(--ink-muted)] sm:inline"
+          >
+            · hover or tap objects below
+          </span>
+          <span
+            aria-hidden="true"
+            className="text-[10.5px] font-medium text-[var(--ink-muted)] sm:hidden"
+          >
+            · tap objects
+          </span>
+        </p>
       </div>
 
       {/* Single aspect-ratio locked wrapper containing both images and exact SVG overlay */}
