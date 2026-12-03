@@ -1,6 +1,7 @@
 export type ProjectCategory =
   | "AI / ML"
   | "Data Science"
+  | "Systems"
   | "Product / Tools";
 
 export interface ProjectMetric {
@@ -53,13 +54,14 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   media: ProjectMedia[];
   highlights: string[];
-  sketchType: "mpc" | "segmentation" | "continual" | "calibrai" | "flood";
+  sketchType: "mpc" | "segmentation" | "continual" | "calibrai" | "flood" | "queue";
 }
 
 export const projectCategories: ("All" | ProjectCategory)[] = [
   "All",
   "AI / ML",
   "Data Science",
+  "Systems",
   "Product / Tools",
 ];
 
@@ -627,5 +629,95 @@ export const projects: ProjectItem[] = [
       "Includes deterministic evaluation tooling for AUROC, fixed-bin ECE, Brier score, and isotonic calibration.",
     ],
     sketchType: "calibrai",
+  },
+  {
+    id: "distributed-task-queue",
+    slug: "distributed-task-queue",
+    title: "TQE — Distributed Task Queue Engine",
+    shortTitle: "Distributed Task Queue",
+    tagline:
+      "High-throughput, fault-tolerant distributed task queue built from scratch with Python 3.12, Redis atomic Lua scripts, PostgreSQL event sourcing, and FastAPI.",
+    role: "TODO: Confirm exact role (e.g., Solo Author / Systems Engineer)",
+    timeline: "TODO: Add project timeline",
+    context: "Distributed Systems · Custom Engine (No Celery/RQ/Dramatiq)",
+    plainEnglish:
+      "Background job runners can silently drop tasks or double-execute work when workers crash or Redis restarts. TQE implements atomic Redis Lua transitions, cryptographic lease fencing, and PostgreSQL durable event sourcing from scratch so every task recovers cleanly under chaos.",
+    evaluationProtocol:
+      "Validated with 48 unit/integration pytest tests, a chaos suite injecting SIGKILL crashes and poison tasks (tests/chaos/test_chaos.py), a sustained 15,000-job throughput benchmark (benchmarks/run_benchmark.py), and dashboard telemetry latency profiling (benchmarks/measure_dashboard_latency.py).",
+    limitationsAndNextSteps:
+      "Verified benchmarks run against single-host Docker Compose scaling (50 workers) with local Redis and PostgreSQL rather than multi-region network partitions or clustered Redis shards. TODO: Add Redis Sentinel / multi-node failover benchmarks.",
+    categories: ["Systems", "Product / Tools"],
+    featured: true,
+    repoUrl: "https://github.com/okBhavya/Distributed-Task-Queue-Engine",
+    problem:
+      "Production background job infrastructure requires strict priority scheduling, at-least-once delivery guarantees, crash recovery without lost state, and dead-letter isolation—yet heavyweight wrappers hide queue semantics and lease fencing bugs when workers fail mid-task.",
+    whatIBuilt:
+      "Engineered a complete distributed task queue engine and CLI without external queue frameworks: 10 single-roundtrip Redis Lua state transitions, asyncio workers isolated from database drivers (42.94 MB RSS), a FastAPI dual-write control plane, PostgreSQL WAL-style audit tables, leader-elected reaper/reconciler loops, and a real-time Streamlit telemetry dashboard.",
+    architectureSummary:
+      "API submissions dual-write jobs into PostgreSQL (with unique idempotency keys) before atomically enqueuing exact float64 priority scores (P×10¹⁴ + T) in Redis ZSETs; fenced workers claim via lease_token Lua scripts and emit lifecycle streams batched back to Postgres by a dedicated Persister while a leader Scheduler reaps expired leases and reconciles Redis state after restarts.",
+    architecturePipeline: [
+      {
+        step: "01",
+        title: "FastAPI Dual-Write Gate",
+        detail:
+          "Commits durable job records and idempotency keys in PostgreSQL before atomic Redis enqueue.",
+      },
+      {
+        step: "02",
+        title: "Redis Atomic Lua Hot Path",
+        detail:
+          "Executes 10 transitions (claim, ack, nack, lease extension, DLQ, promote, reap) atomically in server TIME.",
+      },
+      {
+        step: "03",
+        title: "Fenced Async Worker Fleet",
+        detail:
+          "Isolated 42.94 MB RSS asyncio workers heartbeat lease_tokens and release unburned attempts on SIGTERM.",
+      },
+      {
+        step: "04",
+        title: "Scheduler, Persister & Live UI",
+        detail:
+          "Leader reaper recovers crashes in 2.10 s, reconciles FLUSHALL state, and streams telemetry at 14.52 ms p99.",
+      },
+    ],
+    technologies: [
+      "Python 3.12",
+      "Redis Lua (10 scripts)",
+      "PostgreSQL",
+      "FastAPI",
+      "asyncio",
+      "SQLAlchemy & Alembic",
+      "Streamlit",
+      "Pytest",
+    ],
+    metrics: [
+      {
+        label: "Sustained Throughput",
+        value: "30,149.5 jobs/min",
+        context: "502.5 jobs/sec (3.0x the >=10,000 target)",
+      },
+      {
+        label: "Chaos Failure Rate",
+        value: "0.047%",
+        context: "Final failures under SIGKILL chaos (vs <0.5% target)",
+      },
+      {
+        label: "Worker RSS & Recovery",
+        value: "42.94 MB / 2.10 s",
+        context: "Per-worker footprint & redelivery after SIGKILL",
+      },
+      {
+        label: "DLQ & Telemetry p99",
+        value: "100% / 14.52 ms",
+        context: "15/15 poison jobs in DLQ · dashboard snapshot latency",
+      },
+    ],
+    media: [],
+    highlights: [
+      "Built 10 single-roundtrip atomic Lua state scripts with exact IEEE 754 float64 priority+FIFO scoring (P×10¹⁴ + T) and cryptographic lease fencing.",
+      "Passed 48 unit & integration tests plus SIGKILL chaos benchmarks with zero DB dependencies inside worker containers (50+ workers fit in 2.1 GB).",
+    ],
+    sketchType: "queue",
   },
 ];

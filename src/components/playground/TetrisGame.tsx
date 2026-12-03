@@ -9,6 +9,10 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowLeft,
+  ArrowRight,
   Flame,
   Gamepad2,
   Gauge,
@@ -16,6 +20,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  RotateCw,
   SlidersHorizontal,
   Sparkles,
   Trophy,
@@ -1845,6 +1850,158 @@ export function TetrisGame() {
               <Layers className="h-3.5 w-3.5 text-[var(--accent-orange)]" aria-hidden="true" />
               <span>Hold</span>
             </button>
+          </div>
+
+          {/* Desktop Control Pad + Keyboard Shortcut Legend (hidden on mobile where touch gestures rule) */}
+          <div
+            aria-label="Desktop Tetris controls"
+            className="mt-3.5 hidden w-full max-w-[300px] flex-col gap-2 rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] p-3 shadow-[0_3px_0_var(--border-ink)] lg:flex"
+          >
+            <div className="flex items-center justify-between px-0.5">
+              <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-secondary)] uppercase">
+                Desktop Controls
+              </span>
+              <span className="font-mono-tech text-[10px] font-medium text-[var(--ink-secondary)]">
+                Click or use keys
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-1.5">
+              <button
+                type="button"
+                aria-label="Rotate counter-clockwise"
+                title="Rotate Counter-Clockwise (Z)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  rotatePiece(-1);
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  Z
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Rotate clockwise"
+                title="Rotate Clockwise (Up / X)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  rotatePiece(1);
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  ↑ / X
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Hold active piece"
+                title="Hold Piece (C / Shift)"
+                disabled={status !== "playing" || !rules.holdEnabled || !hud.canHold}
+                onClick={(e) => {
+                  holdCurrentPiece();
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <Layers className="h-3.5 w-3.5 text-[var(--accent-orange)]" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  Hold · C
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Restart match"
+                title="Restart Match (R)"
+                onClick={(e) => {
+                  startGame();
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-paper)] px-1.5 py-1.5 text-[var(--ink-primary)]"
+              >
+                <Play className="h-3.5 w-3.5 text-[var(--accent-green)]" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  New · R
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Move piece left"
+                title="Move Left (Left Arrow / A)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  moveHorizontal(-1);
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  ← / A
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Soft drop"
+                title="Soft Drop (Down Arrow / S)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  softDrop();
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  ↓ / S
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Move piece right"
+                title="Move Right (Right Arrow / D)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  moveHorizontal(1);
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--bg-beige)] px-1.5 py-1.5 text-[var(--ink-primary)] disabled:opacity-45"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-secondary)]">
+                  → / D
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Hard drop"
+                title="Hard Drop (Space)"
+                disabled={status !== "playing"}
+                onClick={(e) => {
+                  hardDrop();
+                  e.currentTarget.blur();
+                }}
+                className="ink-button flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl bg-[var(--accent-orange-soft)] px-1.5 py-1.5 text-[var(--accent-orange)] disabled:opacity-45"
+              >
+                <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                <kbd className="font-mono-tech text-[9.5px] font-bold text-[var(--ink-primary)]">
+                  Space
+                </kbd>
+              </button>
+            </div>
           </div>
         </div>
 

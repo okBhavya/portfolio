@@ -44,7 +44,7 @@ const DESK_PROPS: DeskPropMeta[] = [
     handNote: "Stuff I've built ↘",
     title: "Experiments & Flagship Projects",
     description:
-      "5 flagship builds spanning autonomous world models, Sentinel-1 Attention U-Net flood prediction, continual RL, 42.4M-event customer analytics, and CalibrAI.",
+      "6 flagship builds spanning autonomous world models, Sentinel-1 Attention U-Net flood prediction, continual RL, 42.4M-event customer analytics, CalibrAI, and Distributed Task Queue.",
     actionLabel: "Open Projects Lab",
     targetSection: "projects",
     day: {

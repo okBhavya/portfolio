@@ -65,16 +65,16 @@ export const skillCategories: SkillCategory[] = [
     title: "Backend, Frontend & Testing",
     subtitle: "Full-stack interfaces, APIs & automated test suites",
     summary:
-      "Shipped strict TypeScript Manifest V3 Shadow DOM extensions, FastAPI microservices with HMAC auth, live monitoring dashboards, and Pytest/Vitest regression harnesses.",
+      "Shipped strict TypeScript Manifest V3 Shadow DOM extensions, custom Redis Lua + PostgreSQL distributed systems, FastAPI microservices, live monitoring dashboards, and Pytest/Vitest regression harnesses.",
     accent: "slate",
     tools: [
       "TypeScript (Strict)",
       "React, Next.js & WXT",
       "FastAPI & Pydantic",
-      "PostgreSQL & Alembic",
+      "Redis Lua, Postgres & Alembic",
       "Streamlit · Pytest · Vitest",
     ],
-    usedInProjects: ["calibrai", "flood-mapping"],
+    usedInProjects: ["calibrai", "distributed-task-queue", "flood-mapping"],
     usedInExperience: ["vitalize", "kite"],
   },
 ];

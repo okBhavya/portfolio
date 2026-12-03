@@ -118,7 +118,8 @@ export const profileConfig: ProfileConfig = {
     },
   ],
   courses: [
-    "Algorithms",
+    "Data Structure & Algorithms",
+    "Object Oriented Programming",
     "Database Management",
     "Computer Networks",
     "Deep Learning",

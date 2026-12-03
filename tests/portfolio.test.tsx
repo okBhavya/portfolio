@@ -59,12 +59,14 @@ describe("Bhavya Gupta Portfolio", () => {
     ).toHaveAttribute("href", "/projects/customer-intelligence");
 
     expect(screen.getAllByText(profileConfig.email).length).toBeGreaterThanOrEqual(1);
-    expect(projects.filter((p) => p.featured)).toHaveLength(5);
+    expect(projects.filter((p) => p.featured)).toHaveLength(6);
     expect(projects.find((p) => p.slug === "flood-prediction")?.featured).toBe(true);
+    expect(
+      projects.find((p) => p.slug === "distributed-task-queue")?.featured
+    ).toBe(true);
     expect(projects.find((p) => p.slug === "planet-sentinel")).toBeUndefined();
     expect(projects.find((p) => p.id === "planpilot")).toBeUndefined();
     expect(projects.find((p) => p.id === "internship-hunter")).toBeUndefined();
-    expect(projects.find((p) => p.id === "distributed-task-queue")).toBeUndefined();
     expect(experiences).toHaveLength(6);
     expect(experiences.find((e) => e.id === "vitalize")?.kind).toBe("internship");
     expect(screen.getByText("Interactive Workdesk")).toBeInTheDocument();
@@ -106,10 +108,10 @@ describe("Bhavya Gupta Portfolio", () => {
     fireEvent.scroll(window);
 
     expect(screen.getByText(/Selected Coursework/i)).toBeInTheDocument();
+    expect(screen.getByText("Data Structure & Algorithms")).toBeInTheDocument();
+    expect(screen.getByText("Object Oriented Programming")).toBeInTheDocument();
+    expect(screen.queryByText(/^Algorithms$/)).not.toBeInTheDocument();
     expect(screen.getByText("Human-Computer Interaction")).toBeInTheDocument();
-    expect(
-      screen.queryByText("Object-Oriented Programming")
-    ).not.toBeInTheDocument();
     expect(screen.queryByText(/Oasis|Apogee/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: /How I Approach a Problem/i })
@@ -262,7 +264,7 @@ describe("Bhavya Gupta Portfolio", () => {
 
     // Odometer stacked digits & fraction tokens must not leak into DOM text or screen readers
     expect(carouselEl.textContent).not.toContain("0123456789");
-    expect(carouselEl.textContent).not.toContain("/05");
+    expect(carouselEl.textContent).not.toContain("/06");
     expect(
       carouselEl.querySelector(".circular-carousel__digits")
     ).toHaveAttribute("aria-hidden", "true");
@@ -273,49 +275,49 @@ describe("Bhavya Gupta Portfolio", () => {
     // Global window ArrowRight must NOT hijack carousel when carousel lacks focus
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(
-      within(projectsSection).getByText("Project 1 of 5: World Models & MPC")
+      within(projectsSection).getByText("Project 1 of 6: World Models & MPC")
     ).toBeInTheDocument();
 
-    // Every card in the carousel is directly openable (all 5 "Open Case Study" buttons rendered)
+    // Every card in the carousel is directly openable (all 6 "Open Case Study" buttons rendered)
     expect(
       within(projectsSection).getAllByRole("button", {
         name: /open case study/i,
       }).length
-    ).toBeGreaterThanOrEqual(5);
+    ).toBeGreaterThanOrEqual(6);
 
-    // Circular wrap via Previous project button: 1 of 5 -> 5 of 5 (CalibrAI)
+    // Circular wrap via Previous project button: 1 of 6 -> 6 of 6 (Distributed Task Queue)
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Previous project" })
     );
     expect(
-      within(projectsSection).getByText("Project 5 of 5: CalibrAI Extension")
+      within(projectsSection).getByText("Project 6 of 6: Distributed Task Queue")
     ).toBeInTheDocument();
     expect(
       within(projectsSection).getByRole("button", {
-        name: "Focus CalibrAI Extension",
+        name: "Focus Distributed Task Queue",
       })
     ).toHaveAttribute("aria-pressed", "true");
 
-    // Keyboard ArrowRight wraps forward when carousel itself has focus: 5 of 5 -> 1 of 5
+    // Keyboard ArrowRight wraps forward when carousel itself has focus: 6 of 6 -> 1 of 6
     carouselEl.focus();
     fireEvent.keyDown(carouselEl, { key: "ArrowRight" });
     expect(
-      within(projectsSection).getByText("Project 1 of 5: World Models & MPC")
+      within(projectsSection).getByText("Project 1 of 6: World Models & MPC")
     ).toBeInTheDocument();
 
-    // Step Next to Flood Prediction (2 of 5) and Customer Intelligence (3 of 5)
+    // Step Next to Flood Prediction (2 of 6) and Customer Intelligence (3 of 6)
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Next project" })
     );
     expect(
-      within(projectsSection).getByText("Project 2 of 5: Flood Prediction")
+      within(projectsSection).getByText("Project 2 of 6: Flood Prediction")
     ).toBeInTheDocument();
 
     fireEvent.click(
       within(projectsSection).getByRole("button", { name: "Next project" })
     );
     expect(
-      within(projectsSection).getByText("Project 3 of 5: Customer Intelligence")
+      within(projectsSection).getByText("Project 3 of 6: Customer Intelligence")
     ).toBeInTheDocument();
     expect(
       within(projectsSection).getByRole("heading", {
@@ -419,13 +421,19 @@ describe("Bhavya Gupta Portfolio", () => {
     fireEvent.click(blindBtn);
     expect(screen.getAllByText(/1\.20x/i).length).toBeGreaterThanOrEqual(1);
 
-    // Bottom D-pad buttons removed cleanly in favor of touch gestures + single Hold button
-    expect(
-      screen.queryByRole("button", { name: "Move piece left" })
-    ).not.toBeInTheDocument();
+    // Mobile keeps Hold-only touch strip while Desktop panel exposes full clickable controls
     expect(
       screen.getByRole("button", { name: "Hold piece" })
     ).toBeInTheDocument();
+    const moveLeftBtn = screen.getByRole("button", { name: "Move piece left" });
+    expect(moveLeftBtn).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Rotate clockwise" })
+    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Hard drop" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Restart match" })
+    ).toBeEnabled();
 
     const expSection = screen.getByRole("region", {
       name: /work experience/i,
@@ -444,6 +452,12 @@ describe("Bhavya Gupta Portfolio", () => {
     fireEvent.click(startBtn);
 
     expect(screen.getByRole("button", { name: /pause/i })).toBeInTheDocument();
+    expect(moveLeftBtn).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Rotate clockwise" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Hard drop" })).toBeEnabled();
+    fireEvent.click(moveLeftBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Rotate clockwise" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hard drop" }));
 
     const muteBtn = screen.getByRole("button", {
       name: /mute sound effects/i,

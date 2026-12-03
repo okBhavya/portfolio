@@ -108,6 +108,50 @@ export function ProjectSketchVisual({
         </svg>
       );
 
+    case "queue":
+      return (
+        <svg viewBox="0 0 320 130" className="h-full w-full" aria-hidden="true">
+          <rect width="320" height="130" fill="var(--bg-paper)" />
+          {/* FastAPI API Gate */}
+          <rect x="16" y="18" width="58" height="60" rx="8" fill="var(--bg-surface)" stroke="var(--border-ink)" strokeWidth="2" />
+          <text x="45" y="44" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="var(--ink-primary)">
+            FastAPI
+          </text>
+          <text x="45" y="58" textAnchor="middle" fontSize="7.5" fontFamily="monospace" fill="var(--ink-secondary)">
+            Dual-Write
+          </text>
+          <path d="M76 48 H90" stroke="var(--border-ink)" strokeWidth="2" strokeLinecap="round" />
+          {/* Redis Hot-Path Lua Engine */}
+          <rect x="92" y="14" width="114" height="68" rx="8" fill="var(--accent-blue-soft)" stroke="var(--border-ink)" strokeWidth="2" />
+          <text x="149" y="31" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="var(--ink-primary)">
+            Redis Lua (10x)
+          </text>
+          <rect x="100" y="38" width="98" height="15" rx="4" fill="var(--bg-surface)" stroke="var(--border-ink)" strokeWidth="1.2" />
+          <text x="149" y="48.5" textAnchor="middle" fontSize="7.5" fontWeight="600" fontFamily="monospace" fill="var(--accent-blue)">
+            Priority ZSET · FIFO
+          </text>
+          <rect x="100" y="58" width="98" height="15" rx="4" fill="var(--bg-surface)" stroke="var(--border-ink)" strokeWidth="1.2" />
+          <text x="149" y="68.5" textAnchor="middle" fontSize="7.5" fontWeight="600" fontFamily="monospace" fill="var(--accent-orange)">
+            Lease Fence · DLQ
+          </text>
+          <path d="M208 48 H222" stroke="var(--border-ink)" strokeWidth="2" strokeLinecap="round" />
+          {/* Worker Fleet + Postgres */}
+          <rect x="224" y="14" width="80" height="31" rx="7" fill="var(--accent-green-soft)" stroke="var(--border-ink)" strokeWidth="2" />
+          <text x="264" y="33" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="monospace" fill="var(--ink-primary)">
+            50+ Workers
+          </text>
+          <rect x="224" y="51" width="80" height="31" rx="7" fill="var(--bg-beige)" stroke="var(--border-ink)" strokeWidth="2" />
+          <text x="264" y="70" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="monospace" fill="var(--ink-primary)">
+            Postgres WAL
+          </text>
+          {/* Measured Telemetry Strip (left-aligned cleanly clear of bottom-right card badge) */}
+          <rect x="16" y="92" width="188" height="24" rx="7" fill="var(--bg-surface)" stroke="var(--border-ink)" strokeWidth="1.8" />
+          <text x="110" y="107.5" textAnchor="middle" fontSize="8.2" fontWeight="700" fontFamily="monospace" fill="var(--ink-primary)">
+            30,149.5 jobs/m · 0.047% fail
+          </text>
+        </svg>
+      );
+
     case "flood":
     default:
       return (
