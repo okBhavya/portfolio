@@ -2,10 +2,9 @@
 
 import React, { useState } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   FlaskConical,
   TrendingUp,
 } from "lucide-react";
@@ -13,6 +12,7 @@ import { capabilityColumns } from "@/data/skills";
 import { suttProductPlaybook } from "@/data/experience";
 import { projects, type CaseStudyItem } from "@/data/projects";
 import { SectionReveal } from "@/components/SectionReveal";
+import { useDeskTheme } from "@/components/ThemeProvider";
 
 interface PlaybookSectionProps {
   onOpenProject: (project: CaseStudyItem) => void;
@@ -21,22 +21,15 @@ interface PlaybookSectionProps {
 export const PlaybookSection = React.memo(function PlaybookSection({
   onOpenProject,
 }: PlaybookSectionProps) {
+  const { theme } = useDeskTheme();
+  const isNight = theme === "night";
   const [selectedCohortId, setSelectedCohortId] = useState<string>(
     suttProductPlaybook[0].id
   );
 
-  const selectedIndex = Math.max(
-    0,
-    suttProductPlaybook.findIndex((c) => c.id === selectedCohortId)
-  );
-  const selectedCohort = suttProductPlaybook[selectedIndex] ?? suttProductPlaybook[0];
-
-  const stepCohort = (delta: number) => {
-    const nextIndex =
-      (selectedIndex + delta + suttProductPlaybook.length) %
-      suttProductPlaybook.length;
-    setSelectedCohortId(suttProductPlaybook[nextIndex].id);
-  };
+  const selectedCohort =
+    suttProductPlaybook.find((c) => c.id === selectedCohortId) ??
+    suttProductPlaybook[0];
 
   return (
     <section
@@ -62,8 +55,8 @@ export const PlaybookSection = React.memo(function PlaybookSection({
           </div>
         </SectionReveal>
 
-        {/* 2-Column Capabilities Matrix */}
-        <div className="mt-9 grid gap-5 lg:grid-cols-2">
+        {/* 2-Column Textured Cotton-Paper Capabilities Sheets */}
+        <div className="mt-9 grid gap-6 lg:grid-cols-2">
           {capabilityColumns.map((col, idx) => {
             const matchedProjects = projects.filter((p) =>
               col.provenInProjects.includes(p.id)
@@ -72,66 +65,85 @@ export const PlaybookSection = React.memo(function PlaybookSection({
 
             return (
               <SectionReveal key={col.id} delay={idx * 0.04} className="flex">
-                <article className="saas-card flex h-full w-full flex-col rounded-2xl p-6 sm:p-7">
-                  <div className="flex-1">
-                    <p
-                      className={`font-mono-tech text-[11px] font-bold tracking-wider uppercase ${
-                        isEmerald
-                          ? "text-[var(--accent-green)]"
-                          : "text-[var(--accent-blue)]"
-                      }`}
-                    >
-                      {col.eyebrow}
-                    </p>
-                    <h3 className="font-display mt-1.5 text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-                      {col.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {col.subtitle}
-                    </p>
+                <article
+                  style={{
+                    backgroundImage: "url('/images/paper-texture.jpg')",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                  className="saas-card relative flex h-full w-full flex-col overflow-hidden rounded-2xl"
+                >
+                  {/* Contrast-preserving paper veil for Light & Dark modes */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 ${
+                      isNight
+                        ? "bg-[#121216]/92"
+                        : "bg-[#FDFBF7]/72"
+                    }`}
+                  />
 
-                    <ul className="mt-6 space-y-3.5">
-                      {col.items.map((item) => (
-                        <li
-                          key={item.name}
-                          className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3.5"
-                        >
-                          <div className="flex items-center gap-2">
-                            <CheckCircle2
-                              className={`h-4 w-4 shrink-0 ${
-                                isEmerald
-                                  ? "text-[var(--accent-green)]"
-                                  : "text-[var(--accent-blue)]"
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span className="text-sm font-semibold text-[var(--ink-primary)]">
-                              {item.name}
-                            </span>
-                          </div>
-                          <p className="mt-1 pl-6 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                            {item.detail}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-6 flex min-h-[64px] flex-wrap content-start items-center gap-2 border-t border-[var(--border-soft)] pt-4">
-                    <span className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                      Proven in
-                    </span>
-                    {matchedProjects.map((proj) => (
-                      <button
-                        key={proj.id}
-                        type="button"
-                        onClick={() => onOpenProject(proj)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-ink)] hover:text-[var(--accent-green)]"
+                  <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8">
+                    <div>
+                      <p
+                        className={`font-mono-tech text-[11px] font-bold tracking-wider uppercase ${
+                          isEmerald
+                            ? "text-[var(--accent-green)]"
+                            : "text-[var(--accent-blue)]"
+                        }`}
                       >
-                        <span>{proj.shortTitle}</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </button>
-                    ))}
+                        {col.eyebrow}
+                      </p>
+                      <h3 className="font-display mt-1.5 text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+                        {col.title}
+                      </h3>
+                      <p className="mt-1.5 border-b border-[var(--border-ink)]/65 pb-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {col.subtitle}
+                      </p>
+
+                      {/* Unboxed Handwritten/Typed Field-Note Entries directly on Paper */}
+                      <ul className="mt-2 divide-y divide-[var(--border-soft)]/80">
+                        {col.items.map((item) => (
+                          <li key={item.name} className="py-3.5 first:pt-3 last:pb-1">
+                            <div className="flex items-start gap-2.5">
+                              <CheckCircle2
+                                className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                  isEmerald
+                                    ? "text-[var(--accent-green)]"
+                                    : "text-[var(--accent-blue)]"
+                                }`}
+                                aria-hidden="true"
+                              />
+                              <div>
+                                <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                                  {item.name}
+                                </p>
+                                <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                                  {item.detail}
+                                </p>
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 flex min-h-[56px] flex-wrap content-start items-center gap-2 border-t border-[var(--border-ink)]/65 pt-4">
+                      <span className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                        Proven in
+                      </span>
+                      {matchedProjects.map((proj) => (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          onClick={() => onOpenProject(proj)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-ink)]/60 bg-[var(--bg-surface)]/90 px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-ink)] hover:text-[var(--accent-green)]"
+                        >
+                          <span>{proj.shortTitle}</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </article>
               </SectionReveal>
@@ -139,135 +151,111 @@ export const PlaybookSection = React.memo(function PlaybookSection({
           })}
         </div>
 
-        {/* Interactive Cohort & Retention Slider Playbook Strip */}
+        {/* Clean Unified Split Decision-Flow Card: Sample Playbook · SU App (₹12 Cr+) RFM Cohorts */}
         <SectionReveal delay={0.08}>
-          <div className="saas-card mt-6 rounded-2xl p-6 sm:p-7">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="saas-card mt-8 overflow-hidden rounded-2xl">
+            {/* Header Bar */}
+            <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-soft)] bg-[var(--bg-beige)]/45 px-6 py-4 sm:flex-row sm:items-center sm:px-7">
               <div className="flex items-center gap-2">
                 <TrendingUp
-                  className="h-4 w-4 text-[var(--accent-green)]"
+                  className="h-4 w-4 shrink-0 text-[var(--accent-green)]"
                   aria-hidden="true"
                 />
                 <h3 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-primary)] uppercase">
                   Sample Playbook · SU App (₹12 Cr+) RFM Cohorts
                 </h3>
               </div>
-
-              <div className="flex items-center gap-2">
-                <span className="font-mono-tech text-xs font-semibold text-[var(--ink-muted)]">
-                  Cohort {selectedIndex + 1} / {suttProductPlaybook.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => stepCohort(-1)}
-                  aria-label="Previous cohort"
-                  className="saas-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepCohort(1)}
-                  aria-label="Next cohort"
-                  className="saas-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+              <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                Select a student segment to inspect the retention decision flow
+              </span>
             </div>
 
-            {/* Unboxed Cohort Slider Control */}
+            {/* Clean Underline Tab Strip (No Slider, No Box Clutter) */}
             <div
               role="group"
               aria-label="SU App behavioral cohort selector"
-              className="mt-5"
+              className="grid grid-cols-2 gap-1 border-b border-[var(--border-soft)] px-3 sm:grid-cols-4 sm:gap-0 sm:px-6"
             >
-              <div className="flex items-center gap-3">
-                <span className="font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)]">
-                  01
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={suttProductPlaybook.length - 1}
-                  step={1}
-                  value={selectedIndex}
-                  onChange={(e) => {
-                    const row = suttProductPlaybook[Number(e.target.value)];
-                    if (row) setSelectedCohortId(row.id);
-                  }}
-                  aria-label="Slide through SU App behavioral cohorts"
-                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[var(--bg-muted)] accent-[var(--accent-green)]"
-                />
-                <span className="font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)]">
-                  0{suttProductPlaybook.length}
-                </span>
-              </div>
-
-              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {suttProductPlaybook.map((row, idx) => {
-                  const active = row.id === selectedCohort.id;
-                  return (
-                    <button
-                      key={row.id}
-                      type="button"
-                      onClick={() => setSelectedCohortId(row.id)}
-                      aria-pressed={active}
-                      className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-[11.5px] font-semibold transition-all ${
+              {suttProductPlaybook.map((row, idx) => {
+                const active = row.id === selectedCohort.id;
+                return (
+                  <button
+                    key={row.id}
+                    type="button"
+                    onClick={() => setSelectedCohortId(row.id)}
+                    aria-pressed={active}
+                    className={`group relative border-b-2 px-2.5 py-3 text-left transition-colors sm:px-3 sm:py-3.5 ${
+                      active
+                        ? "border-[var(--accent-green)] text-[var(--ink-primary)]"
+                        : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    <span
+                      className={`block font-mono-tech text-[10px] font-semibold tracking-wider uppercase ${
                         active
-                          ? "border-[var(--cta-primary)] bg-[var(--cta-primary)] text-[var(--cta-primary-text)] shadow-sm"
-                          : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
+                          ? "text-[var(--accent-green)]"
+                          : "text-[var(--ink-muted)]"
                       }`}
                     >
-                      <span>{row.cohort}</span>
-                      <span
-                        className={`shrink-0 font-mono-tech text-[10px] ${
-                          active ? "opacity-75" : "text-[var(--ink-muted)]"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      Segment 0{idx + 1}
+                    </span>
+                    <span className="mt-0.5 block text-xs font-semibold sm:text-[13px]">
+                      {row.cohort}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
-                <p className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                  Cohort Signal · {selectedCohort.share}
-                </p>
+            {/* Unified 3-Stage Hairline-Divided Decision Strip */}
+            <div className="grid divide-y divide-[var(--border-soft)] md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    01 · Cohort Signal
+                  </span>
+                  <span className="rounded-full border border-[var(--border-soft)] bg-[var(--bg-beige)] px-2.5 py-0.5 font-mono-tech text-[10.5px] font-semibold text-[var(--ink-secondary)]">
+                    {selectedCohort.share}
+                  </span>
+                </div>
                 <div
                   aria-hidden="true"
-                  className="my-2 h-0.5 w-9 rounded-full bg-[var(--ink-muted)]/45"
+                  className="my-2.5 h-0.5 w-8 rounded-full bg-[var(--ink-muted)]/40"
                 />
-                <p className="text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
+                <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
                   {selectedCohort.pattern}
                 </p>
               </div>
-              <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
-                <p className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                  Lifecycle Lever
-                </p>
+
+              <div className="p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                    02 · Lifecycle Lever
+                  </span>
+                  <ArrowRight
+                    className="hidden h-3.5 w-3.5 text-[var(--accent-green)]/70 md:block"
+                    aria-hidden="true"
+                  />
+                </div>
                 <div
                   aria-hidden="true"
-                  className="my-2 h-0.5 w-9 rounded-full bg-[var(--accent-green)]"
+                  className="my-2.5 h-0.5 w-8 rounded-full bg-[var(--accent-green)]"
                 />
-                <p className="text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
+                <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
                   {selectedCohort.productAction}
                 </p>
               </div>
-              <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
-                <p className="inline-flex items-center gap-1.5 font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
-                  <FlaskConical className="h-3 w-3" aria-hidden="true" />
-                  <span>Experiment Hypothesis</span>
-                </p>
+
+              <div className="p-6 sm:p-7">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
+                  <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>03 · Experiment Hypothesis</span>
+                </span>
                 <div
                   aria-hidden="true"
-                  className="my-2 h-0.5 w-9 rounded-full bg-[var(--accent-blue)]"
+                  className="my-2.5 h-0.5 w-8 rounded-full bg-[var(--accent-blue)]"
                 />
-                <p className="text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
+                <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
                   {selectedCohort.experimentHypothesis}
                 </p>
               </div>

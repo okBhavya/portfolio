@@ -64,7 +64,7 @@ export const profileConfig: ProfileConfig = {
   heroHeadline:
     "I talk to users, find what's stuck, and ship product & GTM fixes.",
   heroSubheadline:
-    "Targeting Product and GTM Intern roles. I've scoped 17+ hospital workflows with clients, owned product & retention on a ₹12 Cr+ campus app, and queried 42.4M events to test what moves growth.",
+    "Final-year CSE student at BITS Pilani driven by creativity, innovation, and a strong bias for action, building bold ideas into real-world solutions.",
   positioningStatement:
     "BITS Pilani CS '27 working on product management, go-to-market launches, user discovery, and lifecycle analytics.",
   email: "f20230494@pilani.bits-pilani.ac.in",

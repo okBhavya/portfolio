@@ -11,15 +11,24 @@ function getPillarIcon(id: string) {
   return Users;
 }
 
-function getAccentBadge(accent: ValuePillar["accent"]) {
+function getAccentTones(accent: ValuePillar["accent"]) {
   switch (accent) {
     case "emerald":
-      return "bg-[var(--accent-green-soft)] text-[var(--accent-green)]";
+      return {
+        icon: "text-[var(--accent-green)]",
+        strip: "bg-[var(--accent-green)]",
+      };
     case "amber":
-      return "bg-[var(--accent-orange-soft)] text-[var(--accent-orange)]";
+      return {
+        icon: "text-[var(--accent-orange)]",
+        strip: "bg-[var(--accent-orange)]",
+      };
     case "slate":
     default:
-      return "bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]";
+      return {
+        icon: "text-[var(--accent-blue)]",
+        strip: "bg-[var(--accent-blue)]",
+      };
   }
 }
 
@@ -51,7 +60,7 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {profileConfig.valuePillars.map((pillar, idx) => {
             const Icon = getPillarIcon(pillar.id);
-            const badgeClass = getAccentBadge(pillar.accent);
+            const tones = getAccentTones(pillar.accent);
 
             return (
               <SectionReveal
@@ -59,17 +68,22 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
                 delay={idx * 0.04}
                 className="flex"
               >
-                <article className="saas-card flex h-full w-full flex-col justify-between rounded-2xl bg-[var(--bg-paper)] p-6">
+                <article className="saas-card relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl bg-[var(--bg-paper)] p-6 pl-7">
+                  {/* Left Color-Coded Accent Strip matching icon hex */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 bottom-0 left-0 w-1.5 ${tones.strip}`}
+                  />
+
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
                         {pillar.eyebrow}
                       </span>
-                      <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${badgeClass}`}
-                      >
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
+                      <Icon
+                        className={`h-5 w-5 shrink-0 ${tones.icon}`}
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <h3 className="font-display mt-4 text-lg font-bold text-[var(--ink-primary)]">

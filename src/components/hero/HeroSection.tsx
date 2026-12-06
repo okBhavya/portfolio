@@ -135,7 +135,7 @@ export const HeroSection = React.memo(function HeroSection() {
         {/* Centered Natural Icon-Only Social Links Directly Under Workdesk */}
         <nav
           aria-label="Hero social links"
-          className="mt-5 flex items-center justify-center gap-5"
+          className="mt-5 flex items-center justify-center gap-6"
         >
           {heroLogos.map(({ id, label, title, href, Icon }) => (
             <a
@@ -145,9 +145,9 @@ export const HeroSection = React.memo(function HeroSection() {
               rel="noopener noreferrer"
               aria-label={label}
               title={title}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-primary)] transition-[transform,color] duration-150 hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full text-[var(--ink-primary)] transition-[transform,color] duration-150 hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
             >
-              <Icon className="h-6 w-6" aria-hidden="true" />
+              <Icon className="h-7 w-7" aria-hidden="true" />
             </a>
           ))}
         </nav>

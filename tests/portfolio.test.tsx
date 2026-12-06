@@ -39,6 +39,17 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       profileConfig.heroHeadline
     );
+    expect(
+      screen.getByText(/Final-year CSE student at BITS Pilani/i)
+    ).toBeInTheDocument();
+
+    // Pillar cards render color-coded vertical strips without boxed icon wrappers
+    const pillarsSection = screen.getByRole("region", {
+      name: /what i actually do on a team/i,
+    });
+    expect(pillarsSection.innerHTML).toContain("bg-[var(--accent-green)]");
+    expect(pillarsSection.innerHTML).toContain("bg-[var(--accent-blue)]");
+    expect(pillarsSection.innerHTML).toContain("bg-[var(--accent-orange)]");
 
     expect(
       screen.queryByText(/open to gtm, growth & forward deployed roles/i)
@@ -203,7 +214,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("renders Capabilities Matrix and interactive SU App cohort slider with underlines", () => {
+  it("renders paper-themed Capabilities sheets and upgraded SU App cohort decision flow without slider", () => {
     renderApp();
 
     const playbookSection = screen.getByRole("region", {
@@ -220,17 +231,16 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
         name: /Data, AI & Technical Stack/i,
       })
     ).toBeInTheDocument();
+    expect(playbookSection.innerHTML).toContain("paper-texture.jpg");
 
-    const cohortSelector = within(playbookSection).getByRole("group", {
-      name: /su app behavioral cohort selector/i,
-    });
-    expect(cohortSelector.className).not.toContain("border");
+    expect(within(playbookSection).queryByRole("slider")).not.toBeInTheDocument();
 
-    const slider = within(playbookSection).getByRole("slider", {
-      name: /slide through su app behavioral cohorts/i,
+    const churnTab = within(playbookSection).getByRole("button", {
+      name: /low-balance drop-off segment/i,
     });
-    fireEvent.change(slider, { target: { value: "3" } });
-    expect(within(playbookSection).getByText("Cohort 4 / 4")).toBeInTheDocument();
+    fireEvent.click(churnTab);
+    expect(churnTab).toHaveAttribute("aria-pressed", "true");
+    expect(within(playbookSection).getByText("At-risk wallets")).toBeInTheDocument();
     expect(
       within(playbookSection).getByText(
         /Run A\/B tests on payment nudges triggered by logistic regression/i
