@@ -35,7 +35,7 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug || p.id === slug);
   if (!project) {
     return {
-      title: "Case Study Not Found",
+      title: "Case study not found",
     };
   }
 
@@ -57,7 +57,7 @@ export async function generateMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${project.title} — GTM case study overview`,
+          alt: `${project.title} case study overview`,
         },
       ],
     },
@@ -131,7 +131,7 @@ export default async function ProjectCaseStudyPage({
             </Link>
 
             <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
-              {profileConfig.name} · GTM Case Study
+              {profileConfig.name} · Case study
             </span>
           </div>
 
@@ -198,7 +198,7 @@ export default async function ProjectCaseStudyPage({
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
                 <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                  01 · Context / Problem
+                  01 · Context &amp; Problem
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.contextProblem}
@@ -206,7 +206,7 @@ export default async function ProjectCaseStudyPage({
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
                 <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
-                  02 · Insight &amp; Discovery
+                  02 · What I Found
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.insightDiscovery}
@@ -214,7 +214,7 @@ export default async function ProjectCaseStudyPage({
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
                 <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                  03 · GTM Strategy &amp; Execution
+                  03 · What I Built &amp; Ran
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.gtmExecution}
@@ -222,7 +222,7 @@ export default async function ProjectCaseStudyPage({
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--accent-green-soft)]/50 p-4 sm:p-5">
                 <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                  04 · Outcome &amp; Metrics
+                  04 · Results
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.outcomeSummary}
@@ -237,7 +237,7 @@ export default async function ProjectCaseStudyPage({
                   aria-hidden="true"
                 />
                 <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-primary)] uppercase">
-                  Execution Pipeline
+                  Step by Step
                 </h2>
               </div>
 
@@ -272,7 +272,7 @@ export default async function ProjectCaseStudyPage({
             {project.highlights.length > 0 && (
               <section className="mt-6">
                 <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                  Key Takeaways
+                  Takeaways
                 </h2>
                 <ul className="mt-2.5 space-y-2 text-sm text-[var(--ink-primary)]">
                   {project.highlights.map((item) => (
@@ -292,7 +292,7 @@ export default async function ProjectCaseStudyPage({
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
                 <h2 className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
                   <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Methodology</span>
+                  <span>How it was checked</span>
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.methodologyNotes}
@@ -301,7 +301,7 @@ export default async function ProjectCaseStudyPage({
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
                 <h2 className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-blue)] uppercase">
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Next Iterations</span>
+                  <span>What&apos;s next</span>
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {project.nextSteps}
@@ -318,14 +318,13 @@ export default async function ProjectCaseStudyPage({
                   className="saas-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
                 >
                   <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Inspect GitHub Repo</span>
+                  <span>See code on GitHub</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             )}
           </div>
 
-          {/* Previous / Next Case Study */}
           <nav
             aria-label="More case studies"
             className="mt-8 grid gap-4 sm:grid-cols-2"
@@ -363,14 +362,13 @@ export default async function ProjectCaseStudyPage({
             </Link>
           </nav>
 
-          {/* Bottom Contact CTA */}
           <div className="saas-card mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] sm:text-xl">
-                Want to walk through {project.shortTitle}?
+                Questions about {project.shortTitle}?
               </h2>
               <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                Happy to walk through the customer discovery, funnel numbers, or GTM execution trade-offs.
+                Happy to walk through the user notes, funnel data, or trade-offs over email or a quick call.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">

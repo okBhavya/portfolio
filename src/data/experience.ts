@@ -35,46 +35,46 @@ export const suttProductPlaybook: SuttCohortRow[] = [
   {
     id: "power",
     cohort: "High-Frequency Regulars",
-    share: "Core daily transactors",
+    share: "Daily campus buyers",
     pattern:
-      "Frequent low-ticket food & outlet payments across multiple campus vendors.",
+      "Repeat small food and outlet purchases across multiple campus vendors every day.",
     productAction:
-      "Protect checkout speed and reinforce habitual vendor loops during peak dining hours.",
+      "Keep checkout fast and stay out of their way during lunch and night-canteen rush.",
     experimentHypothesis:
-      "A/B test tailored vendor-affinity quick-pay nudges to lift weekly repeat frequency.",
+      "Test light vendor-affinity shortcuts to nudge an extra weekly order.",
   },
   {
     id: "selective",
     cohort: "Vendor-Loyal Spenders",
-    share: "Single-vendor affinity",
+    share: "1–2 spot habits",
     pattern:
-      "Concentrated wallet spend at 1–2 preferred campus outlets with predictable schedules.",
+      "Most spend goes to one or two regular spots on campus on a predictable schedule.",
     productAction:
-      "Cross-pollinate discovery toward adjacent campus merchants and fest events.",
+      "Show relevant nearby campus outlets and fest stalls without cluttering checkout.",
     experimentHypothesis:
-      "Measure cross-vendor trial lift via affinity-ranked surface placement.",
+      "Measure second-vendor trial rates when we rank nearby options by past affinity.",
   },
   {
     id: "episodic",
     cohort: "Event & Fest Burst Users",
-    share: "Spiky seasonal activity",
+    share: "Spiky fest usage",
     pattern:
-      "Sharp wallet top-ups during BOSM and campus fests followed by inactive weeks.",
+      "Heavy wallet top-ups during BOSM followed by quiet weeks once the fest ends.",
     productAction:
-      "Convert one-off event transactors into habitual post-fest campus app users.",
+      "Convert fest signups into regular weekday campus users right after the event.",
     experimentHypothesis:
-      "Compare post-event retention prompts triggered by GBDT propensity scores.",
+      "Test post-fest reminder prompts scored with a gradient-boosted repeat likelihood model.",
   },
   {
     id: "churn-risk",
     cohort: "Low-Balance Drop-Off Segment",
-    share: "Elevated churn risk",
+    share: "At-risk wallets",
     pattern:
-      "Wallet balance nears zero after consecutive small purchases, causing silent repeat-usage bottlenecks.",
+      "Balances fall near zero after a string of small purchases, and users quietly stop opening the app.",
     productAction:
-      "Intervene before abandonment with timely top-up nudges without over-notifying active cohorts.",
+      "Send a well-timed top-up reminder right before their next usual buy without pinging daily users.",
     experimentHypothesis:
-      "A/B test churn-model-triggered payment & top-up nudges to lift weekly repeat retention.",
+      "Run A/B tests on payment nudges triggered by logistic regression and GBDT churn risk scores.",
   },
 ];
 
@@ -86,23 +86,23 @@ export const experiences: ExperienceItem[] = [
     role: "Forward Deployed Engineer (FDE) Intern",
     period: "May 2026 – Jul 2026",
     location: "Healthcare SaaS",
-    impactTag: "Client Scoping & Deployment",
+    impactTag: "Client Scoping",
     accent: "emerald",
     summary:
-      "Partnered directly with hospital client teams to diagnose workflow bottlenecks and deploy production clinical NLP extraction across core dashboards.",
+      "Worked alongside hospital teams to track down slow manual workflows and wire clinical extraction pipelines into client dashboards.",
     achievements: [
-      "Scoped clinical requirements directly with client teams to eliminate bottlenecks across 17+ hospital workflows.",
-      "Deployed ML extraction pipelines across 9 client dashboards, automating end-to-end clinical data flow across modules.",
-      "Benchmarked 3 NLP models (CRF, spaCy, BiLSTM) on clinical records to balance client accuracy and latency requirements.",
+      "Scoped requirements directly with client teams and cut bottlenecks across 17+ hospital workflows.",
+      "Deployed ML extraction pipelines across 9 client dashboards so clinical data flowed automatically between modules.",
+      "Benchmarked 3 NLP models (CRF, spaCy, BiLSTM) on clinical records to balance accuracy against response time.",
     ],
     metrics: [
-      { value: 17, suffix: "+", label: "Hospital workflows scoped" },
-      { value: 9, label: "Client dashboards live" },
-      { value: 3, label: "NLP models benchmarked" },
+      { value: 17, suffix: "+", label: "Workflows scoped" },
+      { value: 9, label: "Client dashboards" },
+      { value: 3, label: "NLP models tested" },
     ],
     tags: [
       "Client Discovery",
-      "Forward Deployed",
+      "FDE",
       "Clinical Workflows",
       "CRF · spaCy · BiLSTM",
     ],
@@ -114,21 +114,21 @@ export const experiences: ExperienceItem[] = [
     role: "Product Lead, SU App",
     period: "Jul 2025 – Sept 2026",
     location: "Pilani, India",
-    impactTag: "Retention & Experimentation",
+    impactTag: "Retention & Growth",
     accent: "emerald",
     summary:
-      "Owned end-to-end retention strategy, behavioral segmentation, and lifecycle experiments for BITS Pilani's primary campus payments super-app.",
+      "Owned retention for the campus super-app handling everyday student payments, food orders, and fest transactions.",
     achievements: [
-      "Owned retention strategy for the campus app processing INR 12 Cr+ in annual transactions across 5,000+ students.",
-      "Segmented 5,000+ users using RFM cohorts to pinpoint low-balance friction and repeat-usage drop-offs.",
-      "Ran A/B experiments and targeted payment nudges powered by churn models to lift weekly repeat retention.",
+      "Owned retention strategy for a campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
+      "Segmented 5,000+ users with RFM cohorts to spot low-balance friction and drop-offs in repeat usage.",
+      "Ran A/B experiments and targeted payment nudges informed by churn models to lift weekly repeat retention.",
     ],
     metrics: [
-      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual volume" },
-      { value: 5000, suffix: "+", label: "Students segmented" },
+      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual spend" },
+      { value: 5000, suffix: "+", label: "Students cohorted" },
     ],
     tags: [
-      "Retention Strategy",
+      "Retention",
       "RFM Cohorts",
       "Churn Modeling",
       "A/B Testing",
@@ -142,22 +142,22 @@ export const experiences: ExperienceItem[] = [
     role: "President",
     period: "Aug 2025 – Apr 2026",
     location: "Pilani, India",
-    impactTag: "Partnerships & Outbound",
+    impactTag: "Partnerships & Outreach",
     accent: "amber",
     summary:
-      "Led outbound alumni fundraising, donor positioning, and a 45-person student organization funding BOSM (BITS Open Sports Meet).",
+      "Led alumni sponsorship outreach and ran a 45-person student organization raising funds for BOSM (BITS Pilani's annual sports fest).",
     achievements: [
-      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor positioning and outbound outreach.",
-      "Led a 45-member team across alumni prospecting, sponsorship pitching, and end-to-end campaign tracking.",
-      "Built structured stewardship and donor channels with the BITS Alumni Association for BOSM (BITS Pilani's annual sports fest).",
+      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor outreach and pitches.",
+      "Managed a 45-member team across alumni prospecting, sponsorship pitching, and campaign tracking.",
+      "Set up structured donor stewardship channels with the BITS Alumni Association for BOSM.",
     ],
     metrics: [
-      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Sponsorships raised" },
-      { value: 45, label: "Outreach members led" },
+      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Raised for BOSM" },
+      { value: 45, label: "Team managed" },
     ],
     tags: [
-      "Donor Positioning",
-      "Outbound Pipeline",
+      "Alumni Outreach",
+      "Sponsorships",
       "Team of 45",
       "BITSAA Partnerships",
     ],
@@ -169,25 +169,25 @@ export const experiences: ExperienceItem[] = [
     role: "AI/ML Intern",
     period: "May 2025 – Jul 2025",
     location: "Kerala, India",
-    impactTag: "Stakeholder Rollout",
+    impactTag: "Statewide Rollout",
     accent: "slate",
     summary:
-      "Partnered closely with statewide policy and QA stakeholders to roll out Samagra operational tooling across Kerala's public school network.",
+      "Worked with KITE policy and QA leads to roll out Samagra tools across Kerala's public school system.",
     achievements: [
       "Partnered with policy and QA stakeholders to roll out Samagra tools across 16,000+ public schools.",
-      "Reduced policy query turnaround by 60% by shipping a LangChain RAG assistant over policy documents.",
-      "Cut QA workload by 70% via automated anomaly detection and interactive Streamlit dashboards.",
+      "Cut policy query turnaround by 60% by shipping a LangChain RAG assistant over policy docs.",
+      "Reduced manual QA workload by 70% using automated anomaly checks and Streamlit dashboards.",
     ],
     metrics: [
-      { value: 16000, suffix: "+", label: "Public schools reached" },
-      { value: 70, suffix: "%", label: "QA workload reduced" },
+      { value: 16000, suffix: "+", label: "Public schools" },
+      { value: 70, suffix: "%", label: "Less manual QA" },
       { value: 60, suffix: "%", label: "Faster policy lookup" },
     ],
     tags: [
-      "Stakeholder Alignment",
+      "Stakeholder Rollout",
       "LangChain RAG",
-      "Streamlit Dashboards",
-      "Anomaly Detection",
+      "Streamlit",
+      "Anomaly Checks",
     ],
   },
 ];

@@ -22,14 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const sharedDescription =
-  "Bhavya Gupta — Technical GTM Operator (BITS Pilani CS '27). Customer discovery, lifecycle retention, RFM/CUPED experimentation, and rapid AI/data deployment.";
+  "BITS Pilani CS '27. I work on user discovery, lifecycle retention, and hands-on product rollouts across ₹12 Cr+ campus transactions, 42.4M user events, and 16,000+ schools.";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-desk-theme');if(t==='night'||t==='day'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
+    default: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -53,21 +53,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: `${profileConfig.name} — GTM Portfolio`,
-    title: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
+    siteName: `${profileConfig.name} | bhavya.me`,
+    title: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
     description: sharedDescription,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
+        alt: `${profileConfig.name} GTM and Growth Portfolio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
+    title: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
     description: sharedDescription,
     images: ["/opengraph-image"],
   },

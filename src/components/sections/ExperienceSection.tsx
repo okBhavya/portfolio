@@ -38,16 +38,16 @@ export const ExperienceSection = React.memo(function ExperienceSection() {
         <SectionReveal>
           <div className="max-w-2xl">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-              Experience &amp; Leadership
+              Experience
             </p>
             <h2
               id="experience-heading"
               className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
             >
-              Commercial Scope, Ownership &amp; Rollouts
+              What I&apos;ve done across teams
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              Experience spanning customer-facing product deployment, lifecycle ownership, alumni partnerships, and statewide tool rollouts.
+              Hospital workflow scoping at Vitalize, SU App retention at BITS Pilani, BOSM alumni outreach, and school rollouts at KITE.
             </p>
           </div>
         </SectionReveal>

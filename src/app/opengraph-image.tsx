@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { profileConfig, SITE_URL } from "@/data/profile";
 
 export const dynamic = "force-static";
-export const alt = "Bhavya Gupta — GTM, Growth & Technical Product Portfolio";
+export const alt = "Bhavya Gupta GTM and Growth Portfolio";
 export const size = {
   width: 1200,
   height: 630,

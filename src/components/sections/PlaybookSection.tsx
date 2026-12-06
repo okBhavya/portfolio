@@ -32,16 +32,16 @@ export const PlaybookSection = React.memo(function PlaybookSection({
         <SectionReveal>
           <div className="max-w-2xl">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-              Capabilities &amp; Operator Playbook
+              Capabilities &amp; Playbook
             </p>
             <h2
               id="playbook-heading"
               className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
             >
-              GTM Rigor Meets Technical Autonomy
+              How strategy pairs with shipping code
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              No skill percentage bars — just the GTM motions and technical tooling used directly in live environments.
+              No skill percentage bars. Just the GTM motions and technical tools I actually use on live products.
             </p>
           </div>
         </SectionReveal>
@@ -133,11 +133,11 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                   aria-hidden="true"
                 />
                 <h3 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-primary)] uppercase">
-                  Interactive Sample · SU App (₹12 Cr+) RFM &amp; Experiment Playbook
+                  Sample Playbook · SU App (₹12 Cr+) RFM Cohorts
                 </h3>
               </div>
               <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
-                Select a student segment to inspect lifecycle action
+                Pick a student cohort to inspect the retention test
               </span>
             </div>
 

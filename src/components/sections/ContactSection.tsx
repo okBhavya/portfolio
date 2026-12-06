@@ -98,7 +98,7 @@ export const ContactSection = React.memo(function ContactSection() {
     const signatureLine = cleanReplyEmail
       ? `${cleanName || "Visitor"} (${cleanReplyEmail})`
       : cleanName || "Visitor via bhavya.me";
-    const fullBody = `${cleanMsg}\n\n— ${signatureLine}`;
+    const fullBody = `${cleanMsg}\n\n- ${signatureLine}`;
 
     const gmailHref = buildGmailComposeHref(
       profileConfig.email,
@@ -119,16 +119,16 @@ export const ContactSection = React.memo(function ContactSection() {
         <SectionReveal>
           <div className="max-w-3xl">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-              Contact
+              Get in touch
             </p>
             <h2
               id="contact-heading"
               className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
             >
-              Looking for someone who can talk to customers, model the funnel, and ship the fix?
+              Need someone who talks to users, checks the data, and ships fixes?
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              Open to GTM Engineering, Growth &amp; Lifecycle Strategy, Product Marketing, Forward Deployed GTM, and Founder&apos;s Office roles.
+              I graduate in May 2027 from BITS Pilani and I&apos;m looking for GTM Engineering, Growth, Product Marketing, Forward Deployed GTM, or Founder&apos;s Office roles.
             </p>
           </div>
         </SectionReveal>
@@ -138,12 +138,12 @@ export const ContactSection = React.memo(function ContactSection() {
           <SectionReveal delay={0.04} className="flex flex-col lg:col-span-6">
             <div className="flex h-full flex-col justify-between gap-4">
               {/* Direct Email Copy Bar */}
-              <div className="saas-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
+              <div className="saas-card flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 flex-1">
                   <p className="font-mono-tech text-[11px] font-bold text-[var(--ink-muted)] uppercase">
-                    Direct Email
+                    Email
                   </p>
-                  <p className="mt-1 break-words font-mono-tech text-xs font-semibold text-[var(--ink-primary)] [overflow-wrap:anywhere] sm:text-sm">
+                  <p className="mt-1 break-all font-mono-tech text-xs font-semibold text-[var(--ink-primary)] sm:break-normal sm:text-[13px]">
                     {profileConfig.email}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export const ContactSection = React.memo(function ContactSection() {
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy</span>
+                        <span>Copy email</span>
                       </>
                     )}
                   </button>
@@ -175,7 +175,7 @@ export const ContactSection = React.memo(function ContactSection() {
                     className="saas-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Email Me</span>
+                    <span>Email me</span>
                   </a>
                 </div>
               </div>

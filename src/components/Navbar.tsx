@@ -13,7 +13,7 @@ export interface NavSection {
 }
 
 export const NAV_SECTIONS: NavSection[] = [
-  { id: "case-studies", label: "Case Studies" },
+  { id: "case-studies", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "playbook", label: "Playbook" },
   { id: "contact", label: "Contact" },
@@ -246,7 +246,7 @@ export function Navbar() {
               onClick={() => handleNavClick("contact")}
               className="saas-btn-primary hidden min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap lg:inline-flex"
             >
-              <span>Get in Touch</span>
+              <span>Get in touch</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           ) : (
@@ -254,7 +254,7 @@ export function Navbar() {
               href="/#contact"
               className="saas-btn-primary hidden min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap lg:inline-flex"
             >
-              <span>Get in Touch</span>
+              <span>Get in touch</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}
@@ -329,7 +329,7 @@ export function Navbar() {
                 onClick={() => handleNavClick("contact")}
                 className="saas-btn-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
               >
-                <span>Get in Touch</span>
+                <span>Get in touch</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : (
@@ -338,7 +338,7 @@ export function Navbar() {
                 onClick={() => handleNavClick("contact")}
                 className="saas-btn-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
               >
-                <span>Get in Touch</span>
+                <span>Get in touch</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}

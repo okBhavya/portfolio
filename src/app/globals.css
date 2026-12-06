@@ -94,7 +94,7 @@ body {
 
 .font-display {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .font-mono-tech {

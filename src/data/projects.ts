@@ -56,10 +56,10 @@ export const projects: CaseStudyItem[] = [
   {
     id: "studydeck-relaunch",
     slug: "studydeck-relaunch",
-    title: "StudyDeck 2.0 — Campus Study Platform GTM Relaunch",
-    shortTitle: "StudyDeck 2.0 Relaunch",
+    title: "StudyDeck 2.0: Campus Study Platform Relaunch",
+    shortTitle: "StudyDeck 2.0",
     tagline:
-      "Diagnosed a stalled campus platform launch via qualitative student research, repositioned around unified exam prep, and executed a multi-channel onboarding relaunch.",
+      "The first launch stalled. I talked to students to see why, repackaged the pitch around exam prep, and ran a focused campus relaunch.",
     role: "GTM & Product Lead",
     timeline: "BITS Pilani Campus Launch",
     context: "Campus Study Platform · Repositioning & Distribution",
@@ -67,151 +67,151 @@ export const projects: CaseStudyItem[] = [
     featured: true,
     visualType: "studydeck",
     contextProblem:
-      "StudyDeck 2.0 initially launched on campus with low organic adoption and stagnant repeat usage despite strong underlying academic content.",
+      "StudyDeck 2.0 launched on campus with strong course content behind it, but organic adoption stayed flat as students defaulted back to scattered Google Drive links.",
     insightDiscovery:
-      "Audited the stalled initial launch through qualitative student interviews and usage walkthroughs, discovering students did not see clear differentiation over scattered drive links or why they should switch mid-semester.",
+      "I ran qualitative interviews and sat with students prepping for tests. They weren't rejecting the product over bugs; the pitch never made clear why switching from existing shared folders saved them time right before an exam.",
     gtmExecution:
-      "Repositioned StudyDeck 2.0 from a generic file repository into a unified exam prep hub combining previous-year question papers (PYQs), video lectures, and curated notes in one workflow, then executed a coordinated multi-channel campus relaunch with targeted messaging and streamlined first-run onboarding.",
+      "Repositioned StudyDeck 2.0 from a generic file dump into one exam-prep hub combining PYQs, video lectures, and notes. Then ran a campus relaunch timed around exam weeks with tighter messaging and simpler first-run onboarding.",
     outcomeSummary:
-      "Aligned product messaging directly to urgent exam-week student workflows, removing onboarding friction across campus distribution channels.",
+      "Gave students one obvious reason to switch during exam weeks instead of pitching a vague feature list.",
     executionPipeline: [
       {
         step: "01",
         title: "Stalled Launch Audit",
         detail:
-          "Conducted qualitative student discovery to trace why early visitors bounced before reaching exam assets.",
+          "Interviewed students to see why first-time visitors bounced instead of browsing course folders.",
       },
       {
         step: "02",
-        title: "Unified Prep Positioning",
+        title: "Exam Prep Pitch",
         detail:
-          "Reframed value prop around a single exam-prep workspace uniting PYQs, video lectures, and course notes.",
+          "Repackaged the value prop around combining PYQs, video lectures, and notes in one screen.",
       },
       {
         step: "03",
-        title: "Onboarding Simplification",
+        title: "Simpler Onboarding",
         detail:
-          "Cut time-to-first-resource with course-first navigation tailored to immediate semester exam needs.",
+          "Trimmed steps between landing on the homepage and opening relevant course material.",
       },
       {
         step: "04",
-        title: "Multi-Channel Campus Rollout",
+        title: "Campus Relaunch",
         detail:
-          "Activated targeted student messaging timed around quiz and comprehensive exam cycles.",
+          "Timed channel messaging across campus cohorts right ahead of quizzes and comprehensives.",
       },
     ],
     metrics: [
       {
-        label: "Strategic Reset",
+        label: "Repositioning",
         value: "Unified Prep Hub",
-        context: "PYQs + video lectures + notes in one entry flow",
+        context: "PYQs, video lectures, and notes grouped by exam need",
       },
       {
-        label: "Discovery Method",
-        value: "Qualitative Audit",
-        context: "Direct student interviews identifying adoption barriers",
+        label: "Research",
+        value: "Student Audits",
+        context: "Qualitative interviews uncovering why v2 stalled",
       },
       {
-        label: "Activation Lever",
-        value: "Streamlined Flow",
-        context: "Targeted messaging + frictionless exam onboarding",
+        label: "Distribution",
+        value: "Multi-Channel Push",
+        context: "Messaging tuned to campus quiz cycles",
       },
       {
-        label: "Primary Focus",
-        value: "Organic Adoption",
-        context: "Turned stalled v2 rollout into an exam-cycle utility",
+        label: "Activation",
+        value: "Cleaner First Run",
+        context: "Cut steps to reach relevant course docs",
       },
     ],
     media: [],
     highlights: [
-      "Audited why an engineering-complete campus product failed initial adoption before changing product surface.",
-      "Anchored positioning in specific student urgency (PYQs + lectures + notes together) rather than feature lists.",
-      "Coordinated messaging across campus distribution channels matched to academic prep calendars.",
+      "Talked to stalled users before touching any code to fix the actual positioning miss.",
+      "Anchored the pitch on immediate exam prep instead of listing generic site features.",
+      "Matched channel timing and onboarding flow to real semester test deadlines.",
     ],
     methodologyNotes:
-      "Qualitative launch audit combining structured student usability conversations, activation flow walkthroughs, and messaging iteration.",
+      "Qualitative student interviews, stalled-launch walkthroughs, and onboarding message testing.",
     nextSteps:
-      "Track longitudinal course-level activation cohorts across incoming freshmen orientation and mid-semester exam peaks.",
+      "Measure repeat activation by semester cohort during incoming freshmen onboarding and mid-sems.",
   },
   {
     id: "su-app-retention",
     slug: "su-app-retention",
-    title: "SU App (SUTT, BITS Pilani) — Lifecycle & Retention Strategy",
+    title: "SU App (SUTT, BITS Pilani): Campus Retention Strategy",
     shortTitle: "SU App Retention",
     tagline:
-      "Owned retention strategy across ₹12 Cr+ in annual campus transactions and 5,000+ students using RFM cohorts, churn propensity modeling, and A/B payment nudges.",
+      "Used RFM cohorts and churn propensity models across ₹12 Cr+ in annual transactions and 5,000+ students to target low-balance drop-offs.",
     role: "Product Lead, SU App (SUTT)",
     timeline: "Jul 2025 – Sept 2026",
-    context: "Campus Payments Super-App · 5,000+ Active Students",
+    context: "Campus Payments App · 5,000+ Students",
     tags: ["Retention", "RFM Cohorts", "A/B Testing", "Product Lead"],
     featured: true,
     visualType: "su-app",
     contextProblem:
-      "SU App processed INR 12 Cr+ in annual campus transactions across 5,000+ students, yet wallet engagement dropped silently due to low-balance friction and uneven repeat-usage habits.",
+      "SU App processed INR 12 Cr+ a year across 5,000+ students, yet weekly repeat usage dropped quietly after initial signups and fest spikes.",
     insightDiscovery:
-      "Analyzed raw campus wallet and vendor transaction logs to segment 5,000+ students into RFM (Recency, Frequency, Monetary) and vendor-affinity cohorts, isolating zero/near-zero balance depletion as a primary precursor to weekly drop-off.",
+      "I pulled raw transaction logs and grouped all 5,000+ students into RFM cohorts. One pattern jumped out: once a student's balance dipped near zero after small food runs, they stopped opening the app completely.",
     gtmExecution:
-      "Partnered across product and engineering to build logistic regression and gradient-boosting churn propensity scores, then designed controlled A/B experiments delivering targeted top-up and vendor-affinity payment nudges precisely to at-risk segments.",
+      "Built logistic regression and gradient-boosted churn risk models to catch dropping balances early, then set up A/B tests comparing targeted top-up and payment nudges against baseline messaging to lift weekly repeat retention.",
     outcomeSummary:
-      "Replaced blanket campus notifications with cohort-targeted lifecycle interventions calibrated to lift weekly repeat retention.",
+      "Shifted campus messaging off generic blasts onto targeted payment nudges triggered when wallets approach zero.",
     executionPipeline: [
       {
         step: "01",
-        title: "₹12 Cr+ Log Audit",
+        title: "₹12 Cr+ Log Review",
         detail:
-          "Mapped campus-wide spend frequency, vendor concentration, and post-event inactivity windows.",
+          "Mapped campus spend patterns, vendor concentration, and post-fest quiet weeks.",
       },
       {
         step: "02",
-        title: "RFM Cohorting (5,000+)",
+        title: "RFM Cohorts (5,000+)",
         detail:
-          "Segmented students into Regulars, Vendor-Loyals, Fest Burst Users, and Low-Balance Churn Risks.",
+          "Split students into Regulars, Vendor-Loyals, Fest Burst Users, and Low-Balance Drop-Offs.",
       },
       {
         step: "03",
-        title: "Churn Propensity Models",
+        title: "Churn Risk Scoring",
         detail:
-          "Scored wallet depletion trajectories using logistic regression and GBDT baselines.",
+          "Trained logistic regression and GBDT baselines to catch wallets running dry.",
       },
       {
         step: "04",
-        title: "A/B Nudge Rollout",
+        title: "A/B Payment Nudges",
         detail:
-          "Tested targeted low-balance recharge and vendor reminders to lift weekly repeat transactions.",
+          "Tested timely recharge nudges aimed at lifting weekly repeat purchases.",
       },
     ],
     metrics: [
       {
-        label: "Annual Transaction Scale",
+        label: "Annual Volume",
         value: "₹12 Cr+",
-        context: "Campus payments, dining & fest transactions",
+        context: "Campus dining, outlet & fest payments",
       },
       {
-        label: "Users Segmented",
+        label: "Cohort Size",
         value: "5,000+ Students",
-        context: "4 distinct RFM & vendor-affinity behavioral cohorts",
+        context: "Segmented by RFM & vendor affinity",
       },
       {
-        label: "Root Bottleneck",
-        value: "Low-Balance Churn",
-        context: "Pre-abandonment wallet depletion signal",
+        label: "Core Bottleneck",
+        value: "Low-Balance Drop",
+        context: "Wallets hitting zero caused silent churn",
       },
       {
-        label: "Growth Mechanism",
+        label: "Experiment Setup",
         value: "Churn-Triggered A/B",
-        context: "Targeted top-up nudges vs blanket messaging",
+        context: "Targeted top-up nudges for at-risk segments",
       },
     ],
     media: [],
     highlights: [
-      "Engineered behavioral RFM + vendor-affinity features across ₹12 Cr+ in real student transaction logs.",
-      "Focused intervention budget on low-balance churn risks instead of spamming habitual daily buyers.",
-      "Paired propensity modeling directly with controlled A/B rollout hypotheses.",
+      "Analyzed ₹12 Cr+ of real campus wallet logs before picking an intervention.",
+      "Left habitual daily buyers alone and focused payment nudges on low-balance wallets.",
+      "Paired churn risk scores directly with clean A/B test groups.",
     ],
     methodologyNotes:
-      "Behavioral cohorting via K-Means on normalized RFM metrics plus supervised logistic regression and GBDT propensity ranking validated before experiment deployment.",
+      "K-Means RFM clustering plus logistic regression and gradient-boosting churn models behind A/B nudge variants.",
     nextSteps:
-      "Expand automated cross-vendor discovery prompts from BOSM burst cohorts into steady semester retention.",
+      "Expand automated cross-vendor discovery prompts to convert BOSM fest top-ups into weekly buyers.",
   },
   {
     id: "customer-intelligence",
@@ -219,68 +219,68 @@ export const projects: CaseStudyItem[] = [
     title: "Customer Intelligence & Retention Analytics Engine",
     shortTitle: "Customer Intelligence",
     tagline:
-      "Modeled 42.4M eCommerce events across 3.02M users in DuckDB & Python with RFM cohorts, churn propensity, LambdaRank, and CUPED A/B testing frameworks.",
-    role: "Growth Analytics & ML Lead",
+      "Queried 42.4M eCommerce events across 3.02M users in DuckDB and Python to build RFM tiers, churn propensity models, and CUPED A/B tests.",
+    role: "Analytics & Retention Modeling Lead",
     timeline: "Lifecycle Analytics Project",
-    context: "REES46 42.4M-Event Clickstream · DuckDB + CUPED",
+    context: "REES46 42.4M-Event Logs · DuckDB + CUPED",
     tags: ["SQL", "DuckDB", "Python", "CUPED", "Lifecycle Analytics"],
     featured: true,
     repoUrl: "https://github.com/okBhavya/Customer-Segmentation",
     visualType: "customer-intel",
     contextProblem:
-      "High-traffic digital storefronts bleed retention spend when naive targeting blasts promotions to zero-intent browsers (~80%+ zero spend) without measuring incremental margin or statistical lift.",
+      "Storefronts waste campaign budget when promotions go out to everyone. Over 80% of site visitors browse and leave at $0, yet standard RFM quartiles rarely tell who is actually worth messaging.",
     insightDiscovery:
-      "Ingested 42.4M raw clickstream events across 3.02M users into DuckDB to trace strict lookback/forward funnel drop-offs, uncovering where traditional RFM quartiles break on browse-heavy traffic and isolating true churn risk signals.",
+      "Loaded 42.4M eCommerce events across 3.02M users into DuckDB with strict 10-day lookback and 7-day forward windows so no future labels leaked into predictions.",
     gtmExecution:
-      "Built leakage-audited behavioral features, calibrated LightGBM churn/propensity models (0.682 vs 0.519 ROC-AUC), an expected-value treatment gate suppressing negative-ROI touches (+$310,266 simulated EV), LambdaRank category banner personalization (+2.58% NDCG@10), and CUPED A/B variance reduction (-17.1% variance) to cut required test traffic.",
+      "Built 7 K-Means customer segments, calibrated LightGBM churn propensity models (0.682 vs 0.519 AUC), added an expected-value gate suppressing unprofitable touches (+$310,266 simulated net lift), ranked 239 category banners with LambdaRank (+2.58% NDCG@10), and added CUPED variance reduction (-17.1% variance) for faster A/B reads.",
     outcomeSummary:
-      "Delivered a complete analytics-to-campaign playbook showing exactly which user cohorts justify lifecycle spend and how to measure lift faster.",
+      "Put funnel audits, propensity scoring, campaign cost gating, and CUPED sizing in one pipeline so teams test retention ideas faster without burning budget.",
     executionPipeline: [
       {
         step: "01",
         title: "DuckDB Funnel Audit",
         detail:
-          "Processed 42.4M events (3.02M users) with strict 10-day lookback / 7-day forward windows.",
+          "Processed 42.4M events (3.02M users) using clean 10-day lookback / 7-day forward splits.",
       },
       {
         step: "02",
-        title: "RFM & Churn Propensity",
+        title: "RFM & Churn Models",
         detail:
-          "Segmented 7 K-Means cohorts and lifted purchase/churn ROC-AUC from 0.519 to 0.682.",
+          "Built 7 buyer cohorts and pushed churn/purchase ROC-AUC from 0.519 to 0.682.",
       },
       {
         step: "03",
-        title: "EV Contact Gating",
+        title: "Campaign Cost Gate",
         detail:
-          "Withheld unprofitable promo touches via Next-Best-Action expected-value policy (+$310K EV sim).",
+          "Withheld negative-margin promo touches in an offline policy simulation (+$310K EV).",
       },
       {
         step: "04",
-        title: "CUPED A/B Framework",
+        title: "CUPED A/B Sizing",
         detail:
-          "Cut required experiment variance by 17.11% using pre-period spend covariates.",
+          "Cut required experiment variance by 17.11% using pre-period buyer spend.",
       },
     ],
     metrics: [
       {
-        label: "Events / Users Modeled",
+        label: "Events / Users",
         value: "42.4M / 3.02M",
-        context: "165,647 SKUs across 239 category banners",
+        context: "165,647 items across 239 category banners",
       },
       {
-        label: "Churn ROC-AUC Lift",
+        label: "Churn ROC-AUC",
         value: "0.682 vs 0.519",
-        context: "Calibrated LightGBM vs RFM heuristic baseline",
+        context: "Calibrated LightGBM over RFM baseline",
       },
       {
-        label: "CUPED Variance Cut",
+        label: "CUPED Variance",
         value: "-17.1% Variance",
-        context: "1.21x effective sample size for faster A/B reads",
+        context: "1.21x effective sample size in A/B sizing",
       },
       {
-        label: "Simulated NBA Value",
+        label: "Simulated NBA Lift",
         value: "+$310,266 EV",
-        context: "Counterfactual net lift by pruning bad touches",
+        context: "Offline policy EV by dropping bad touches",
       },
     ],
     media: [
@@ -288,7 +288,7 @@ export const projects: CaseStudyItem[] = [
         src: "/projects/customer-seg/segment_outcomes.png",
         alt: "Behavioral customer segment outcomes across 7 K-Means clusters",
         caption:
-          "Seven behavioral customer archetypes validated out-of-time (top buyer tier drives 47.4% of test revenue).",
+          "Seven customer segments verified out of time (top buyer tier drives 47.4% of test revenue).",
         width: 1784,
         height: 1482,
       },
@@ -296,7 +296,7 @@ export const projects: CaseStudyItem[] = [
         src: "/projects/customer-seg/nba_policy_simulation.png",
         alt: "Next-Best-Action expected value policy simulation chart",
         caption:
-          "Next-Best-Action policy curve gating campaign contacts whenever marginal promo cost exceeds expected return.",
+          "Policy curve suppressing promo messages whenever marginal cost exceeds expected return.",
         width: 1350,
         height: 750,
       },
@@ -304,99 +304,99 @@ export const projects: CaseStudyItem[] = [
         src: "/projects/customer-seg/power_curve.png",
         alt: "Statistical power and MDE curve with CUPED variance reduction",
         caption:
-          "CUPED pre-period spend adjustment trims required sample size by 17.11% for the same minimum detectable lift.",
+          "CUPED pre-period adjustment reduces required sample variance by 17.11%.",
         width: 1050,
         height: 750,
       },
     ],
     highlights: [
-      "37 automated unit checks verifying SQL-vs-pandas parity and shuffled-label leakage immunity.",
-      "Quantifies where offline SNIPS observational ranking and simulated EV require randomized A/B gating.",
-      "Directly ties cohort predictions to marketing cost-per-contact economics.",
+      "Backed by 37 pytest checks validating SQL-vs-pandas parity and shuffled-label leakage safety.",
+      "Separates observational SNIPS banner estimates and offline EV simulation from live A/B claims.",
+      "Directly compares campaign contact cost against expected cohort payoff.",
     ],
     methodologyNotes:
-      "Out-of-time 10-day / 7-day snapshots in DuckDB, isotonic LightGBM probability calibration, counterfactual SNIPS banner ranking, and CUPED variance adjustment.",
+      "DuckDB SQL windowing, zero-inflated RFM binning, isotonic LightGBM calibration, SNIPS offline evaluation, and CUPED A/B sizing.",
     nextSteps:
-      "Plug live CRM trigger endpoints into the Next-Best-Action expected-value gate for randomized holdout validation.",
+      "Wire CRM triggers to the expected-value contact gate for a live randomized holdout test.",
   },
   {
     id: "agrigyan-mvp",
     slug: "agrigyan-mvp",
-    title: "AgriGyan — Hyper-Local Crop Advisory MVP",
-    shortTitle: "AgriGyan Crop MVP",
+    title: "AgriGyan: Hyper-Local Crop Advisory MVP",
+    shortTitle: "AgriGyan MVP",
     tagline:
-      "Ran 3-day on-ground field discovery with smallholder farmers and built a hyper-local seed, fertilizer, climate, and insurance advisory MVP (SusMafia Cohort).",
-    role: "Product & Customer Discovery Lead",
-    timeline: "Mar 2025 · Climate Tech Cohort",
+      "Spent three days doing field surveys with smallholder farmers, then shaped an advisory MVP tying season and land inputs to crop insurance access.",
+    role: "Product & Field Discovery",
+    timeline: "Mar 2025 · SusMafia Cohort",
     context: "SusMafia Climate Tech Entrepreneur Cohort",
     tags: ["Customer Discovery", "Value Proposition", "0-to-1 MVP"],
     featured: true,
     visualType: "agrigyan",
     contextProblem:
-      "Smallholder farmers faced opaque seasonal yield risks, mismatched seed and fertilizer inputs for their land plots, and steep barriers to accessing crop insurance coverage.",
+      "Smallholder farmers deal with unpredictable seasonal yields, mismatched seeds and fertilizer for their plots, and heavy friction when applying for crop insurance.",
     insightDiscovery:
-      "Conducted 3-day on-ground field surveys directly with smallholder farmers, validating that buyers did not want generic weather apps — they needed parcel-specific input decisions linked cleanly to risk reduction and insurance eligibility.",
+      "I ran 3-day on-ground surveys with smallholder farmers and learned generic weather alerts weren't useful. What mattered was plot-specific seed and fertilizer advice paired with an easier path to crop insurance coverage.",
     gtmExecution:
-      "Designed the AgriGyan MVP delivering tailored climate, seed, and fertilizer recommendations segmented by season and land type, and positioned the core value proposition around cutting seasonal yield risk and unlocking smallholder crop insurance access.",
+      "Built the AgriGyan MVP to deliver tailored climate, seed, and fertilizer guidance by season and land type, pitching the value directly around cutting seasonal yield risk and qualifying farmers for crop insurance.",
     outcomeSummary:
-      "Moved from raw rural customer discovery to a grounded 0-to-1 product scope and differentiated value proposition inside the SusMafia Climate Tech cohort.",
+      "Went from three days of field interviews to a grounded 0-to-1 product scope and pitch inside the SusMafia Climate Tech cohort.",
     executionPipeline: [
       {
         step: "01",
-        title: "3-Day Field Surveys",
+        title: "3-Day Farm Surveys",
         detail:
-          "Interviewed smallholder farmers on-ground to validate input mistakes and crop insurance friction.",
+          "Interviewed smallholder farmers on the ground about crop risks, inputs, and insurance barriers.",
       },
       {
         step: "02",
-        title: "Land & Season Synthesis",
+        title: "Gap Mapping",
         detail:
-          "Mapped soil, rainfall timing, and fertilizer variance to recurring yield loss triggers.",
+          "Pinpointed mismatches between standard recommendations and local soil or land conditions.",
       },
       {
         step: "03",
-        title: "Tailored Advisory MVP",
+        title: "Advisory MVP",
         detail:
-          "Scoped localized climate, seed, and fertilizer recommendations tailored per season and land type.",
+          "Scoped season and land-type recommendations across seeds, fertilizer, and weather.",
       },
       {
         step: "04",
-        title: "Insurance Value Prop",
+        title: "Insurance Wedge",
         detail:
-          "Positioned the platform around de-risking yields and bridging crop insurance enrollment.",
+          "Framed the product around reducing seasonal risk and improving crop insurance access.",
       },
     ],
     metrics: [
       {
-        label: "Primary Research",
-        value: "3-Day Fieldwork",
+        label: "Field Discovery",
+        value: "3-Day Surveys",
         context: "On-ground interviews directly with smallholder farmers",
       },
       {
-        label: "Core Delivery",
+        label: "Product Scope",
         value: "0-to-1 MVP",
-        context: "Season + land-type seed, climate & fertilizer engine",
+        context: "Season & land-type climate, seed and fertilizer guidance",
       },
       {
-        label: "Wedge Value Prop",
-        value: "Yield + Insurance",
-        context: "De-risks seasonal output & lowers insurance friction",
+        label: "Positioning",
+        value: "Risk + Insurance",
+        context: "Tied input advice to lower yield risk & insurance access",
       },
       {
-        label: "Cohort Validation",
+        label: "Program",
         value: "SusMafia Cohort",
-        context: "Climate Tech Entrepreneur accelerator sprint",
+        context: "Climate Tech Entrepreneur sprint",
       },
     ],
     media: [],
     highlights: [
-      "Validated willingness-to-adopt directly with smallholder buyers on the ground before scoping features.",
-      "Anchored positioning on financial risk protection (crop insurance access) rather than abstract agronomy metrics.",
-      "Built hyper-local season and land-type recommendation logic for immediate field utility.",
+      "Validated input and insurance pain directly in field interviews before scoping the build.",
+      "Anchored the pitch on tangible financial protection (crop insurance access) rather than abstract yield stats.",
+      "Scoped season and land-type inputs so recommendations fit small plots cleanly.",
     ],
     methodologyNotes:
-      "3-day qualitative farmer interviews combined with rapid iterative product prototyping under the SusMafia Climate Tech Entrepreneur Cohort.",
+      "3-day qualitative on-ground farmer surveys paired with rapid 0-to-1 MVP scoping in the SusMafia Climate Tech cohort.",
     nextSteps:
-      "Pilot SMS/WhatsApp vernacular advisory workflows with FPO partners and agri-insurance distributors.",
+      "Test vernacular SMS or WhatsApp check-ins with local farmer collectives and agri-insurance partners.",
   },
 ];

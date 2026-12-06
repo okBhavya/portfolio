@@ -28,20 +28,20 @@ export const CaseStudiesSection = React.memo(function CaseStudiesSection({
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-                Featured GTM Case Studies
+                Selected Work
               </p>
               <h2
                 id="case-studies-heading"
                 className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
               >
-                Product Launches, Retention Loops &amp; Growth Proof
+                Launches, retention work, and user data
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                Every case follows problem framing, customer or data discovery, GTM execution, and measurable commercial outcomes.
+                Each write-up covers what broke, what I found by talking to users or querying logs, what shipped, and what moved.
               </p>
             </div>
             <p className="font-mono-tech text-xs font-medium text-[var(--ink-muted)]">
-              {projects.length} Deep Dives · Open any card for full breakdown
+              {projects.length} case studies · click any card to read more
             </p>
           </div>
         </SectionReveal>
@@ -92,7 +92,7 @@ export const CaseStudiesSection = React.memo(function CaseStudiesSection({
                     <dl className="mt-4 space-y-2.5 text-sm">
                       <div>
                         <dt className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-                          Context / Problem
+                          The setup
                         </dt>
                         <dd className="mt-0.5 leading-relaxed text-[var(--ink-secondary)]">
                           {study.contextProblem}
@@ -100,7 +100,7 @@ export const CaseStudiesSection = React.memo(function CaseStudiesSection({
                       </div>
                       <div>
                         <dt className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
-                          Insight &amp; Discovery
+                          What I found
                         </dt>
                         <dd className="mt-0.5 leading-relaxed text-[var(--ink-secondary)]">
                           {study.insightDiscovery}
@@ -108,7 +108,7 @@ export const CaseStudiesSection = React.memo(function CaseStudiesSection({
                       </div>
                       <div>
                         <dt className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-                          GTM Strategy &amp; Execution
+                          What I built &amp; ran
                         </dt>
                         <dd className="mt-0.5 leading-relaxed text-[var(--ink-secondary)]">
                           {study.gtmExecution}

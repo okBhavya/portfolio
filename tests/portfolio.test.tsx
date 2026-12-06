@@ -21,12 +21,12 @@ function renderApp() {
 }
 
 describe("Bhavya Gupta GTM Portfolio", () => {
-  it("renders executive GTM positioning, sticky navigation links, resume CTA, and 5-metric proof strip", () => {
+  it("renders human GTM positioning, sticky navigation links, resume CTA, and 5-metric proof strip", () => {
     renderApp();
 
     const nav = screen.getByRole("navigation", { name: /primary navigation/i });
     expect(within(nav).getByText("Bhavya Gupta")).toBeInTheDocument();
-    for (const label of ["Case Studies", "Experience", "Playbook", "Contact"]) {
+    for (const label of ["Work", "Experience", "Playbook", "Contact"]) {
       expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     }
 
@@ -40,11 +40,11 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     ).toHaveTextContent(profileConfig.heroHeadline);
 
     expect(
-      screen.getByRole("link", { name: /explore gtm case studies/i })
+      screen.getByRole("link", { name: /see case studies/i })
     ).toHaveAttribute("href", "#case-studies");
 
     const proofRegion = screen.getByRole("region", {
-      name: /verified commercial and operational metrics/i,
+      name: /key numbers across recent gtm and data work/i,
     });
     expect(
       within(proofRegion).getByRole("link", { name: /₹12 Cr\+/i })
@@ -126,7 +126,7 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     renderApp();
 
     const caseSection = screen.getByRole("region", {
-      name: /product launches, retention loops/i,
+      name: /launches, retention work, and user data/i,
     });
 
     for (const study of projects) {
@@ -141,9 +141,9 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     const dialog = await screen.findByRole("dialog", {
       name: /studydeck 2\.0/i,
     });
-    expect(within(dialog).getByText(/01 · Context \/ Problem/i)).toBeInTheDocument();
-    expect(within(dialog).getByText(/02 · Insight & Discovery/i)).toBeInTheDocument();
-    expect(within(dialog).getByText(/03 · GTM Strategy & Execution/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/01 · Context & Problem/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/02 · What I Found/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/03 · What I Built & Ran/i)).toBeInTheDocument();
 
     fireEvent.click(within(dialog).getByRole("button", { name: /close case study/i }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -153,7 +153,7 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     renderApp();
 
     const playbookSection = screen.getByRole("region", {
-      name: /gtm rigor meets technical autonomy/i,
+      name: /how strategy pairs with shipping code/i,
     });
 
     expect(
@@ -169,7 +169,7 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     fireEvent.click(churnTab);
     expect(churnTab).toHaveAttribute("aria-pressed", "true");
     expect(
-      within(playbookSection).getByText(/A\/B test churn-model-triggered payment & top-up nudges/i)
+      within(playbookSection).getByText(/Run A\/B tests on payment nudges triggered by logistic regression/i)
     ).toBeInTheDocument();
   });
 
@@ -177,14 +177,18 @@ describe("Bhavya Gupta GTM Portfolio", () => {
     renderApp();
 
     const expSection = screen.getByRole("region", {
-      name: /commercial scope, ownership & rollouts/i,
+      name: /what i've done across teams/i,
     });
-    expect(within(expSection).getByText(/Vitalize Healthcare/i)).toBeInTheDocument();
+    expect(
+      within(expSection).getAllByText(/Vitalize Healthcare/i).length
+    ).toBeGreaterThanOrEqual(1);
     expect(within(expSection).getByText(/Department of Legacy/i)).toBeInTheDocument();
-    expect(within(expSection).getByText(/KITE/i)).toBeInTheDocument();
+    expect(
+      within(expSection).getByText(/Kerala Infrastructure and Technology for Education/i)
+    ).toBeInTheDocument();
 
     const eduSection = screen.getByRole("region", {
-      name: /academic foundation & volunteering/i,
+      name: /bits pilani & nss school/i,
     });
     expect(within(eduSection).getByText(/Human-Computer Interaction/i)).toBeInTheDocument();
     expect(within(eduSection).getByText(/75%\+ in board exams/i)).toBeInTheDocument();

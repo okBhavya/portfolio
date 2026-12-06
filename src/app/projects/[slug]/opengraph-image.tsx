@@ -60,7 +60,7 @@ export default async function ProjectOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            {project ? project.tags.slice(0, 3).join(" · ") : "GTM Case Study"}
+            {project ? project.tags.slice(0, 3).join(" · ") : "Case Study"}
           </div>
           <div
             style={{
@@ -84,7 +84,7 @@ export default async function ProjectOpenGraphImage({
               letterSpacing: "-0.03em",
             }}
           >
-            {project?.title ?? "GTM Case Study"}
+            {project?.title ?? "Case Study"}
           </div>
 
           {headlineMetric && (
@@ -135,7 +135,7 @@ export default async function ProjectOpenGraphImage({
         >
           <span>{`${displayHost}/projects/${project?.slug ?? ""}`}</span>
           <span style={{ fontWeight: 700, color: "#065F46" }}>
-            GTM Case Study Brief
+            Case Study Notes
           </span>
         </div>
       </div>

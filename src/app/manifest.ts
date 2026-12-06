@@ -3,7 +3,7 @@ import { profileConfig } from "@/data/profile";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
+    name: `${profileConfig.name} | GTM & Growth Portfolio`,
     short_name: profileConfig.name,
     description: profileConfig.positioningStatement,
     start_url: "/",

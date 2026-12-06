@@ -46,7 +46,7 @@ export const HeroSection = React.memo(function HeroSection() {
               href="#case-studies"
               className="saas-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
-              <span>Explore GTM Case Studies</span>
+              <span>See case studies</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
@@ -58,7 +58,7 @@ export const HeroSection = React.memo(function HeroSection() {
                 className="h-4 w-4 text-[var(--accent-green)]"
                 aria-hidden="true"
               />
-              <span>Contact Me</span>
+              <span>Get in touch</span>
             </a>
 
             <a
@@ -77,7 +77,7 @@ export const HeroSection = React.memo(function HeroSection() {
         {/* 5-Metric Proof Strip Immediately Below Hero */}
         <div
           role="region"
-          aria-label="Verified commercial and operational metrics"
+          aria-label="Key numbers across recent GTM and data work"
           className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
         >
           {profileConfig.heroProofMetrics.map((metric, idx) => {

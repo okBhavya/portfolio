@@ -15,16 +15,16 @@ export const EducationCommunitySection = React.memo(
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
               <div>
                 <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                  Education &amp; Community
+                  Education &amp; Volunteering
                 </p>
                 <h2
                   id="education-heading"
                   className="font-display mt-1 text-xl font-bold text-[var(--ink-primary)] sm:text-2xl"
                 >
-                  Academic Foundation &amp; Volunteering
+                  BITS Pilani &amp; NSS School
                 </h2>
               </div>
             </div>

@@ -34,16 +34,16 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
         <SectionReveal>
           <div className="max-w-2xl">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-              Operating Model
+              How I work
             </p>
             <h2
               id="pillars-heading"
               className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl"
             >
-              How I Drive Go-To-Market
+              What I actually do on a team
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              Combining buyer discovery, quantitative cohort rigor, and direct technical implementation across launches and client rollouts.
+              I sit between users, metrics, and shipping code so launches don&apos;t stall after day one.
             </p>
           </div>
         </SectionReveal>

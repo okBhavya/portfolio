@@ -174,7 +174,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
             <h3 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
-              01 · Context / Problem
+              01 · Context &amp; Problem
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
               {project.contextProblem}
@@ -182,7 +182,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
           <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
             <h3 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
-              02 · Insight &amp; Discovery
+              02 · What I Found
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
               {project.insightDiscovery}
@@ -190,7 +190,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
           <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4">
             <h3 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-              03 · GTM Strategy &amp; Execution
+              03 · What I Built &amp; Ran
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
               {project.gtmExecution}
@@ -198,7 +198,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
           <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--accent-green-soft)]/50 p-4">
             <h3 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
-              04 · Outcome Summary
+              04 · Results
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
               {project.outcomeSummary}
@@ -214,7 +214,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               aria-hidden="true"
             />
             <h3 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-primary)] uppercase">
-              Execution Sequence
+              Step by Step
             </h3>
           </div>
           <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
