@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { PortfolioApp } from "@/components/PortfolioApp";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { TargetCursor } from "@/components/TargetCursor";
 import { animateCount } from "@/components/AnimatedCounter";
 import {
   buildMailtoHref,
@@ -66,6 +67,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     const proofRegion = screen.getByRole("region", {
       name: /key numbers across recent product, gtm, and data work/i,
     });
+    expect(proofRegion.className).toContain("proof-marquee-viewport");
     expect(
       within(proofRegion).getByRole("link", { name: /₹12 Cr\+/i })
     ).toHaveAttribute("href", "#case-studies");
@@ -98,12 +100,22 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     fireEvent.click(screen.getByRole("button", { name: /switch to day theme/i }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("day");
 
-    // Clicking the Mini Console hotspot opens contextual Desk popover
+    // Clicking Mini Console hotspot scrolls directly to #playground (Tetris)
+    const playgroundEl = document.getElementById("playground");
+    expect(playgroundEl).not.toBeNull();
+    const scrollSpy = vi.fn();
+    playgroundEl!.scrollIntoView = scrollSpy;
     fireEvent.click(
-      screen.getByRole("button", { name: /mini console/i })
+      screen.getByRole("button", { name: /mini console - play tetris/i })
+    );
+    expect(scrollSpy).toHaveBeenCalled();
+
+    // Clicking Lenovo Laptop hotspot opens contextual Desk popover
+    fireEvent.click(
+      screen.getByRole("button", { name: /lenovo laptop/i })
     );
     const deskDialog = await screen.findByRole("dialog", {
-      name: /interactive rfm & experiment playbook/i,
+      name: /product, gtm & data stack/i,
     });
     fireEvent.click(within(deskDialog).getByRole("button", { name: /close desk note/i }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -209,6 +221,11 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
       })
     ).toBeInTheDocument();
 
+    const cohortSelector = within(playbookSection).getByRole("group", {
+      name: /su app behavioral cohort selector/i,
+    });
+    expect(cohortSelector.className).not.toContain("border");
+
     const slider = within(playbookSection).getByRole("slider", {
       name: /slide through su app behavioral cohorts/i,
     });
@@ -271,6 +288,14 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(
       within(eduSection).getByText(/DBMS, Combinatorial Maths/i)
     ).toBeInTheDocument();
+
+    // NSS period appears before description
+    const nssPeriod = within(eduSection).getByText(/Sep 2023 – Jul 2025/i);
+    const nssImpact = within(eduSection).getByText(/Taught Class 12 Math/i);
+    expect(
+      nssPeriod.compareDocumentPosition(nssImpact) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
 
     // Verify section DOM order: Education -> Tetris Playground -> Contact
     const playgroundSection = screen.getByRole("region", {
@@ -339,5 +364,29 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
       "_blank",
       "noopener,noreferrer"
     );
+  });
+
+  it("mounts whole-site TargetCursor overlay for fine pointers", () => {
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes("pointer: fine"),
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(<TargetCursor />);
+      const cursorOverlay = screen.getByTestId("target-cursor");
+      expect(cursorOverlay).toBeInTheDocument();
+      fireEvent.pointerMove(window, { clientX: 120, clientY: 180, pointerType: "mouse" });
+      fireEvent.pointerDown(window, { clientX: 120, clientY: 180, pointerType: "mouse" });
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
   });
 });

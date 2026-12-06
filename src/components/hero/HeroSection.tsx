@@ -8,8 +8,67 @@ import {
   InstagramIcon,
   LinkedInIcon,
 } from "@/components/SocialIcons";
-import { buildGmailComposeHref, profileConfig } from "@/data/profile";
+import {
+  buildGmailComposeHref,
+  profileConfig,
+  type ProofMetric,
+} from "@/data/profile";
 import { HeroDeskScene } from "./HeroDeskScene";
+
+function ProofMetricCard({
+  metric,
+  isClone = false,
+}: {
+  metric: ProofMetric;
+  isClone?: boolean;
+}) {
+  const cardClasses =
+    "saas-card saas-card-interactive group flex w-[calc((100cqi-12px)/2)] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[calc((100cqi-32px)/3)] sm:p-5";
+
+  const content = (
+    <>
+      <div className="flex items-start justify-between gap-2">
+        <span className="font-mono-tech text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
+          {metric.value}
+        </span>
+        <ArrowUpRight
+          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-green)]"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="mt-3">
+        <p className="text-xs font-semibold leading-snug text-[var(--ink-primary)]">
+          {metric.label}
+        </p>
+        <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--ink-muted)]">
+          {metric.detail}
+        </p>
+      </div>
+    </>
+  );
+
+  if (metric.href.startsWith("/")) {
+    return (
+      <Link
+        href={metric.href}
+        tabIndex={isClone ? -1 : undefined}
+        className={cardClasses}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={metric.href}
+      tabIndex={isClone ? -1 : undefined}
+      className={cardClasses}
+    >
+      {content}
+    </a>
+  );
+}
 
 export const HeroSection = React.memo(function HeroSection() {
   const linkedin = profileConfig.socials.find((s) => s.id === "linkedin");
@@ -93,49 +152,31 @@ export const HeroSection = React.memo(function HeroSection() {
           ))}
         </nav>
 
-        {/* 5-Metric Proof Strip Immediately Below Hero */}
+        {/* Single-Line Infinite Loop Metric Carousel (3 Visible Cards at a Time on >= 640px) */}
         <div
           role="region"
           aria-label="Key numbers across recent product, GTM, and data work"
-          className="mt-10 grid grid-cols-2 gap-3 sm:mt-11 sm:grid-cols-3 lg:grid-cols-5"
+          className="proof-marquee-viewport mt-10 w-full overflow-hidden py-1 sm:mt-11"
         >
-          {profileConfig.heroProofMetrics.map((metric, idx) => {
-            const isLast = idx === profileConfig.heroProofMetrics.length - 1;
-            const cardClasses = `saas-card saas-card-interactive group flex flex-col justify-between rounded-2xl p-4 sm:p-5 ${
-              isLast ? "col-span-2 sm:col-span-1" : ""
-            }`;
-            const content = (
-              <>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono-tech text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
-                    {metric.value}
-                  </span>
-                  <ArrowUpRight
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-green)]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="mt-3">
-                  <p className="text-xs font-semibold leading-snug text-[var(--ink-primary)]">
-                    {metric.label}
-                  </p>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--ink-muted)]">
-                    {metric.detail}
-                  </p>
-                </div>
-              </>
-            );
-
-            return metric.href.startsWith("/") ? (
-              <Link key={metric.id} href={metric.href} className={cardClasses}>
-                {content}
-              </Link>
-            ) : (
-              <a key={metric.id} href={metric.href} className={cardClasses}>
-                {content}
-              </a>
-            );
-          })}
+          <div className="proof-marquee-track flex w-max">
+            <div className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
+              {profileConfig.heroProofMetrics.map((metric) => (
+                <ProofMetricCard key={metric.id} metric={metric} />
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4"
+            >
+              {profileConfig.heroProofMetrics.map((metric) => (
+                <ProofMetricCard
+                  key={`${metric.id}-clone`}
+                  metric={metric}
+                  isClone
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

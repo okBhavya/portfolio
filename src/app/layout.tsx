@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profileConfig, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { TargetCursor } from "@/components/TargetCursor";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -115,7 +116,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <TargetCursor />
+          {children}
+        </ThemeProvider>
         {(process.env.VERCEL === "1" ||
           Boolean(process.env.NEXT_PUBLIC_VERCEL_ENV)) && (
           <>

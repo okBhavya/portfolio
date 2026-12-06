@@ -176,11 +176,11 @@ export const PlaybookSection = React.memo(function PlaybookSection({
               </div>
             </div>
 
-            {/* Cohort Slider Control */}
+            {/* Unboxed Cohort Slider Control */}
             <div
               role="group"
               aria-label="SU App behavioral cohort selector"
-              className="mt-5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3.5 sm:p-4"
+              className="mt-5"
             >
               <div className="flex items-center gap-3">
                 <span className="font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)]">
@@ -204,7 +204,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                 </span>
               </div>
 
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {suttProductPlaybook.map((row, idx) => {
                   const active = row.id === selectedCohort.id;
                   return (
@@ -213,13 +213,13 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                       type="button"
                       onClick={() => setSelectedCohortId(row.id)}
                       aria-pressed={active}
-                      className={`flex items-center justify-between gap-1.5 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-[11.5px] font-semibold transition-all ${
                         active
                           ? "border-[var(--cta-primary)] bg-[var(--cta-primary)] text-[var(--cta-primary-text)] shadow-sm"
-                          : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
+                          : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      <span className="truncate">{row.cohort}</span>
+                      <span>{row.cohort}</span>
                       <span
                         className={`shrink-0 font-mono-tech text-[10px] ${
                           active ? "opacity-75" : "text-[var(--ink-muted)]"

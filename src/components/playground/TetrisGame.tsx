@@ -9,6 +9,10 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ChevronsDown,
   Flame,
   Gamepad2,
   Gauge,
@@ -16,6 +20,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  RotateCw,
   SlidersHorizontal,
   Sparkles,
   Trophy,
@@ -1829,8 +1834,8 @@ export function TetrisGame() {
             )}
           </div>
 
-          {/* Mobile Touch Guide + Hold-only action bar (removed arrow/rotate/drop buttons for mobile) */}
-          <div className="mt-3 flex w-full max-w-[300px] items-center justify-between gap-3 lg:hidden">
+          {/* Mobile Touch Guide + Hold (Mobile Only) */}
+          <div className="mt-3 flex w-full max-w-[300px] items-center justify-between gap-3 md:hidden">
             <p className="font-mono-tech text-[11px] leading-snug text-[var(--ink-secondary)]">
               <strong className="text-[var(--ink-primary)]">Tap</strong> rotate ·{" "}
               <strong className="text-[var(--ink-primary)]">Drag</strong> ←/→ &amp; ↓
@@ -1845,6 +1850,83 @@ export function TetrisGame() {
               <Layers className="h-3.5 w-3.5 text-[var(--accent-orange)]" aria-hidden="true" />
               <span>Hold</span>
             </button>
+          </div>
+
+          {/* Desktop Click Button Controls (Desktop Only) */}
+          <div
+            aria-label="Desktop Tetris button controls"
+            className="mt-3 hidden w-full max-w-[300px] space-y-1.5 md:block"
+          >
+            <div className="grid grid-cols-4 gap-1.5">
+              <button
+                type="button"
+                onClick={() => moveHorizontal(-1)}
+                disabled={status !== "playing"}
+                aria-label="Move piece left"
+                title="Move Left (←)"
+                className="saas-btn-secondary inline-flex h-10 items-center justify-center rounded-xl text-[var(--ink-primary)] disabled:opacity-40"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => softDrop()}
+                disabled={status !== "playing"}
+                aria-label="Soft drop piece"
+                title="Soft Drop (↓)"
+                className="saas-btn-secondary inline-flex h-10 items-center justify-center rounded-xl text-[var(--ink-primary)] disabled:opacity-40"
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => rotatePiece(1)}
+                disabled={status !== "playing"}
+                aria-label="Rotate piece"
+                title="Rotate (↑ / X)"
+                className="saas-btn-secondary inline-flex h-10 items-center justify-center rounded-xl text-[var(--ink-primary)] disabled:opacity-40"
+              >
+                <RotateCw className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => moveHorizontal(1)}
+                disabled={status !== "playing"}
+                aria-label="Move piece right"
+                title="Move Right (→)"
+                className="saas-btn-secondary inline-flex h-10 items-center justify-center rounded-xl text-[var(--ink-primary)] disabled:opacity-40"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => hardDrop()}
+                disabled={status !== "playing"}
+                aria-label="Hard drop piece"
+                className="saas-btn-primary inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-3 font-mono-tech text-xs font-semibold disabled:opacity-40"
+              >
+                <ChevronsDown className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Drop</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => holdCurrentPiece()}
+                disabled={
+                  status !== "playing" || !rules.holdEnabled || !hud.canHold
+                }
+                aria-label="Hold current piece"
+                className="saas-btn-secondary inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-3 font-mono-tech text-xs font-semibold disabled:opacity-40"
+              >
+                <Layers
+                  className="h-3.5 w-3.5 text-[var(--accent-green)]"
+                  aria-hidden="true"
+                />
+                <span>Hold</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -2046,46 +2128,62 @@ export function TetrisGame() {
             </div>
           </div>
 
-          {/* Presets & Live Rule Customization */}
-          <div className="rounded-2xl border-2 border-[var(--border-ink)] bg-[var(--bg-surface)] p-4 sm:p-5">
+          {/* Unboxed Dribbble-Style Presets & Rule Studio */}
+          <div className="border-t border-[var(--border-soft)] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-primary)] uppercase">
                 <SlidersHorizontal
-                  className="h-3.5 w-3.5 text-[var(--accent-orange)]"
+                  className="h-3.5 w-3.5 text-[var(--accent-green)]"
                   aria-hidden="true"
                 />
                 <span>Game Modes &amp; Rules</span>
               </p>
-              <span className="font-hand text-base text-[var(--accent-blue)]">
-                Higher challenge boosts multiplier
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-green-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-bold text-[var(--accent-green)]">
+                Multiplier {ruleMultiplier.toFixed(2)}x
               </span>
             </div>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {/* Tactile Mode Cards */}
+            <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
               {(Object.keys(PRESETS) as PresetId[]).map((id) => {
                 const preset = PRESETS[id];
                 const isSelected = rules.presetId === id;
+                const boost = computeRuleMultiplier(preset.rules).toFixed(2);
                 return (
                   <button
                     key={id}
                     type="button"
                     onClick={() => selectPreset(id)}
                     aria-pressed={isSelected}
-                    className={`rounded-xl border-2 p-3 text-left transition-[transform,border-color,background-color,box-shadow] duration-150 ${
+                    className={`group relative flex flex-col justify-between rounded-2xl p-3.5 text-left transition-all duration-150 ${
                       isSelected
-                        ? "border-[var(--border-ink)] bg-[var(--accent-orange-soft)] shadow-[0_2px_0_var(--border-ink)]"
-                        : "border-[var(--border-soft)] bg-[var(--bg-paper)] hover:border-[var(--border-ink)]"
+                        ? "bg-[var(--bg-surface)] shadow-[var(--shadow-card-hover)] ring-2 ring-[var(--accent-green)]"
+                        : "bg-[var(--bg-beige)]/70 hover:bg-[var(--bg-surface)] hover:ring-1 hover:ring-[var(--border-ink)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[var(--ink-primary)]">
-                        {preset.label}
+                      <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--ink-primary)]">
+                        <span
+                          aria-hidden="true"
+                          className={`h-2 w-2 rounded-full transition-colors ${
+                            isSelected
+                              ? "bg-[var(--accent-green)]"
+                              : "bg-[var(--ink-muted)]/35 group-hover:bg-[var(--ink-muted)]"
+                          }`}
+                        />
+                        <span>{preset.label}</span>
                       </span>
-                      <span className="rounded-md bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-orange)]">
-                        {computeRuleMultiplier(preset.rules).toFixed(2)}x
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-mono-tech text-[10px] font-bold ${
+                          isSelected
+                            ? "bg-[var(--accent-green-soft)] text-[var(--accent-green)]"
+                            : "bg-[var(--bg-surface)] text-[var(--ink-muted)]"
+                        }`}
+                      >
+                        {boost}x
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--ink-secondary)]">
+                    <p className="mt-1.5 pl-4 text-[11px] leading-snug text-[var(--ink-secondary)]">
                       {preset.description}
                     </p>
                   </button>
@@ -2093,118 +2191,116 @@ export function TetrisGame() {
               })}
             </div>
 
-            {/* Granular Custom Rule Knobs */}
-            <div className="mt-4 grid gap-2.5 border-t border-[var(--border-soft)] pt-3.5 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Start Level
-                </p>
-                <div className="mt-1 flex gap-1">
-                  {([1, 3, 5, 8] as const).map((lv) => (
-                    <button
-                      key={lv}
-                      type="button"
-                      onClick={() => updateCustomRule("startLevel", lv)}
-                      className={`min-h-[44px] flex-1 touch-manipulation rounded-lg border px-1.5 py-1 font-mono-tech text-[11px] font-bold ${
-                        rules.startLevel === lv
-                          ? "border-[var(--border-ink)] bg-[var(--ink-primary)] text-[var(--bg-surface)]"
-                          : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
+            {/* Sleek Segmented Controls & Pill Switches */}
+            <div className="mt-4 grid gap-4 border-t border-[var(--border-soft)] pt-4 sm:grid-cols-2">
+              <div className="space-y-3">
+                <div>
+                  <p className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    Start Level
+                  </p>
+                  <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-xl bg-[var(--bg-beige)] p-1">
+                    {([1, 3, 5, 8] as const).map((lv) => {
+                      const active = rules.startLevel === lv;
+                      return (
+                        <button
+                          key={lv}
+                          type="button"
+                          onClick={() => updateCustomRule("startLevel", lv)}
+                          aria-pressed={active}
+                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-[11px] font-bold transition-all ${
+                            active
+                              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
+                              : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                          }`}
+                        >
+                          L{lv}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    Rising Rows
+                  </p>
+                  <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-beige)] p-1">
+                    {(
+                      [
+                        { val: 0, lbl: "Off" },
+                        { val: 16, lbl: "16s" },
+                        { val: 10, lbl: "10s" },
+                      ] as const
+                    ).map((opt) => {
+                      const active = rules.garbageIntervalSec === opt.val;
+                      return (
+                        <button
+                          key={opt.val}
+                          type="button"
+                          onClick={() =>
+                            updateCustomRule("garbageIntervalSec", opt.val)
+                          }
+                          aria-pressed={active}
+                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-[11px] font-bold transition-all ${
+                            active
+                              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
+                              : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                          }`}
+                        >
+                          {opt.lbl}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Pill Switch Stack */}
+              <div className="flex flex-col justify-between space-y-2 rounded-xl bg-[var(--bg-beige)]/55 p-3">
+                {[
+                  {
+                    id: "ghostEnabled" as const,
+                    label: "Ghost Landing Guide",
+                    checked: rules.ghostEnabled,
+                  },
+                  {
+                    id: "holdEnabled" as const,
+                    label: "Piece Hold Slot",
+                    checked: rules.holdEnabled,
+                  },
+                  {
+                    id: "pentominoesEnabled" as const,
+                    label: "5-Cell Pentominoes",
+                    checked: rules.pentominoesEnabled,
+                  },
+                ].map((sw) => (
+                  <button
+                    key={sw.id}
+                    type="button"
+                    role="switch"
+                    aria-checked={sw.checked}
+                    onClick={() => updateCustomRule(sw.id, !sw.checked)}
+                    className="flex min-h-[34px] w-full items-center justify-between gap-3 rounded-lg px-2 py-1 text-left transition-colors hover:bg-[var(--bg-surface)]/80"
+                  >
+                    <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                      {sw.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors duration-150 ${
+                        sw.checked
+                          ? "bg-[var(--accent-green)]"
+                          : "bg-[var(--border-ink)]"
                       }`}
                     >
-                      L{lv}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Rising Rows
-                </p>
-                <div className="mt-1 flex gap-1">
-                  {(
-                    [
-                      { val: 0, lbl: "Off" },
-                      { val: 16, lbl: "16s" },
-                      { val: 10, lbl: "10s" },
-                    ] as const
-                  ).map((opt) => (
-                    <button
-                      key={opt.val}
-                      type="button"
-                      onClick={() =>
-                        updateCustomRule("garbageIntervalSec", opt.val)
-                      }
-                      className={`min-h-[44px] flex-1 touch-manipulation rounded-lg border px-1.5 py-1 font-mono-tech text-[11px] font-bold ${
-                        rules.garbageIntervalSec === opt.val
-                          ? "border-[var(--border-ink)] bg-[var(--ink-primary)] text-[var(--bg-surface)]"
-                          : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
-                      }`}
-                    >
-                      {opt.lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Shadow / Hold
-                </p>
-                <div className="mt-1 flex gap-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateCustomRule("ghostEnabled", !rules.ghostEnabled)
-                    }
-                    className={`min-h-[44px] flex-1 touch-manipulation rounded-lg border px-1.5 py-1 font-mono-tech text-[10px] font-bold ${
-                      !rules.ghostEnabled
-                        ? "border-[var(--border-ink)] bg-[var(--accent-blue)] text-[#FFFDF9]"
-                        : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
-                    }`}
-                  >
-                    {rules.ghostEnabled ? "Ghost ON" : "Blind"}
+                      <span
+                        className={`h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-150 ${
+                          sw.checked ? "translate-x-4" : "translate-x-0"
+                        }`}
+                      />
+                    </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateCustomRule("holdEnabled", !rules.holdEnabled)
-                    }
-                    className={`min-h-[44px] flex-1 touch-manipulation rounded-lg border px-1.5 py-1 font-mono-tech text-[10px] font-bold ${
-                      !rules.holdEnabled
-                        ? "border-[var(--border-ink)] bg-[var(--accent-blue)] text-[#FFFDF9]"
-                        : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
-                    }`}
-                  >
-                    {rules.holdEnabled ? "Hold ON" : "No Hold"}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <p className="font-mono-tech text-[10px] font-bold text-[var(--ink-muted)] uppercase">
-                  Piece Bag
-                </p>
-                <div className="mt-1 flex gap-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateCustomRule(
-                        "pentominoesEnabled",
-                        !rules.pentominoesEnabled
-                      )
-                    }
-                    className={`min-h-[44px] w-full touch-manipulation rounded-lg border px-2 py-1 font-mono-tech text-[11px] font-bold ${
-                      rules.pentominoesEnabled
-                        ? "border-[var(--border-ink)] bg-[var(--accent-orange-fill)] text-[#FFFDF9]"
-                        : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
-                    }`}
-                  >
-                    {rules.pentominoesEnabled
-                      ? "+5-Cell Pentominoes"
-                      : "Standard 7-Bag"}
-                  </button>
-                </div>
+                ))}
               </div>
             </div>
           </div>

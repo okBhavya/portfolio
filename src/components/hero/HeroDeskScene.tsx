@@ -119,13 +119,13 @@ const DESK_PROPS: DeskPropMeta[] = [
   },
   {
     id: "console",
-    label: "Mini Console - Open Cohort & Experiment Playbook",
-    handNote: "Cohort playbook!",
-    title: "Interactive RFM & Experiment Playbook",
+    label: "Mini Console - Play Tetris",
+    handNote: "Play Tetris!",
+    title: "Play Tetris",
     description:
-      "Click through the 4 student behavioral cohorts from SU App (₹12 Cr+ annual transactions) to see the retention lever and A/B test behind each segment.",
-    actionLabel: "Open Playbook",
-    targetSection: "playbook",
+      "Jump straight to the interactive Tetris playground below to tune drop speed, shadow guide, rising rows, and 5-cell pentominoes.",
+    actionLabel: "Open Tetris",
+    targetSection: "playground",
     day: {
       points: "458,548 554,548 554,698 418,698 418,622 458,622",
       labelX: 499,
@@ -273,6 +273,10 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
     }
     if (prop.id === "pinboard" || prop.id === "owlbot") {
       navigateToSection("case-studies");
+      return;
+    }
+    if (prop.id === "console") {
+      navigateToSection("playground");
       return;
     }
     setActivePopover(prop);

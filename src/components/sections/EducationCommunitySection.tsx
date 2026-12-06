@@ -90,11 +90,11 @@ export const EducationCommunitySection = React.memo(
                 </div>
 
                 <div className="mt-4 space-y-1.5 border-t border-[var(--border-soft)] pt-3.5 text-xs">
-                  <p className="leading-relaxed text-[var(--ink-primary)]">
-                    {profileConfig.community.impact}
-                  </p>
                   <p className="font-mono-tech text-[var(--ink-muted)]">
                     {profileConfig.community.period}
+                  </p>
+                  <p className="leading-relaxed text-[var(--ink-primary)]">
+                    {profileConfig.community.impact}
                   </p>
                 </div>
               </article>
