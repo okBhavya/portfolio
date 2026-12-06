@@ -2,83 +2,102 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
-import { LinkedInIcon } from "@/components/SocialIcons";
-import { profileConfig } from "@/data/profile";
+import { ArrowUpRight, Mail } from "lucide-react";
+import {
+  GitHubIcon,
+  InstagramIcon,
+  LinkedInIcon,
+} from "@/components/SocialIcons";
+import { buildGmailComposeHref, profileConfig } from "@/data/profile";
+import { HeroDeskScene } from "./HeroDeskScene";
 
 export const HeroSection = React.memo(function HeroSection() {
-  const linkedinUrl =
-    profileConfig.socials.find((s) => s.id === "linkedin")?.href ?? "#contact";
+  const linkedin = profileConfig.socials.find((s) => s.id === "linkedin");
+  const instagram = profileConfig.socials.find((s) => s.id === "instagram");
+  const github = profileConfig.socials.find((s) => s.id === "github");
+  const gmailHref = buildGmailComposeHref();
+
+  const heroLogos = [
+    {
+      id: "linkedin",
+      label: "Bhavya Gupta on LinkedIn",
+      title: `LinkedIn (${linkedin?.handle ?? "bhavya-gupta"})`,
+      href: linkedin?.href ?? "#contact",
+      Icon: LinkedInIcon,
+    },
+    {
+      id: "instagram",
+      label: "Bhavya Gupta on Instagram (@bhavya_g27)",
+      title: `Instagram (${instagram?.handle ?? "@bhavya_g27"})`,
+      href: instagram?.href ?? "https://www.instagram.com/bhavya_g27/",
+      Icon: InstagramIcon,
+    },
+    {
+      id: "github",
+      label: "Bhavya Gupta on GitHub (@okBhavya)",
+      title: `GitHub (${github?.handle ?? "@okBhavya"})`,
+      href: github?.href ?? "https://github.com/okBhavya",
+      Icon: GitHubIcon,
+    },
+    {
+      id: "email",
+      label: `Email Bhavya Gupta (${profileConfig.email})`,
+      title: `Email (${profileConfig.email})`,
+      href: gmailHref,
+      Icon: Mail,
+    },
+  ];
 
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="bg-saas-grid border-b border-[var(--border-soft)] pt-12 pb-14 sm:pt-18 sm:pb-18 lg:pt-20 lg:pb-20"
+      className="bg-saas-grid border-b border-[var(--border-soft)] pt-8 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          {/* Status / Availability Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[var(--shadow-card)]">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-green)]"
-            />
-            <span className="font-mono-tech text-[11.5px] font-medium tracking-tight">
-              {profileConfig.statusPill}
-            </span>
-          </div>
-
+        <div className="mx-auto max-w-3xl text-center">
           <h1
             id="hero-heading"
-            className="text-balance font-display mt-6 text-4xl leading-[1.06] font-extrabold text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem]"
+            className="text-balance font-display text-3xl leading-[1.08] font-extrabold text-[var(--ink-primary)] sm:text-5xl lg:text-[3.1rem]"
           >
             {profileConfig.heroHeadline}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-[17px]">
             {profileConfig.heroSubheadline}
           </p>
+        </div>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#case-studies"
-              className="saas-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-            >
-              <span>See case studies</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+        {/* Interactive Workdesk Illustration */}
+        <div className="mx-auto mt-7 w-full max-w-[840px] sm:mt-8">
+          <HeroDeskScene />
+        </div>
 
+        {/* Centered Icon-Only Social Links Directly Under Workdesk */}
+        <nav
+          aria-label="Hero social links"
+          className="mt-5 flex items-center justify-center gap-3"
+        >
+          {heroLogos.map(({ id, label, title, href, Icon }) => (
             <a
-              href="#contact"
-              className="saas-btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-            >
-              <Mail
-                className="h-4 w-4 text-[var(--accent-green)]"
-                aria-hidden="true"
-              />
-              <span>Get in touch</span>
-            </a>
-
-            <a
-              href={linkedinUrl}
+              key={id}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Bhavya Gupta on LinkedIn"
-              className="saas-btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+              aria-label={label}
+              title={title}
+              className="saas-btn-secondary inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--ink-primary)] transition-transform hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
             >
-              <LinkedInIcon className="h-4 w-4 text-[var(--ink-primary)]" />
-              <span>LinkedIn</span>
+              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             </a>
-          </div>
-        </div>
+          ))}
+        </nav>
 
         {/* 5-Metric Proof Strip Immediately Below Hero */}
         <div
           role="region"
-          aria-label="Key numbers across recent GTM and data work"
-          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          aria-label="Key numbers across recent product, GTM, and data work"
+          className="mt-10 grid grid-cols-2 gap-3 sm:mt-11 sm:grid-cols-3 lg:grid-cols-5"
         >
           {profileConfig.heroProofMetrics.map((metric, idx) => {
             const isLast = idx === profileConfig.heroProofMetrics.length - 1;

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Check, Copy, ExternalLink, Globe, Mail, Phone, Send } from "lucide-react";
 import {
   GitHubIcon,
+  InstagramIcon,
   LinkedInIcon,
 } from "@/components/SocialIcons";
 import {
@@ -15,6 +16,7 @@ import { SectionReveal } from "@/components/SectionReveal";
 
 function getSocialIcon(id: SocialLink["id"]) {
   if (id === "linkedin") return LinkedInIcon;
+  if (id === "instagram") return InstagramIcon;
   if (id === "github") return GitHubIcon;
   return Mail;
 }
@@ -50,7 +52,7 @@ export const ContactSection = React.memo(function ContactSection() {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
-  const [topic, setTopic] = useState("GTM / Growth Role");
+  const [topic, setTopic] = useState("Product / GTM Intern Role");
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -128,7 +130,7 @@ export const ContactSection = React.memo(function ContactSection() {
               Need someone who talks to users, checks the data, and ships fixes?
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              I graduate in May 2027 from BITS Pilani and I&apos;m looking for GTM Engineering, Growth, Product Marketing, Forward Deployed GTM, or Founder&apos;s Office roles.
+              I graduate in May 2027 from BITS Pilani and I&apos;m looking for Product Intern, GTM Intern, Growth, or Forward Deployed roles.
             </p>
           </div>
         </SectionReveal>
@@ -234,19 +236,22 @@ export const ContactSection = React.memo(function ContactSection() {
                 </div>
               </div>
 
-              {/* LinkedIn + GitHub + Email Social Grid */}
+              {/* LinkedIn + Instagram + GitHub Social Grid */}
               <div className="grid flex-1 gap-4 sm:grid-cols-2">
                 {profileConfig.socials
                   .filter((s) => s.id !== "email")
                   .map((social) => {
                     const Icon = getSocialIcon(social.id);
+                    const spanFull = social.id === "linkedin";
                     return (
                       <a
                         key={social.id}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="saas-card saas-card-interactive flex flex-col justify-between rounded-2xl p-5"
+                        className={`saas-card saas-card-interactive flex flex-col justify-between rounded-2xl p-5 ${
+                          spanFull ? "sm:col-span-2" : ""
+                        }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
@@ -344,9 +349,9 @@ export const ContactSection = React.memo(function ContactSection() {
                       onChange={(e) => setTopic(e.target.value)}
                       className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                     >
-                      <option>GTM / Growth Role</option>
-                      <option>Forward Deployed GTM / Founder&apos;s Office</option>
-                      <option>Product Marketing &amp; Lifecycle Chat</option>
+                      <option>Product / GTM Intern Role</option>
+                      <option>Growth Analytics / Forward Deployed Role</option>
+                      <option>Product Strategy &amp; User Research</option>
                       <option>Just saying hello</option>
                     </select>
                   </div>

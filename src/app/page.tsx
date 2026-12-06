@@ -25,7 +25,7 @@ export default function HomePage() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: `${profileConfig.name} | GTM & Growth Portfolio`,
+        name: `${profileConfig.name} | Product & GTM Portfolio`,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#person` },
         inLanguage: "en-US",

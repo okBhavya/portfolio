@@ -63,7 +63,7 @@ export const projects: CaseStudyItem[] = [
     role: "GTM & Product Lead",
     timeline: "BITS Pilani Campus Launch",
     context: "Campus Study Platform · Repositioning & Distribution",
-    tags: ["GTM Strategy", "Positioning", "User Research", "Onboarding"],
+    tags: ["Product & GTM", "Positioning", "User Research", "Onboarding"],
     featured: true,
     visualType: "studydeck",
     contextProblem:
@@ -223,7 +223,7 @@ export const projects: CaseStudyItem[] = [
     role: "Analytics & Retention Modeling Lead",
     timeline: "Lifecycle Analytics Project",
     context: "REES46 42.4M-Event Logs · DuckDB + CUPED",
-    tags: ["SQL", "DuckDB", "Python", "CUPED", "Lifecycle Analytics"],
+    tags: ["SQL", "DuckDB", "Python", "CUPED", "Product Analytics"],
     featured: true,
     repoUrl: "https://github.com/okBhavya/Customer-Segmentation",
     visualType: "customer-intel",

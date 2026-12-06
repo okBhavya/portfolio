@@ -14,41 +14,41 @@ export interface CapabilityColumn {
 
 export const capabilityColumns: CapabilityColumn[] = [
   {
-    id: "gtm-product",
-    eyebrow: "Strategy & Distribution",
-    title: "GTM & Product Strategy",
-    subtitle: "Finding where users drop off, sharpening the pitch, and getting teams aligned.",
+    id: "product-gtm",
+    eyebrow: "Product & GTM Strategy",
+    title: "Product, Positioning & Growth",
+    subtitle: "Scoping what users actually need, fixing onboarding friction, and driving retention.",
     accent: "emerald",
     items: [
       {
-        name: "Positioning & Value Proposition",
+        name: "Product & Customer Discovery",
         detail:
-          "Repositioned a stalled StudyDeck 2.0 launch around exam prep and pitched AgriGyan around farmer insurance.",
+          "Scoped 17+ hospital workflows with Vitalize clients, audited stalled StudyDeck 2.0 adoption, and ran 3-day farmer field surveys.",
       },
       {
-        name: "Customer Discovery",
+        name: "Positioning & Product Relaunches",
         detail:
-          "Scoped 17+ hospital workflows with Vitalize clients and ran 3-day field surveys with smallholder farmers.",
+          "Repositioned StudyDeck 2.0 into an exam-prep hub and shaped AgriGyan's pitch around crop insurance access.",
       },
       {
-        name: "Lifecycle & Retention Strategy",
+        name: "Retention & Lifecycle Strategy",
         detail:
-          "Owned weekly repeat retention across ₹12 Cr+ in annual transactions for 5,000+ students on SU App.",
+          "Owned product retention across ₹12 Cr+ in annual transactions and 5,000+ students on SU App.",
       },
       {
         name: "Cohort & Funnel Analysis (RFM)",
         detail:
-          "Grouped 5,000+ students and 3.02M eCommerce shoppers into behavioral tiers from raw transaction logs.",
+          "Grouped 5,000+ students and 3.02M eCommerce shoppers into behavioral cohorts directly from raw logs.",
       },
       {
         name: "Experimentation (A/B Testing, CUPED)",
         detail:
-          "Designed SU App payment nudge experiments and cut test sample variance by 17.1% with CUPED.",
+          "Designed SU App payment nudge experiments and cut test variance by 17.1% with CUPED power sizing.",
       },
       {
-        name: "Partnerships & Outreach",
+        name: "Partnerships & Stakeholder Rollouts",
         detail:
-          "Managed 45 people raising ₹7 Lakhs from alumni and rolled out KITE tooling across 16,000+ schools.",
+          "Led 45 people raising ₹7 Lakhs from alumni and shipped KITE tools with state policy leads across 16,000+ schools.",
       },
     ],
     provenInProjects: ["studydeck-relaunch", "su-app-retention", "agrigyan-mvp"],
@@ -57,8 +57,8 @@ export const capabilityColumns: CapabilityColumn[] = [
   {
     id: "analytics-technical",
     eyebrow: "Analytics & Shipping",
-    title: "Analytics & Technical Stack",
-    subtitle: "Writing the queries, building the dashboards, and shipping fixes myself.",
+    title: "Data, AI & Technical Stack",
+    subtitle: "Writing the queries, training the models, and shipping workflows myself.",
     accent: "slate",
     items: [
       {

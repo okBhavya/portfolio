@@ -43,7 +43,7 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
               What I actually do on a team
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              I sit between users, metrics, and shipping code so launches don&apos;t stall after day one.
+              Product management, go-to-market launches, and hands-on analytics so work doesn&apos;t stall after day one.
             </p>
           </div>
         </SectionReveal>

@@ -41,7 +41,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
               How strategy pairs with shipping code
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              No skill percentage bars. Just the GTM motions and technical tools I actually use on live products.
+              No skill percentage bars. Just the product, GTM, and data workflows I actually run on live teams.
             </p>
           </div>
         </SectionReveal>

@@ -8,6 +8,7 @@ export interface ExperienceMetric {
 
 export interface ExperienceItem {
   id: string;
+  section: "internships" | "leadership";
   organization: string;
   shortOrg: string;
   role: string;
@@ -81,17 +82,18 @@ export const suttProductPlaybook: SuttCohortRow[] = [
 export const experiences: ExperienceItem[] = [
   {
     id: "vitalize",
+    section: "internships",
     organization: "Vitalize Healthcare",
     shortOrg: "Vitalize Healthcare",
     role: "Forward Deployed Engineer (FDE) Intern",
     period: "May 2026 – Jul 2026",
     location: "Healthcare SaaS",
-    impactTag: "Client Scoping",
+    impactTag: "Client Scoping & Product Rollout",
     accent: "emerald",
     summary:
       "Worked alongside hospital teams to track down slow manual workflows and wire clinical extraction pipelines into client dashboards.",
     achievements: [
-      "Scoped requirements directly with client teams and cut bottlenecks across 17+ hospital workflows.",
+      "Scoped product requirements directly with client teams and cut bottlenecks across 17+ hospital workflows.",
       "Deployed ML extraction pipelines across 9 client dashboards so clinical data flowed automatically between modules.",
       "Benchmarked 3 NLP models (CRF, spaCy, BiLSTM) on clinical records to balance accuracy against response time.",
     ],
@@ -101,75 +103,21 @@ export const experiences: ExperienceItem[] = [
       { value: 3, label: "NLP models tested" },
     ],
     tags: [
-      "Client Discovery",
+      "Product Discovery",
       "FDE",
       "Clinical Workflows",
       "CRF · spaCy · BiLSTM",
     ],
   },
   {
-    id: "sutt",
-    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
-    shortOrg: "SUTT · SU App",
-    role: "Product Lead, SU App",
-    period: "Jul 2025 – Sept 2026",
-    location: "Pilani, India",
-    impactTag: "Retention & Growth",
-    accent: "emerald",
-    summary:
-      "Owned retention for the campus super-app handling everyday student payments, food orders, and fest transactions.",
-    achievements: [
-      "Owned retention strategy for a campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
-      "Segmented 5,000+ users with RFM cohorts to spot low-balance friction and drop-offs in repeat usage.",
-      "Ran A/B experiments and targeted payment nudges informed by churn models to lift weekly repeat retention.",
-    ],
-    metrics: [
-      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual spend" },
-      { value: 5000, suffix: "+", label: "Students cohorted" },
-    ],
-    tags: [
-      "Retention",
-      "RFM Cohorts",
-      "Churn Modeling",
-      "A/B Testing",
-    ],
-    hasProductExplorer: true,
-  },
-  {
-    id: "legacy",
-    organization: "Department of Legacy, BITS Pilani",
-    shortOrg: "Dept. of Legacy",
-    role: "President",
-    period: "Aug 2025 – Apr 2026",
-    location: "Pilani, India",
-    impactTag: "Partnerships & Outreach",
-    accent: "amber",
-    summary:
-      "Led alumni sponsorship outreach and ran a 45-person student organization raising funds for BOSM (BITS Pilani's annual sports fest).",
-    achievements: [
-      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor outreach and pitches.",
-      "Managed a 45-member team across alumni prospecting, sponsorship pitching, and campaign tracking.",
-      "Set up structured donor stewardship channels with the BITS Alumni Association for BOSM.",
-    ],
-    metrics: [
-      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Raised for BOSM" },
-      { value: 45, label: "Team managed" },
-    ],
-    tags: [
-      "Alumni Outreach",
-      "Sponsorships",
-      "Team of 45",
-      "BITSAA Partnerships",
-    ],
-  },
-  {
     id: "kite",
+    section: "internships",
     organization: "KITE (Kerala Infrastructure and Technology for Education)",
     shortOrg: "KITE · Samagra",
     role: "AI/ML Intern",
     period: "May 2025 – Jul 2025",
     location: "Kerala, India",
-    impactTag: "Statewide Rollout",
+    impactTag: "Stakeholder Rollout",
     accent: "slate",
     summary:
       "Worked with KITE policy and QA leads to roll out Samagra tools across Kerala's public school system.",
@@ -188,6 +136,63 @@ export const experiences: ExperienceItem[] = [
       "LangChain RAG",
       "Streamlit",
       "Anomaly Checks",
+    ],
+  },
+  {
+    id: "sutt",
+    section: "leadership",
+    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
+    shortOrg: "SUTT · SU App",
+    role: "Product Lead, SU App",
+    period: "Jul 2025 – Sept 2026",
+    location: "Pilani, India",
+    impactTag: "Product & Retention Leadership",
+    accent: "emerald",
+    summary:
+      "Owned product roadmap, retention, and lifecycle experiments for the campus super-app handling everyday student payments, food orders, and fest transactions.",
+    achievements: [
+      "Owned product and retention strategy for a campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
+      "Segmented 5,000+ users with RFM cohorts to spot low-balance friction and drop-offs in repeat usage.",
+      "Ran A/B experiments and targeted payment nudges informed by churn models to lift weekly repeat retention.",
+    ],
+    metrics: [
+      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual spend" },
+      { value: 5000, suffix: "+", label: "Students cohorted" },
+    ],
+    tags: [
+      "Product Leadership",
+      "Retention",
+      "RFM Cohorts",
+      "Churn & A/B Testing",
+    ],
+    hasProductExplorer: true,
+  },
+  {
+    id: "legacy",
+    section: "leadership",
+    organization: "Department of Legacy, BITS Pilani",
+    shortOrg: "Dept. of Legacy",
+    role: "President",
+    period: "Aug 2025 – Apr 2026",
+    location: "Pilani, India",
+    impactTag: "Partnerships & Org Leadership",
+    accent: "amber",
+    summary:
+      "Led alumni sponsorship outreach and ran a 45-person student organization raising funds for BOSM (BITS Pilani's annual sports fest).",
+    achievements: [
+      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor outreach and pitches.",
+      "Managed a 45-member team across alumni prospecting, sponsorship pitching, and campaign tracking.",
+      "Set up structured donor stewardship channels with the BITS Alumni Association for BOSM.",
+    ],
+    metrics: [
+      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Raised for BOSM" },
+      { value: 45, label: "Team managed" },
+    ],
+    tags: [
+      "Org Leadership",
+      "Sponsorships",
+      "Team of 45",
+      "BITSAA Partnerships",
     ],
   },
 ];

@@ -45,7 +45,7 @@ export function PortfolioApp() {
         <HeroSection />
         <ValuePillarsSection />
         <CaseStudiesSection onOpenProject={setSelectedProject} />
-        <ExperienceSection />
+        <ExperienceSection onOpenProject={setSelectedProject} />
         <PlaybookSection onOpenProject={setSelectedProject} />
         <EducationCommunitySection />
         <ContactSection />
@@ -59,7 +59,7 @@ export function PortfolioApp() {
         title="Back to top"
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
-        className={`saas-btn-secondary fixed right-4 bottom-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl transition-[transform,opacity] duration-150 sm:right-6 sm:bottom-6 ${
+        className={`fixed right-4 bottom-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-ink)]/70 bg-[var(--bg-surface)]/55 text-[var(--ink-primary)] backdrop-blur-md shadow-[var(--shadow-card)] transition-[transform,opacity,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[var(--bg-surface)]/85 sm:right-6 sm:bottom-6 ${
           showBackToTop
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none translate-y-2 opacity-0"

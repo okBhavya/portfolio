@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profileConfig, SITE_URL } from "@/data/profile";
@@ -21,15 +21,23 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-hand",
+  display: "swap",
+  preload: false,
+});
+
 const sharedDescription =
-  "BITS Pilani CS '27. I work on user discovery, lifecycle retention, and hands-on product rollouts across ₹12 Cr+ campus transactions, 42.4M user events, and 16,000+ schools.";
+  "BITS Pilani CS '27 targeting Product & GTM Intern roles. Scoped 17+ hospital workflows, led retention on a ₹12 Cr+ campus app, and analyzed 42.4M user events.";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-desk-theme');if(t==='night'||t==='day'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
+    default: `${profileConfig.name} | Product & GTM Portfolio`,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -54,20 +62,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: `${profileConfig.name} | bhavya.me`,
-    title: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
+    title: `${profileConfig.name} | Product & GTM Portfolio`,
     description: sharedDescription,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${profileConfig.name} GTM and Growth Portfolio`,
+        alt: `${profileConfig.name} Product and GTM Portfolio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profileConfig.name} | GTM, Growth & Forward Deployed Portfolio`,
+    title: `${profileConfig.name} | Product & GTM Portfolio`,
     description: sharedDescription,
     images: ["/opengraph-image"],
   },
@@ -94,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <head>

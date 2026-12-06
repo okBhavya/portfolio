@@ -13,7 +13,7 @@
   --border-soft: #e4e4e7;
 
   --accent-orange: #b45309;
-  --accent-orange-fill: #09090b;
+  --accent-orange-fill: #b54b0d;
   --accent-orange-soft: #fef3c7;
   --accent-green: #047857;
   --accent-green-fill: #065f46;
@@ -46,7 +46,7 @@
   --border-soft: rgba(255, 255, 255, 0.09);
 
   --accent-orange: #fbbf24;
-  --accent-orange-fill: #fafafa;
+  --accent-orange-fill: #b2480b;
   --accent-orange-soft: rgba(251, 191, 36, 0.12);
   --accent-green: #34d399;
   --accent-green-fill: #059669;
@@ -97,6 +97,10 @@ body {
   letter-spacing: -0.02em;
 }
 
+.font-hand {
+  font-family: var(--font-hand), cursive;
+}
+
 .font-mono-tech {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
@@ -115,7 +119,6 @@ body {
   display: none;
 }
 
-/* Crisp architectural hairline background (Linear / Vercel / Stripe aesthetic) */
 .bg-saas-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -174,6 +177,315 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-green);
   outline-offset: 2px;
+}
+
+/* Interactive Workdesk hotspots & animations */
+.hero-svg-hotspot {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-svg-hotspot:focus,
+.hero-svg-hotspot:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.hero-svg-hotspot:focus-visible .hero-svg-shape {
+  stroke: var(--accent-green);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  fill: rgba(4, 120, 87, 0.08);
+}
+
+.hero-hand-tooltip {
+  display: none;
+}
+
+@media (hover: hover) {
+  .hero-hand-tooltip {
+    display: block;
+  }
+}
+
+html:not([data-theme="night"]) .hero-portal-day,
+html[data-theme="night"] .hero-portal-night,
+html:not([data-theme="night"]) .hero-owl-glow {
+  display: none;
+}
+
+[data-paused="true"] *,
+[data-paused="true"] *::before,
+[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+.hero-img-day,
+.hero-img-night {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transition: opacity 180ms ease-out;
+}
+
+html[data-theme="night"] .hero-img-day,
+html:not([data-theme="night"]) .hero-img-night {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-owl-perched {
+  position: absolute;
+  z-index: 10;
+  transition: opacity 180ms ease-out;
+}
+
+html:not([data-theme="night"]) .hero-owl-perched {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-theme="night"] .hero-owl-perched {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-stage {
+  aspect-ratio: 1376 / 768;
+  contain: layout style paint;
+}
+
+@keyframes windowCloudSlow {
+  0% {
+    transform: translate3d(-110px, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.96;
+  }
+  92% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(295px, -3px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes windowCloudFast {
+  0% {
+    transform: translate3d(-160px, 2px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  90% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(265px, -2px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes windowBirdGlideA {
+  0% {
+    transform: translate3d(-210px, 12px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(345px, -16px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes windowBirdGlideB {
+  0% {
+    transform: translate3d(175px, 6px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-235px, -14px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes windowBirdFlap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes windowLeafSwayA {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(4.2deg);
+  }
+}
+
+@keyframes windowLeafSwayB {
+  0%,
+  100% {
+    transform: rotate(3.8deg);
+  }
+  50% {
+    transform: rotate(-3.2deg);
+  }
+}
+
+@keyframes windowWindLeafDrift {
+  0% {
+    transform: translate3d(-18px, -4px, 0) rotate(-14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(135px, 24px, 0) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes windowStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes owlBookGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes teaSteamRise {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+    opacity: 0.92;
+  }
+}
+
+.window-cloud-slow {
+  animation: windowCloudSlow 42s linear -14s infinite;
+  will-change: transform, opacity;
+}
+
+.window-cloud-fast {
+  animation: windowCloudFast 29s linear -9s infinite;
+  will-change: transform, opacity;
+}
+
+.window-bird-glide-a {
+  animation: windowBirdGlideA 19s linear -6s infinite;
+  will-change: transform, opacity;
+}
+
+.window-bird-glide-b {
+  animation: windowBirdGlideB 23s linear -11s infinite;
+  will-change: transform, opacity;
+}
+
+.window-bird-flap {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: windowBirdFlap 0.75s ease-in-out infinite;
+}
+
+.window-leaf-sway-a {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: windowLeafSwayA 3.6s ease-in-out infinite;
+}
+
+.window-leaf-sway-b {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: windowLeafSwayB 4.1s ease-in-out -1.4s infinite;
+}
+
+.window-wind-leaf-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: windowWindLeafDrift 9.5s ease-in-out -3s infinite;
+}
+
+.window-wind-leaf-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: windowWindLeafDrift 11.5s ease-in-out -7s infinite reverse;
+}
+
+.window-star-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: windowStarTwinkle 3.2s ease-in-out infinite;
+}
+
+.window-star-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: windowStarTwinkle 4.4s ease-in-out -1.8s infinite;
+}
+
+.owl-book-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owlBookGlowPulse 3.4s ease-in-out infinite;
+}
+
+.tea-steam-a {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: teaSteamRise 4.3s ease-in-out infinite;
+}
+
+.tea-steam-b {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: teaSteamRise 5.9s ease-in-out -1.7s infinite;
 }
 
 @keyframes modalBackdropFade {
