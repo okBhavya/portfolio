@@ -1,80 +1,98 @@
-export interface SkillCategory {
+export interface CapabilityColumn {
   id: string;
+  eyebrow: string;
   title: string;
   subtitle: string;
-  summary: string;
-  accent: "terracotta" | "forest" | "mustard" | "slate";
-  tools: string[];
-  usedInProjects: string[];
-  usedInExperience: string[];
+  items: Array<{
+    name: string;
+    detail: string;
+  }>;
+  provenInProjects: string[];
+  provenInExperience: string[];
+  accent: "emerald" | "slate";
 }
 
-export const skillCategories: SkillCategory[] = [
+export const capabilityColumns: CapabilityColumn[] = [
   {
-    id: "ai-ml-nlp",
-    title: "AI, Deep Learning & NLP",
-    subtitle: "Neural control, satellite vision & clinical extraction",
-    summary:
-      "Trained multi-temporal Attention U-Nets (0.9101 test IoU), evaluated CRF/spaCy/BiLSTM hospital NER models, and built continual RL & autonomous driving controllers.",
-    accent: "forest",
-    tools: [
-      "PyTorch",
-      "CRF · spaCy · BiLSTM",
-      "Attention U-Net",
-      "Gymnasium & MetaDrive",
-      "SNAP 14.0 & Rasterio",
+    id: "gtm-product",
+    eyebrow: "Strategy & Execution",
+    title: "GTM & Product Strategy",
+    subtitle: "Turning buyer friction and cohort behavior into distribution, retention, and revenue.",
+    accent: "emerald",
+    items: [
+      {
+        name: "Positioning & Value Proposition",
+        detail:
+          "Reframed stalled StudyDeck 2.0 launch around exam prep and positioned AgriGyan around farmer yield insurance.",
+      },
+      {
+        name: "Customer Discovery",
+        detail:
+          "Scoped 17+ hospital workflows with Vitalize clients and conducted 3-day on-ground surveys with smallholder farmers.",
+      },
+      {
+        name: "Lifecycle & Retention Strategy",
+        detail:
+          "Owned weekly repeat retention across ₹12 Cr+ annual transactions and 5,000+ students on SU App.",
+      },
+      {
+        name: "Cohort & Funnel Analysis (RFM)",
+        detail:
+          "Segmented 5,000+ students and 3.02M eCommerce users into actionable behavioral tiers.",
+      },
+      {
+        name: "Experimentation (A/B Testing, CUPED)",
+        detail:
+          "Shipped SU App nudge experiments and cut test variance by 17.1% via pre-period CUPED sizing.",
+      },
+      {
+        name: "Partnerships & Outreach",
+        detail:
+          "Led 45 members raising ₹7 Lakhs from alumni and scaled KITE rollouts across 16,000+ public schools.",
+      },
     ],
-    usedInProjects: ["flood-mapping", "world-models-mpc", "continual-learning"],
-    usedInExperience: ["vitalize"],
+    provenInProjects: ["studydeck-relaunch", "su-app-retention", "agrigyan-mvp"],
+    provenInExperience: ["sutt", "legacy", "vitalize"],
   },
   {
-    id: "data-analytics",
-    title: "Data Science, SQL & Experimentation",
-    subtitle: "Large-scale event pipelines, ranking & causal testing",
-    summary:
-      "Built out-of-time DuckDB pipelines across 42.4M eCommerce events, LambdaRank personalization, and CUPED A/B power sizing alongside ₹12 Cr+ campus wallet analytics.",
-    accent: "terracotta",
-    tools: [
-      "Python",
-      "SQL & DuckDB",
-      "LightGBM & LambdaRank",
-      "K-Means & RFM",
-      "CUPED & SNIPS A/B",
-    ],
-    usedInProjects: ["customer-segmentation"],
-    usedInExperience: ["sutt", "kite"],
-  },
-  {
-    id: "llms-rag",
-    title: "LLMs, Agents & Retrieval",
-    subtitle: "Policy search workflows & calibrated AI UI signals",
-    summary:
-      "Cut school policy-query latency by 60% across 16,000+ schools via FAISS/Pinecone RAG and built isolated trust calibration overlays for ChatGPT, Claude, and Gemini.",
-    accent: "mustard",
-    tools: [
-      "LLM & RAG Pipelines",
-      "FAISS & Pinecone",
-      "LangChain & Ollama",
-      "Trust Calibration (ECE)",
-    ],
-    usedInProjects: ["calibrai"],
-    usedInExperience: ["kite"],
-  },
-  {
-    id: "engineering-web",
-    title: "Backend, Frontend & Testing",
-    subtitle: "Full-stack interfaces, APIs & automated test suites",
-    summary:
-      "Shipped strict TypeScript Manifest V3 Shadow DOM extensions, custom Redis Lua + PostgreSQL distributed systems, FastAPI microservices, live monitoring dashboards, and Pytest/Vitest regression harnesses.",
+    id: "analytics-technical",
+    eyebrow: "Technical Leverage",
+    title: "Analytics & Technical Stack",
+    subtitle: "Shipping pipelines, dashboards, and AI workflows directly without waiting in engineering queues.",
     accent: "slate",
-    tools: [
-      "TypeScript (Strict)",
-      "React, Next.js & WXT",
-      "FastAPI & Pydantic",
-      "Redis Lua, Postgres & Alembic",
-      "Streamlit · Pytest · Vitest",
+    items: [
+      {
+        name: "SQL & DuckDB",
+        detail:
+          "Built out-of-time 10-day/7-day behavioral pipelines processing 42.4M eCommerce clickstream events.",
+      },
+      {
+        name: "Python Analytics & Modeling",
+        detail:
+          "Trained calibrated LightGBM churn/propensity models (0.682 vs 0.519 AUC) and LambdaRank rankers.",
+      },
+      {
+        name: "LLM / RAG Workflows",
+        detail:
+          "Shipped a LangChain RAG policy assistant that cut KITE query turnaround by 60%.",
+      },
+      {
+        name: "BI Dashboards (Streamlit)",
+        detail:
+          "Built live data-quality and anomaly dashboards cutting manual QA review across 16,000+ schools by 70%.",
+      },
+      {
+        name: "Clinical NLP Integrations",
+        detail:
+          "Integrated CRF, spaCy, and BiLSTM extraction pipelines into 9 Vitalize client dashboards.",
+      },
+      {
+        name: "Data Modeling & Testing",
+        detail:
+          "Enforced SQL-vs-pandas parity checks, leakage audits, and automated anomaly alerts.",
+      },
     ],
-    usedInProjects: ["calibrai", "distributed-task-queue", "flood-mapping"],
-    usedInExperience: ["vitalize", "kite"],
+    provenInProjects: ["customer-intelligence", "su-app-retention"],
+    provenInExperience: ["kite", "vitalize", "sutt"],
   },
 ];

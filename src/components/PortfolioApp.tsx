@@ -3,15 +3,14 @@
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUp } from "lucide-react";
-import type { ProjectItem } from "@/data/projects";
+import type { CaseStudyItem } from "@/data/projects";
 import { Navbar } from "./Navbar";
-import { CustomCursor } from "./CustomCursor";
 import { HeroSection } from "./hero/HeroSection";
-import { AboutSection } from "./sections/AboutSection";
+import { ValuePillarsSection } from "./sections/ValuePillarsSection";
+import { CaseStudiesSection } from "./projects/CaseStudiesSection";
 import { ExperienceSection } from "./sections/ExperienceSection";
-import { ProjectsSection } from "./projects/ProjectsSection";
-import { SkillsSection } from "./sections/SkillsSection";
-import { PlaygroundSection } from "./playground/PlaygroundSection";
+import { PlaybookSection } from "./sections/PlaybookSection";
+import { EducationCommunitySection } from "./sections/EducationCommunitySection";
 import { ContactSection } from "./sections/ContactSection";
 import { Footer } from "./Footer";
 
@@ -21,7 +20,7 @@ const LazyProjectModal = dynamic(
 );
 
 export function PortfolioApp() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+  const [selectedProject, setSelectedProject] = useState<CaseStudyItem | null>(
     null
   );
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -40,20 +39,19 @@ export function PortfolioApp() {
   };
 
   return (
-    <div className="min-h-dvh border-x-0 border-[var(--border-ink)] bg-[var(--bg-paper)] sm:mx-auto sm:border-x-4 xl:max-w-[1480px]">
-      <CustomCursor />
+    <div className="min-h-dvh bg-[var(--bg-paper)]">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
-        <AboutSection />
+        <ValuePillarsSection />
+        <CaseStudiesSection onOpenProject={setSelectedProject} />
         <ExperienceSection />
-        <ProjectsSection onOpenProject={setSelectedProject} />
-        <SkillsSection onOpenProject={setSelectedProject} />
-        <PlaygroundSection />
+        <PlaybookSection onOpenProject={setSelectedProject} />
+        <EducationCommunitySection />
         <ContactSection />
       </main>
       <Footer />
-      {/* Floating scroll-gated Back-to-top button; Footer keeps extra bottom clearance on mobile */}
+
       <button
         type="button"
         onClick={scrollToTop}
@@ -61,14 +59,15 @@ export function PortfolioApp() {
         title="Back to top"
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
-        className={`fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[var(--accent-orange)] bg-[var(--bg-surface)] text-[var(--accent-orange)] shadow-[0_2px_0_var(--border-ink)] transition-[transform,opacity,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-orange-soft)] active:translate-y-0 sm:right-6 sm:bottom-6 ${
+        className={`saas-btn-secondary fixed right-4 bottom-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl transition-[transform,opacity] duration-150 sm:right-6 sm:bottom-6 ${
           showBackToTop
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
-        <ArrowUp className="h-5 w-5" aria-hidden="true" />
+        <ArrowUp className="h-4 w-4" aria-hidden="true" />
       </button>
+
       {selectedProject && (
         <LazyProjectModal
           project={selectedProject}

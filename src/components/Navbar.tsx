@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Menu, X } from "lucide-react";
+import { ArrowUpRight, FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { profileConfig } from "@/data/profile";
+import { useDeskTheme } from "@/components/ThemeProvider";
 
 export interface NavSection {
   id: string;
@@ -11,19 +13,18 @@ export interface NavSection {
 }
 
 export const NAV_SECTIONS: NavSection[] = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
+  { id: "case-studies", label: "Case Studies" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "playground", label: "Playground" },
+  { id: "playbook", label: "Playbook" },
   { id: "contact", label: "Contact" },
 ];
 
 export function Navbar() {
-  const [activeId, setActiveId] = useState<string>("home");
+  const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { theme, toggleTheme } = useDeskTheme();
 
   useEffect(() => {
     const elements = NAV_SECTIONS.map((s) =>
@@ -35,8 +36,8 @@ export function Navbar() {
     const intersectingHeights = new Map<string, number>();
 
     const onTopEdgeScroll = () => {
-      if (window.scrollY < 100) {
-        setActiveId("home");
+      if (window.scrollY < 160) {
+        setActiveId("");
       } else if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40
@@ -54,8 +55,8 @@ export function Navbar() {
               entry.isIntersecting ? entry.intersectionRect.height : 0
             );
           }
-          if (window.scrollY < 100) {
-            setActiveId("home");
+          if (window.scrollY < 160) {
+            setActiveId("");
             return;
           }
           let bestId: string | null = null;
@@ -70,8 +71,8 @@ export function Navbar() {
           if (bestId) setActiveId(bestId);
         },
         {
-          rootMargin: "-84px 0px -60% 0px",
-          threshold: [0, 0.02, 0.1, 0.25, 0.5, 0.8],
+          rootMargin: "-84px 0px -55% 0px",
+          threshold: [0, 0.05, 0.2, 0.5],
         }
       );
 
@@ -139,46 +140,36 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b-2 border-[var(--border-soft)] bg-[var(--bg-paper)]"
+      className="sticky top-0 z-40 border-b border-[var(--border-soft)] bg-[var(--bg-paper)]/90 backdrop-blur-md"
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
       >
         {isHome ? (
           <a
             href="#home"
-            onClick={() => handleNavClick("home")}
-            className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-0.5 text-[var(--ink-primary)]"
+            onClick={() => handleNavClick("")}
+            className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg py-0.5 text-[var(--ink-primary)]"
           >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-beige)] font-serif-display text-base font-bold shadow-[0_2px_0_var(--border-ink)] transition-transform group-hover:-rotate-3">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border-ink)] bg-[var(--bg-surface)] font-mono-tech text-xs font-bold tracking-tight text-[var(--ink-primary)]">
               BG
             </span>
-            <span className="flex flex-col leading-tight whitespace-nowrap">
-              <span className="font-serif-display text-base font-bold tracking-tight whitespace-nowrap">
-                Bhavya Gupta
-              </span>
-              <span className="font-mono-tech text-[11px] whitespace-nowrap text-[var(--ink-muted)]">
-                BITS Pilani &apos;27
-              </span>
+            <span className="font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
+              {profileConfig.name}
             </span>
           </a>
         ) : (
           <Link
             href="/#home"
-            onClick={() => handleNavClick("home")}
-            className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-0.5 text-[var(--ink-primary)]"
+            onClick={() => handleNavClick("")}
+            className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg py-0.5 text-[var(--ink-primary)]"
           >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-beige)] font-serif-display text-base font-bold shadow-[0_2px_0_var(--border-ink)] transition-transform group-hover:-rotate-3">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border-ink)] bg-[var(--bg-surface)] font-mono-tech text-xs font-bold tracking-tight text-[var(--ink-primary)]">
               BG
             </span>
-            <span className="flex flex-col leading-tight whitespace-nowrap">
-              <span className="font-serif-display text-base font-bold tracking-tight whitespace-nowrap">
-                Bhavya Gupta
-              </span>
-              <span className="font-mono-tech text-[11px] whitespace-nowrap text-[var(--ink-muted)]">
-                BITS Pilani &apos;27
-              </span>
+            <span className="font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
+              {profileConfig.name}
             </span>
           </Link>
         )}
@@ -186,22 +177,11 @@ export function Navbar() {
         <div className="hidden items-center gap-1 lg:flex">
           {NAV_SECTIONS.map((item) => {
             const isActive = isHome && activeId === item.id;
-            const classes = `relative rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+            const classes = `relative rounded-lg px-3 py-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors ${
               isActive
                 ? "bg-[var(--bg-beige)] font-semibold text-[var(--ink-primary)]"
-                : "text-[var(--ink-secondary)] hover:bg-[var(--bg-beige)]/60 hover:text-[var(--ink-primary)]"
+                : "text-[var(--ink-muted)] hover:bg-[var(--bg-beige)]/70 hover:text-[var(--ink-primary)]"
             }`;
-            const content = (
-              <>
-                {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-2.5 bottom-0.5 left-2.5 h-[2px] rounded-full bg-[var(--accent-orange)]"
-                  />
-                )}
-              </>
-            );
             return isHome ? (
               <a
                 key={item.id}
@@ -210,7 +190,7 @@ export function Navbar() {
                 aria-current={isActive ? "location" : undefined}
                 className={classes}
               >
-                {content}
+                {item.label}
               </a>
             ) : (
               <Link
@@ -219,33 +199,66 @@ export function Navbar() {
                 onClick={() => handleNavClick(item.id)}
                 className={classes}
               >
-                {content}
+                {item.label}
               </Link>
             );
           })}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Resume PDF"
-            className="ink-button ml-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[var(--accent-green-fill)] px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-[#FFFDF9]"
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Resume</span>
-          </a>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "night"
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+            title={
+              theme === "night" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            className="saas-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--ink-secondary)] lg:h-9 lg:w-9"
+          >
+            {theme === "night" ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <a
-            href="/resume.pdf"
+            href={profileConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Resume PDF"
-            className="ink-button inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-[var(--accent-green-fill)] px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[#FFFDF9]"
+            aria-label="Open Bhavya Gupta Resume PDF"
+            className="saas-btn-secondary inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap lg:min-h-[36px] lg:px-3.5 lg:text-[13px]"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <FileText
+              className="h-3.5 w-3.5 text-[var(--accent-green)]"
+              aria-hidden="true"
+            />
             <span>Resume</span>
           </a>
+
+          {isHome ? (
+            <a
+              href="#contact"
+              onClick={() => handleNavClick("contact")}
+              className="saas-btn-primary hidden min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap lg:inline-flex"
+            >
+              <span>Get in Touch</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              href="/#contact"
+              className="saas-btn-primary hidden min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap lg:inline-flex"
+            >
+              <span>Get in Touch</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
+
           <button
             ref={menuButtonRef}
             type="button"
@@ -255,7 +268,7 @@ export function Navbar() {
             }
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="ink-button inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+            className="saas-btn-secondary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -269,14 +282,14 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t-2 border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-3 lg:hidden"
+          className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-3 lg:hidden"
         >
           <div className="grid grid-cols-2 gap-2">
             {NAV_SECTIONS.map((item) => {
               const isActive = isHome && activeId === item.id;
-              const drawerClasses = `rounded-xl border-2 px-3 py-2.5 text-sm font-semibold transition-colors ${
+              const drawerClasses = `rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "border-[var(--border-ink)] bg-[var(--accent-orange-soft)] text-[var(--ink-primary)]"
+                  ? "border-[var(--border-ink)] bg-[var(--bg-beige)] font-semibold text-[var(--ink-primary)]"
                   : "border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-secondary)]"
               }`;
               return isHome ? (
@@ -301,15 +314,34 @@ export function Navbar() {
               );
             })}
             <a
-              href="/resume.pdf"
+              href={profileConfig.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="ink-button col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-4 py-2.5 text-sm font-bold text-[#FFFDF9]"
+              className="saas-btn-secondary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
             >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              <span>View Resume (PDF)</span>
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Resume PDF</span>
             </a>
+            {isHome ? (
+              <a
+                href="#contact"
+                onClick={() => handleNavClick("contact")}
+                className="saas-btn-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link
+                href="/#contact"
+                onClick={() => handleNavClick("contact")}
+                className="saas-btn-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       )}

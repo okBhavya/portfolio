@@ -13,8 +13,8 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
-  kind: "internship" | "own-build" | "volunteer";
-  accent: "terracotta" | "forest" | "mustard" | "slate";
+  impactTag: string;
+  accent: "emerald" | "slate" | "amber";
   summary: string;
   achievements: string[];
   metrics: ExperienceMetric[];
@@ -34,19 +34,23 @@ export interface SuttCohortRow {
 export const suttProductPlaybook: SuttCohortRow[] = [
   {
     id: "power",
-    cohort: "High-Frequency Campus Regulars",
+    cohort: "High-Frequency Regulars",
     share: "Core daily transactors",
-    pattern: "Frequent low-ticket food & outlet payments across multiple campus vendors.",
-    productAction: "Protect checkout speed and introduce subtle streak / convenience loops.",
+    pattern:
+      "Frequent low-ticket food & outlet payments across multiple campus vendors.",
+    productAction:
+      "Protect checkout speed and reinforce habitual vendor loops during peak dining hours.",
     experimentHypothesis:
       "A/B test tailored vendor-affinity quick-pay nudges to lift weekly repeat frequency.",
   },
   {
     id: "selective",
     cohort: "Vendor-Loyal Spenders",
-    share: "High single-vendor affinity",
-    pattern: "Concentrated wallet spend at 1–2 preferred campus spots with predictable timing.",
-    productAction: "Cross-pollinate discovery toward adjacent campus services & events.",
+    share: "Single-vendor affinity",
+    pattern:
+      "Concentrated wallet spend at 1–2 preferred campus outlets with predictable schedules.",
+    productAction:
+      "Cross-pollinate discovery toward adjacent campus merchants and fest events.",
     experimentHypothesis:
       "Measure cross-vendor trial lift via affinity-ranked surface placement.",
   },
@@ -54,19 +58,23 @@ export const suttProductPlaybook: SuttCohortRow[] = [
     id: "episodic",
     cohort: "Event & Fest Burst Users",
     share: "Spiky seasonal activity",
-    pattern: "Sharp wallet top-ups during BOSM followed by quiet weeks.",
-    productAction: "Convert one-off fest top-ups into habitual everyday SU App usage.",
+    pattern:
+      "Sharp wallet top-ups during BOSM and campus fests followed by inactive weeks.",
+    productAction:
+      "Convert one-off event transactors into habitual post-fest campus app users.",
     experimentHypothesis:
-      "Compare post-event retention messages triggered by gradient-boosting propensity scores.",
+      "Compare post-event retention prompts triggered by GBDT propensity scores.",
   },
   {
     id: "churn-risk",
     cohort: "Low-Balance Drop-Off Segment",
-    share: "Elevated churn propensity",
-    pattern: "Wallet balance approaches zero after consecutive small purchases, causing silent drop-off.",
-    productAction: "Intervene before abandonment without spamming active users.",
+    share: "Elevated churn risk",
+    pattern:
+      "Wallet balance nears zero after consecutive small purchases, causing silent repeat-usage bottlenecks.",
+    productAction:
+      "Intervene before abandonment with timely top-up nudges without over-notifying active cohorts.",
     experimentHypothesis:
-      "A/B test timely low-balance recharge nudges predicted by logistic regression & GBDT risk scores.",
+      "A/B test churn-model-triggered payment & top-up nudges to lift weekly repeat retention.",
   },
 ];
 
@@ -75,131 +83,111 @@ export const experiences: ExperienceItem[] = [
     id: "vitalize",
     organization: "Vitalize Healthcare",
     shortOrg: "Vitalize Healthcare",
-    role: "AI Research Intern",
+    role: "Forward Deployed Engineer (FDE) Intern",
     period: "May 2026 – Jul 2026",
-    location: "Internship",
-    kind: "internship",
-    accent: "forest",
+    location: "Healthcare SaaS",
+    impactTag: "Client Scoping & Deployment",
+    accent: "emerald",
     summary:
-      "Researched and deployed structured clinical NLP extraction pipelines connecting raw prescriptions and lab reports to automated healthcare workflows.",
+      "Partnered directly with hospital client teams to diagnose workflow bottlenecks and deploy production clinical NLP extraction across core dashboards.",
     achievements: [
-      "Researched & prototyped ML pipelines extracting diagnoses and medications from prescriptions and lab reports.",
-      "Integrated ML output into Vitalize platform (9 dashboards, 17+ workflows), automating data flow across modules.",
-      "Evaluated 3 NLP/ML models (CRF, spaCy, BiLSTM) on hospital text data for structured data extraction.",
+      "Scoped clinical requirements directly with client teams to eliminate bottlenecks across 17+ hospital workflows.",
+      "Deployed ML extraction pipelines across 9 client dashboards, automating end-to-end clinical data flow across modules.",
+      "Benchmarked 3 NLP models (CRF, spaCy, BiLSTM) on clinical records to balance client accuracy and latency requirements.",
     ],
     metrics: [
-      { value: 9, label: "Dashboards integrated" },
-      { value: 17, suffix: "+", label: "Automated workflows" },
-      { value: 3, label: "NLP/ML models tested" },
+      { value: 17, suffix: "+", label: "Hospital workflows scoped" },
+      { value: 9, label: "Client dashboards live" },
+      { value: 3, label: "NLP models benchmarked" },
     ],
-    tags: ["Python", "NLP & NER", "CRF", "spaCy", "BiLSTM", "Healthcare AI"],
-  },
-  {
-    id: "kite",
-    organization: "KITE — Kerala Infrastructure and Technology for Education",
-    shortOrg: "KITE · Samagra",
-    role: "AI/ML Intern, Samagra Platform",
-    period: "May 2025 – July 2025",
-    location: "Kerala, India",
-    kind: "internship",
-    accent: "forest",
-    summary:
-      "Built production-oriented anomaly detection pipelines, RAG tooling, and monitoring dashboards supporting Kerala's statewide public education data platform.",
-    achievements: [
-      "Built Python ML pipelines for anomaly detection across 16,000+ schools, reducing manual data-review effort by 70%.",
-      "Architected a RAG-based AI assistant using FAISS/Pinecone and LLMs, cutting policy-query response times by 60%.",
-      "Created Streamlit analytics dashboards for real-time data-quality monitoring and AI-driven insights for policy teams.",
+    tags: [
+      "Client Discovery",
+      "Forward Deployed",
+      "Clinical Workflows",
+      "CRF · spaCy · BiLSTM",
     ],
-    metrics: [
-      { value: 16000, suffix: "+", label: "Schools covered" },
-      { value: 70, suffix: "%", label: "Less manual review" },
-      { value: 60, suffix: "%", label: "Faster policy queries" },
-    ],
-    tags: ["Python", "Anomaly Detection", "LLM & RAG", "FAISS / Pinecone", "Streamlit"],
   },
   {
     id: "sutt",
     organization: "Students' Union Technical Team (SUTT), BITS Pilani",
     shortOrg: "SUTT · SU App",
     role: "Product Lead, SU App",
-    period: "July 2025 – July 2026",
+    period: "Jul 2025 – Sept 2026",
     location: "Pilani, India",
-    kind: "own-build",
-    accent: "terracotta",
+    impactTag: "Retention & Experimentation",
+    accent: "emerald",
     summary:
-      "Owned data-driven product strategy and user analytics for the campus super-app powering student payments, dining, and campus services.",
+      "Owned end-to-end retention strategy, behavioral segmentation, and lifecycle experiments for BITS Pilani's primary campus payments super-app.",
     achievements: [
-      "Analysed over ₹12 crore in transactions across 5,000+ students to uncover spending rhythms and retention bottlenecks.",
-      "Engineered behavioural RFM (Recency, Frequency, Monetary) and vendor-affinity features from raw campus transaction logs.",
-      "Segmented 5,000+ students into 4–5 distinct behavioural cohorts using K-Means for targeted engagement and retention.",
-      "Prototyped logistic regression and gradient-boosting propensity models and designed A/B tests for repeat usage and low-balance churn.",
+      "Owned retention strategy for the campus app processing INR 12 Cr+ in annual transactions across 5,000+ students.",
+      "Segmented 5,000+ users using RFM cohorts to pinpoint low-balance friction and repeat-usage drop-offs.",
+      "Ran A/B experiments and targeted payment nudges powered by churn models to lift weekly repeat retention.",
     ],
     metrics: [
-      { value: 12, prefix: "₹", suffix: " Cr+", label: "Transactions analysed" },
+      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual volume" },
       { value: 5000, suffix: "+", label: "Students segmented" },
     ],
-    tags: ["Product Strategy", "Python", "K-Means", "RFM & Affinity", "Logistic Regression", "Gradient Boosting", "A/B Testing"],
-    hasProductExplorer: true,
-  },
-  {
-    id: "climatetech",
-    organization: "Climate Tech Bootcamp by SusMafia",
-    shortOrg: "SusMafia · AgriGyan",
-    role: "Product & AI Builder — AgriGyan",
-    period: "March 2025",
-    location: "Sprint / MVP",
-    kind: "own-build",
-    accent: "terracotta",
-    summary:
-      "Validated a grassroots climate-resilience pain point and designed a working product concept under 48-hour startup sprint constraints.",
-    achievements: [
-      "Developed AgriGyan, a hyper-local crop advisory concept for farmers integrating soil signals, local market pricing, and remote sensing.",
-      "Practiced rapid startup problem validation around sustainable agriculture and shipped an end-to-end MVP architecture in 48 hours.",
+    tags: [
+      "Retention Strategy",
+      "RFM Cohorts",
+      "Churn Modeling",
+      "A/B Testing",
     ],
-    metrics: [{ value: 48, suffix: " hrs", label: "Problem-to-MVP sprint" }],
-    tags: ["AgriGyan", "Climate Tech", "Remote Sensing", "Product Discovery"],
+    hasProductExplorer: true,
   },
   {
     id: "legacy",
     organization: "Department of Legacy, BITS Pilani",
     shortOrg: "Dept. of Legacy",
     role: "President",
-    period: "August 2025 – April 2026",
+    period: "Aug 2025 – Apr 2026",
     location: "Pilani, India",
-    kind: "volunteer",
-    accent: "slate",
+    impactTag: "Partnerships & Outbound",
+    accent: "amber",
     summary:
-      "Directed alumni relations and fundraising operations for BOSM (BITS Open Sports Meet), blending outreach strategy with operational execution.",
+      "Led outbound alumni fundraising, donor positioning, and a 45-person student organization funding BOSM (BITS Open Sports Meet).",
     achievements: [
-      "Raised ₹7 lakh in alumni donations for BOSM (Sports Fest) to support student athletics and fest operations.",
-      "Led and mentored a driven team of 45 members across outreach, donor stewardship, and campaign coordination.",
-      "Established sustainable donation channels between BITSAA and global alumni to strengthen long-term institutional contributions.",
+      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor positioning and outbound outreach.",
+      "Led a 45-member team across alumni prospecting, sponsorship pitching, and end-to-end campaign tracking.",
+      "Built structured stewardship and donor channels with the BITS Alumni Association for BOSM (BITS Pilani's annual sports fest).",
     ],
     metrics: [
-      { value: 7, prefix: "₹", suffix: " Lakh", label: "Alumni funds raised" },
-      { value: 45, label: "Team members led" },
+      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Sponsorships raised" },
+      { value: 45, label: "Outreach members led" },
     ],
-    tags: ["Volunteer Leadership", "Alumni Relations", "Fundraising Ops", "Team of 45"],
+    tags: [
+      "Donor Positioning",
+      "Outbound Pipeline",
+      "Team of 45",
+      "BITSAA Partnerships",
+    ],
   },
   {
-    id: "nss",
-    organization: "National Service Scheme (NSS School), BITS Pilani",
-    shortOrg: "NSS Pilani",
-    role: "Volunteer Mathematics Educator",
-    period: "September 2023 – July 2025",
-    location: "Pilani, India",
-    kind: "volunteer",
+    id: "kite",
+    organization: "KITE (Kerala Infrastructure and Technology for Education)",
+    shortOrg: "KITE · Samagra",
+    role: "AI/ML Intern",
+    period: "May 2025 – Jul 2025",
+    location: "Kerala, India",
+    impactTag: "Stakeholder Rollout",
     accent: "slate",
     summary:
-      "Spent nearly two years making secondary-school mathematics approachable and intuitive for underprivileged students in Pilani.",
+      "Partnered closely with statewide policy and QA stakeholders to roll out Samagra operational tooling across Kerala's public school network.",
     achievements: [
-      "Taught Mathematics to underprivileged children in Pilani, turning abstract exam topics into interactive problem-solving sessions.",
-      "Helped improve Class 12 Mathematics outcomes, with 80% of students scoring 75%+ in board examinations.",
+      "Partnered with policy and QA stakeholders to roll out Samagra tools across 16,000+ public schools.",
+      "Reduced policy query turnaround by 60% by shipping a LangChain RAG assistant over policy documents.",
+      "Cut QA workload by 70% via automated anomaly detection and interactive Streamlit dashboards.",
     ],
     metrics: [
-      { value: 80, suffix: "%", label: "Class 12 scored 75%+" },
-      { value: 2, suffix: " yrs", label: "Consistent mentoring" },
+      { value: 16000, suffix: "+", label: "Public schools reached" },
+      { value: 70, suffix: "%", label: "QA workload reduced" },
+      { value: 60, suffix: "%", label: "Faster policy lookup" },
     ],
-    tags: ["Teaching", "Mathematics", "Community Impact"],
+    tags: [
+      "Stakeholder Alignment",
+      "LangChain RAG",
+      "Streamlit Dashboards",
+      "Anomaly Detection",
+    ],
   },
 ];

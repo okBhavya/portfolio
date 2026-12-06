@@ -1,89 +1,221 @@
-export type AvailabilityMode = "building" | "seeking" | "custom";
-
-export interface AvailabilityConfig {
-  mode: AvailabilityMode;
-  labels: Record<AvailabilityMode, string>;
-  detail: string;
-}
-
 export interface SocialLink {
-  id: "email" | "linkedin" | "github" | "instagram";
+  id: "email" | "linkedin" | "github";
   label: string;
   handle: string;
   href: string;
   description: string;
 }
 
-export interface ProblemStep {
+export interface ProofMetric {
+  id: string;
+  value: string;
+  label: string;
+  detail: string;
+  href: string;
+}
+
+export interface ValuePillar {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  proofTags: string[];
+  accent: "emerald" | "slate" | "amber";
+}
+
+export interface GtmPlaybookStep {
   id: string;
   step: string;
   shortTitle: string;
   title: string;
   summary: string;
-  checkQuestion: string;
+  keyQuestion: string;
   proofExample: string;
-  accent: "orange" | "green" | "blue" | "mustard";
 }
 
 export interface ProfileConfig {
   name: string;
   firstName: string;
-  tagline: string;
-  heroGreeting: string;
+  roleTitle: string;
+  statusPill: string;
   heroHeadline: string;
-  heroSupporting: string;
+  heroSubheadline: string;
   positioningStatement: string;
   email: string;
+  phone: string;
   location: string;
+  resumeUrl: string;
   education: {
     institution: string;
     shortName: string;
     degree: string;
     period: string;
     location: string;
+    coursework: string;
   };
-  availability: AvailabilityConfig;
+  community: {
+    organization: string;
+    role: string;
+    period: string;
+    impact: string;
+  };
+  heroProofMetrics: ProofMetric[];
+  valuePillars: ValuePillar[];
+  gtmPlaybookFlow: GtmPlaybookStep[];
   socials: SocialLink[];
-  courses: string[];
-  problemApproachIntro: string;
-  problemApproachFlow: ProblemStep[];
 }
 
-const envAvailability = process.env.NEXT_PUBLIC_AVAILABILITY_MODE;
-const resolvedMode: AvailabilityMode =
-  envAvailability === "seeking" || envAvailability === "custom"
-    ? envAvailability
-    : "building";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://www.bhavya.me";
 
 export const profileConfig: ProfileConfig = {
   name: "Bhavya Gupta",
   firstName: "Bhavya",
-  tagline: "AI, Engineering & Product",
-  heroGreeting: "Hey, I'm Bhavya.",
+  roleTitle: "Technical GTM Operator — Growth, Lifecycle & Forward Deployed",
+  statusPill:
+    "BITS Pilani CS '27 · Open to GTM, Growth & Forward Deployed Roles (May '27 Grad)",
   heroHeadline:
-    "I build things at the intersection of AI, engineering, and product.",
-  heroSupporting: "Computer Science student at BITS Pilani.",
+    "Turning technical products into measurable market traction.",
+  heroSubheadline:
+    "I bridge customer discovery, lifecycle experimentation, and hands-on AI/data execution to launch products, remove adoption bottlenecks, and compound retention.",
   positioningStatement:
-    "I build intelligent systems, explore ideas, and turn complex problems into products people can actually use.",
+    "Technical GTM operator bridging customer discovery, data-backed retention, and hands-on technical execution.",
   email: "f20230494@pilani.bits-pilani.ac.in",
+  phone: "+91-9530382520",
   location: "Pilani, India",
+  resumeUrl: "/Bhavya_GTMResume.pdf",
   education: {
-    institution: "Birla Institute of Technology and Science, Pilani",
+    institution: "Birla Institute of Technology and Science (BITS), Pilani",
     shortName: "BITS Pilani",
-    degree: "B.E. Computer Science Engineering",
-    period: "August 2023 – May 2027",
+    degree: "B.E. in Computer Science",
+    period: "Aug 2023 – May 2027",
     location: "Pilani, India",
+    coursework: "Relevant Coursework: Human-Computer Interaction",
   },
-  availability: {
-    mode: resolvedMode,
-    labels: {
-      building: "BITS Pilani '27 · Building & Researching",
-      seeking: "Open to AI, SWE & Product Internships / Roles",
-      custom: "Always happy to chat about interesting builds",
+  community: {
+    organization: "National Service Scheme (NSS School)",
+    role: "Executive Committee Member",
+    period: "Sep 2023 – Jul 2025",
+    impact:
+      "Mentored underprivileged Class 12 students in Mathematics, helping them score 75%+ in board exams.",
+  },
+  heroProofMetrics: [
+    {
+      id: "su-app-txns",
+      value: "₹12 Cr+",
+      label: "Annual transaction volume",
+      detail: "Campus app with owned retention strategy",
+      href: "#case-studies",
     },
-    detail:
-      "Currently building applied AI systems, distributed infrastructure, and product experiments at BITS Pilani.",
-  },
+    {
+      id: "events-modeled",
+      value: "42.4M",
+      label: "eCommerce events modeled",
+      detail: "Funnel, RFM & CUPED lift analysis",
+      href: "/projects/customer-intelligence",
+    },
+    {
+      id: "schools-reached",
+      value: "16,000+",
+      label: "Public schools reached",
+      detail: "Stakeholder-led AI tool rollouts",
+      href: "#experience",
+    },
+    {
+      id: "alumni-raised",
+      value: "₹7 Lakhs",
+      label: "Alumni sponsorships raised",
+      detail: "Leading a 45-member outreach team",
+      href: "#experience",
+    },
+    {
+      id: "hospital-workflows",
+      value: "17+",
+      label: "Hospital workflows streamlined",
+      detail: "Deployed across 9 client dashboards",
+      href: "#experience",
+    },
+  ],
+  valuePillars: [
+    {
+      id: "discovery-relaunch",
+      eyebrow: "01 · Positioning & Launch",
+      title: "Discovery, Positioning & Relaunches",
+      description:
+        "Uncovering adoption friction through field research, repositioning stuck products, and orchestrating multi-channel launches that align real buyer pain with clear product value.",
+      proofTags: ["StudyDeck 2.0", "AgriGyan MVP", "Vitalize Scoping"],
+      accent: "emerald",
+    },
+    {
+      id: "lifecycle-experimentation",
+      eyebrow: "02 · Growth & Retention",
+      title: "Lifecycle, Retention & Experimentation",
+      description:
+        "Turning raw behavioral data into RFM cohorts, churn propensity models, targeted nudges, and statistically rigorous A/B & CUPED tests to isolate incremental lift.",
+      proofTags: ["SU App (₹12 Cr+)", "42.4M Event Analytics", "CUPED Sizing"],
+      accent: "slate",
+    },
+    {
+      id: "partnerships-rollouts",
+      eyebrow: "03 · Forward Deployed GTM",
+      title: "Partnerships, Outreach & Technical Rollouts",
+      description:
+        "Bridging stakeholders and production deployment — from scaling AI tools across 16,000+ schools to managing 45 people on sponsorship pipelines without waiting on engineering queues.",
+      proofTags: ["KITE (16,000+ Schools)", "Dept. of Legacy (45)", "Vitalize FDE"],
+      accent: "amber",
+    },
+  ],
+  gtmPlaybookFlow: [
+    {
+      id: "discover",
+      step: "01",
+      shortTitle: "Field Discovery",
+      title: "1. Diagnose Friction With Real Users",
+      summary:
+        "Audit stalled launches or opaque workflows directly through customer scoping, interviews, and funnel drop-off logs before changing messaging or shipping features.",
+      keyQuestion:
+        "Where do target users abandon or distrust the workflow, and what concrete outcome are they actually trying to buy?",
+      proofExample:
+        "Audited stalled StudyDeck 2.0 launch via student research; scoped 17+ hospital bottlenecks with Vitalize clients; ran 3-day farmer field surveys for AgriGyan.",
+    },
+    {
+      id: "segment",
+      step: "02",
+      shortTitle: "Cohort & Funnel",
+      title: "2. Segment Cohorts & Quantify Drop-Offs",
+      summary:
+        "Translate raw clickstreams and wallet logs into clean SQL/DuckDB funnels, RFM tiers, and churn propensity signals to isolate high-leverage audiences.",
+      keyQuestion:
+        "Which segment drives compounding retention versus silent low-balance churn or wasted outreach cost?",
+      proofExample:
+        "Segmented 5,000+ SU App students via RFM across ₹12 Cr+ annual transactions; modeled 42.4M eCommerce events across 3.02M users.",
+    },
+    {
+      id: "experiment",
+      step: "03",
+      shortTitle: "Test & Position",
+      title: "3. Ship Messaging, Onboarding & A/B Tests",
+      summary:
+        "Reposition value propositions, launch targeted lifecycle nudges, and evaluate causal impact using CUPED variance reduction and clean control groups.",
+      keyQuestion:
+        "Does the new positioning or nudge deliver measurable lift above natural repeat behavior?",
+      proofExample:
+        "Repositioned StudyDeck 2.0 as a unified exam prep hub; designed SU App low-balance nudges and CUPED power frameworks (-17.1% variance).",
+    },
+    {
+      id: "deploy",
+      step: "04",
+      shortTitle: "Deploy & Scale",
+      title: "4. Operationalize With Stakeholders & Code",
+      summary:
+        "Ship dashboards, RAG assistants, and automated extraction tools directly alongside non-technical stakeholders so rollout insights feed back into GTM velocity.",
+      keyQuestion:
+        "Can policy teams, clinicians, or donors adopt the workflow immediately without manual engineering babysitting?",
+      proofExample:
+        "Deployed LangChain RAG (-60% turnaround) & Streamlit QA dashboards (-70% effort) across 16,000+ schools at KITE; led 45-person BOSM outreach raising ₹7 Lakhs.",
+    },
+  ],
   socials: [
     {
       id: "email",
@@ -91,14 +223,15 @@ export const profileConfig: ProfileConfig = {
       handle: "f20230494@pilani.bits-pilani.ac.in",
       href: "https://mail.google.com/mail/?view=cm&fs=1&to=f20230494@pilani.bits-pilani.ac.in",
       description:
-        "Best way to reach me for collaborations, ideas, or engineering chats.",
+        "Fastest way to reach me for GTM, Growth, Product Marketing, or Forward Deployed opportunities.",
     },
     {
       id: "linkedin",
       label: "LinkedIn",
       handle: "in/bhavya-gupta-5122861ba",
       href: "https://www.linkedin.com/in/bhavya-gupta-5122861ba/",
-      description: "Experience timeline, product work, and campus leadership.",
+      description:
+        "Career timeline, growth case studies, and BITS Pilani leadership work.",
     },
     {
       id: "github",
@@ -106,100 +239,10 @@ export const profileConfig: ProfileConfig = {
       handle: "@okBhavya",
       href: "https://github.com/okBhavya",
       description:
-        "Full repositories, benchmark suites, tests, and architecture docs.",
-    },
-    {
-      id: "instagram",
-      label: "Instagram",
-      handle: "@bhavya_g27",
-      href: "https://www.instagram.com/bhavya_g27/",
-      description:
-        "Campus life at BITS Pilani, travel notes, and off-screen moments.",
-    },
-  ],
-  courses: [
-    "Data Structure & Algorithms",
-    "Object Oriented Programming",
-    "Database Management",
-    "Computer Networks",
-    "Deep Learning",
-    "Reinforcement Learning",
-    "Human-Computer Interaction",
-  ],
-  problemApproachIntro:
-    "Before touching architectures or interfaces, I map what actually breaks in the real world: who uses the output, where messy data leaks future information, and what an error costs. Every project follows this repeatable loop from problem framing to shipped product.",
-  problemApproachFlow: [
-    {
-      id: "frame",
-      step: "01",
-      shortTitle: "Frame Constraint",
-      title: "1. Frame User Pain & Hard Constraints",
-      summary:
-        "Translate vague goals into explicit decision metrics, latency budgets, and failure costs before writing modeling or UI code.",
-      checkQuestion:
-        "What real decision changes if this output improves, and what bug or latency budget makes it unusable?",
-      proofExample:
-        "SU App churn economics (₹12 Cr+ spend), 100 ms (10 Hz) MPC budget, and strict study-consent rules in CalibrAI.",
-      accent: "orange",
-    },
-    {
-      id: "audit",
-      step: "02",
-      shortTitle: "Audit & Baseline",
-      title: "2. Audit Data Integrity & Build a Simple Baseline",
-      summary:
-        "Clean raw schemas, prevent temporal/target leakage, and benchmark a fast deterministic or linear baseline as the floor to beat.",
-      checkQuestion:
-        "Do time splits hold without future leaks, and how far does a simple heuristic already go?",
-      proofExample:
-        "SQL-vs-pandas parity checks across 42.4M eCommerce events in DuckDB; Stanley PID & Naive Replay baselines.",
-      accent: "blue",
-    },
-    {
-      id: "ablate",
-      step: "03",
-      shortTitle: "Build & Ablate",
-      title: "3. Prototype Modular Systems & Run Ablations",
-      summary:
-        "Iterate cleanly separated components and verify each architectural piece with controlled ablations instead of stacking blind complexity.",
-      checkQuestion:
-        "Which mechanism actually moves the metric when everything else is held constant?",
-      proofExample:
-        "Multi-temporal 4-band Sentinel-1 SAR & Attention U-Net (0.9101 test IoU), Orthogonal Projection vs. Parseval regularization, and explicit MPC safety constraints.",
-      accent: "green",
-    },
-    {
-      id: "stress",
-      step: "04",
-      shortTitle: "Break It First",
-      title: "4. Adversarial, Chaos & Failure-Mode Testing",
-      summary:
-        "Actively hunt edge cases—kill worker processes mid-task, shuffle target labels, test altered citations, and inspect unseen layouts.",
-      checkQuestion:
-        "Where does this degrade under distribution shift, process crashes, or adversarial inputs?",
-      proofExample:
-        "Two-sample DOM stability & strict consent gating in CalibrAI, plus 10-day/7-day temporal leakage audits across 42.4M eCommerce events.",
-      accent: "mustard",
-    },
-    {
-      id: "ship",
-      step: "05",
-      shortTitle: "Ship & Iterate",
-      title: "5. Package Usable Product & Measure Impact",
-      summary:
-        "Wrap tested systems in fast, intuitive interfaces and measure downstream adoption with calibrated experiments—then feed insights back to Step 01.",
-      checkQuestion:
-        "Can non-specialists inspect, trust, and act on the output immediately without manual babysitting?",
-      proofExample:
-        "Streamlit monitoring dashboards across 16,000+ schools at KITE, Shadow DOM overlays, and CUPED A/B power sizing.",
-      accent: "orange",
+        "Underlying SQL/DuckDB analytics, RAG assistants, and technical implementations.",
     },
   ],
 };
-
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://www.bhavya.me";
 
 export function buildGmailComposeHref(
   email: string = profileConfig.email,

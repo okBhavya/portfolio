@@ -34,10 +34,10 @@ export default async function ProjectOpenGraphImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          backgroundColor: "#F7F3EB",
-          color: "#1F2421",
-          border: "14px solid #1F2421",
-          fontFamily: "Georgia, serif",
+          backgroundColor: "#FAFAFA",
+          color: "#09090B",
+          border: "12px solid #09090B",
+          fontFamily: "sans-serif",
         }}
       >
         <div
@@ -51,26 +51,23 @@ export default async function ProjectOpenGraphImage({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
-              backgroundColor: "#EFE8DA",
-              border: "2.5px solid #1F2421",
+              backgroundColor: "#ECFDF5",
+              border: "2px solid #065F46",
               borderRadius: "999px",
-              padding: "10px 22px",
+              padding: "8px 20px",
               fontSize: "20px",
-              fontFamily: "sans-serif",
+              color: "#065F46",
               fontWeight: 700,
             }}
           >
-            {project
-              ? project.categories.join(" · ")
-              : "Engineering Case Study"}
+            {project ? project.tags.slice(0, 3).join(" · ") : "GTM Case Study"}
           </div>
           <div
             style={{
               display: "flex",
               fontSize: "20px",
               fontFamily: "monospace",
-              color: "#B54B0D",
+              color: "#52525B",
               fontWeight: 700,
             }}
           >
@@ -78,16 +75,16 @@ export default async function ProjectOpenGraphImage({
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "48px",
+              fontSize: "46px",
               lineHeight: 1.12,
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
             }}
           >
-            {project?.title ?? "Project Case Study"}
+            {project?.title ?? "GTM Case Study"}
           </div>
 
           {headlineMetric && (
@@ -96,28 +93,27 @@ export default async function ProjectOpenGraphImage({
                 display: "flex",
                 alignItems: "baseline",
                 gap: "16px",
-                backgroundColor: "#FFFDF9",
-                border: "3px solid #1F2421",
-                borderRadius: "20px",
+                backgroundColor: "#FFFFFF",
+                border: "2px solid #D4D4D8",
+                borderRadius: "16px",
                 padding: "18px 26px",
               }}
             >
               <span
                 style={{
-                  fontSize: "40px",
+                  fontSize: "34px",
                   fontFamily: "monospace",
                   fontWeight: 800,
-                  color: "#B54B0D",
+                  color: "#065F46",
                 }}
               >
                 {headlineMetric.value}
               </span>
               <span
                 style={{
-                  fontSize: "24px",
-                  fontFamily: "sans-serif",
-                  fontWeight: 700,
-                  color: "#1B5745",
+                  fontSize: "22px",
+                  fontWeight: 600,
+                  color: "#3F3F46",
                 }}
               >
                 {headlineMetric.label}
@@ -131,17 +127,15 @@ export default async function ProjectOpenGraphImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2.5px solid #D7CEBE",
-            paddingTop: "20px",
-            fontSize: "20px",
-            fontFamily: "sans-serif",
-            fontWeight: 600,
-            color: "#3A413C",
+            borderTop: "2px solid #E4E4E7",
+            paddingTop: "22px",
+            fontSize: "22px",
+            color: "#52525B",
           }}
         >
           <span>{`${displayHost}/projects/${project?.slug ?? ""}`}</span>
-          <span style={{ color: "#1B5745", fontWeight: 700 }}>
-            Case Study &amp; Evaluation Notes
+          <span style={{ fontWeight: 700, color: "#065F46" }}>
+            GTM Case Study Brief
           </span>
         </div>
       </div>

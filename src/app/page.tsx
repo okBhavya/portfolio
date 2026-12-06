@@ -11,6 +11,7 @@ export default function HomePage() {
         name: profileConfig.name,
         url: SITE_URL,
         email: `mailto:${profileConfig.email}`,
+        telephone: profileConfig.phone,
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: profileConfig.education.institution,
@@ -18,13 +19,13 @@ export default function HomePage() {
         sameAs: profileConfig.socials
           .filter((s) => s.id !== "email")
           .map((s) => s.href),
-        jobTitle: "Computer Science Student (BITS Pilani '27), AI & Product Builder",
+        jobTitle: profileConfig.roleTitle,
         description: profileConfig.positioningStatement,
       },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: `${profileConfig.name} — BITS Pilani '27 · AI, Engineering & Product`,
+        name: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#person` },
         inLanguage: "en-US",

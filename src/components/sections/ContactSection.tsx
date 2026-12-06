@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Mail, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, Globe, Mail, Phone, Send } from "lucide-react";
 import {
   GitHubIcon,
-  InstagramIcon,
   LinkedInIcon,
 } from "@/components/SocialIcons";
 import {
@@ -15,17 +14,9 @@ import {
 import { SectionReveal } from "@/components/SectionReveal";
 
 function getSocialIcon(id: SocialLink["id"]) {
-  switch (id) {
-    case "email":
-      return Mail;
-    case "linkedin":
-      return LinkedInIcon;
-    case "github":
-      return GitHubIcon;
-    case "instagram":
-    default:
-      return InstagramIcon;
-  }
+  if (id === "linkedin") return LinkedInIcon;
+  if (id === "github") return GitHubIcon;
+  return Mail;
 }
 
 export function sanitizeField(input: string, maxLength: number): string {
@@ -42,7 +33,7 @@ export function buildMailtoHref(
   body: string
 ): string {
   const cleanSubject =
-    sanitizeField(subject, 120) || "Hello from your portfolio";
+    sanitizeField(subject, 120) || "Reaching out from bhavya.me";
   const cleanBody = body
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim()
@@ -55,26 +46,37 @@ export function buildMailtoHref(
 }
 
 export const ContactSection = React.memo(function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
-  const [topic, setTopic] = useState("Collaboration / Project Idea");
+  const [topic, setTopic] = useState("GTM / Growth Role");
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const directGmailHref = buildGmailComposeHref(
     profileConfig.email,
-    "Hello from your portfolio",
+    "Reaching out from bhavya.me",
     ""
   );
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profileConfig.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
       window.open(directGmailHref, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(profileConfig.phone);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2200);
+    } catch {
+      // Ignore clipboard restriction cleanly
     }
   };
 
@@ -94,8 +96,8 @@ export const ContactSection = React.memo(function ContactSection() {
     setValidationError(null);
     const fullSubject = cleanName ? `[${topic}] from ${cleanName}` : topic;
     const signatureLine = cleanReplyEmail
-      ? `${cleanName || "Portfolio visitor"} (${cleanReplyEmail})`
-      : cleanName || "A visitor from your portfolio";
+      ? `${cleanName || "Visitor"} (${cleanReplyEmail})`
+      : cleanName || "Visitor via bhavya.me";
     const fullBody = `${cleanMsg}\n\n— ${signatureLine}`;
 
     const gmailHref = buildGmailComposeHref(
@@ -104,7 +106,6 @@ export const ContactSection = React.memo(function ContactSection() {
       fullBody
     );
 
-    // Synchronously launch Gmail Web Compose inside the user click handler
     window.open(gmailHref, "_blank", "noopener,noreferrer");
   };
 
@@ -112,74 +113,37 @@ export const ContactSection = React.memo(function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="cv-deferred bg-lab-dots py-16 sm:py-24"
+      className="cv-deferred py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
           <div className="max-w-3xl">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
-              06 · Get in Touch
+              Contact
             </p>
             <h2
               id="contact-heading"
-              className="text-balance mt-1 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-5xl"
+              className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
             >
-              Have an interesting idea? Let&apos;s build something.
+              Looking for someone who can talk to customers, model the funnel, and ship the fix?
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-              Always happy to talk about applied AI, ML engineering, product
-              strategy, or quirky side experiments.
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              Open to GTM Engineering, Growth &amp; Lifecycle Strategy, Product Marketing, Forward Deployed GTM, and Founder&apos;s Office roles.
             </p>
           </div>
         </SectionReveal>
 
-        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-          {/* Left: Direct Channels + Direct Email Bar aligned cleanly to right form height */}
-          <SectionReveal delay={0.05} className="flex flex-col lg:col-span-6">
+        <div className="mt-9 grid items-stretch gap-6 lg:grid-cols-12">
+          {/* Left: Direct Channels & 1-Click Copy */}
+          <SectionReveal delay={0.04} className="flex flex-col lg:col-span-6">
             <div className="flex h-full flex-col justify-between gap-4">
-              <div className="grid flex-1 gap-4 sm:grid-cols-2">
-                {profileConfig.socials.map((social) => {
-                  const Icon = getSocialIcon(social.id);
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ink-card ink-card-interactive flex flex-col justify-between rounded-2xl p-5"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-beige)] text-[var(--ink-primary)]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <ExternalLink
-                          className="h-4 w-4 text-[var(--ink-muted)]"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div className="mt-4 min-w-0">
-                        <p className="font-serif-display text-lg font-bold text-[var(--ink-primary)]">
-                          {social.label}
-                        </p>
-                        <p className="mt-0.5 break-words font-mono-tech text-[11.5px] font-semibold leading-snug text-[var(--accent-orange)] [overflow-wrap:anywhere]">
-                          {social.handle}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          {social.description}
-                        </p>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
-
-              {/* Direct Copy & Email Bar */}
-              <div className="ink-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
+              {/* Direct Email Copy Bar */}
+              <div className="saas-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
                 <div className="min-w-0 flex-1">
                   <p className="font-mono-tech text-[11px] font-bold text-[var(--ink-muted)] uppercase">
                     Direct Email
                   </p>
-                  <p className="mt-0.5 break-words font-mono-tech text-xs font-bold leading-snug text-[var(--ink-primary)] [overflow-wrap:anywhere] sm:text-sm">
+                  <p className="mt-1 break-words font-mono-tech text-xs font-semibold text-[var(--ink-primary)] [overflow-wrap:anywhere] sm:text-sm">
                     {profileConfig.email}
                   </p>
                 </div>
@@ -187,9 +151,9 @@ export const ContactSection = React.memo(function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="ink-button inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-paper)] px-3.5 py-2 text-xs font-bold text-[var(--ink-primary)]"
+                    className="saas-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
                   >
-                    {copied ? (
+                    {copiedEmail ? (
                       <>
                         <Check
                           className="h-3.5 w-3.5 text-[var(--accent-green)]"
@@ -208,30 +172,123 @@ export const ContactSection = React.memo(function ContactSection() {
                     href={directGmailHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ink-button inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-orange-fill)] px-3.5 py-2 text-xs font-bold text-[#FFFDF9]"
+                    className="saas-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Email Me</span>
                   </a>
                 </div>
               </div>
+
+              {/* Phone & Domain Row */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="saas-card flex flex-col justify-between rounded-2xl p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyPhone}
+                      aria-label="Copy phone number"
+                      className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    >
+                      {copiedPhone ? (
+                        <Check className="h-3.5 w-3.5 text-[var(--accent-green)]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedPhone ? "Copied" : "Copy"}</span>
+                    </button>
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--ink-primary)]">
+                      Phone
+                    </p>
+                    <a
+                      href={`tel:${profileConfig.phone}`}
+                      className="mt-0.5 block font-mono-tech text-xs font-semibold text-[var(--accent-green)] hover:underline"
+                    >
+                      {profileConfig.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="saas-card flex flex-col justify-between rounded-2xl p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                      <Globe className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                      BITS Pilani &apos;27
+                    </span>
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--ink-primary)]">
+                      Website
+                    </p>
+                    <p className="mt-0.5 font-mono-tech text-xs font-semibold text-[var(--accent-blue)]">
+                      bhavya.me
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* LinkedIn + GitHub + Email Social Grid */}
+              <div className="grid flex-1 gap-4 sm:grid-cols-2">
+                {profileConfig.socials
+                  .filter((s) => s.id !== "email")
+                  .map((social) => {
+                    const Icon = getSocialIcon(social.id);
+                    return (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="saas-card saas-card-interactive flex flex-col justify-between rounded-2xl p-5"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <ExternalLink
+                            className="h-3.5 w-3.5 text-[var(--ink-muted)]"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <div className="mt-4 min-w-0">
+                          <p className="text-base font-bold text-[var(--ink-primary)]">
+                            {social.label}
+                          </p>
+                          <p className="mt-0.5 break-words font-mono-tech text-[11.5px] font-semibold text-[var(--accent-green)] [overflow-wrap:anywhere]">
+                            {social.handle}
+                          </p>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                            {social.description}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
+              </div>
             </div>
           </SectionReveal>
 
-          {/* Right: Quick Note Composer -> Pre-filled Gmail Compose + Mail App fallback */}
-          <SectionReveal delay={0.1} className="flex flex-col lg:col-span-6">
+          {/* Right: Quick Note Composer */}
+          <SectionReveal delay={0.08} className="flex flex-col lg:col-span-6">
             <form
               onSubmit={handleComposeSubmit}
               noValidate
-              className="ink-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7"
+              className="saas-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--border-soft)] pb-3.5">
-                  <h3 className="font-serif-display text-xl font-bold text-[var(--ink-primary)]">
-                    Quick Note Composer
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-soft)] pb-3.5">
+                  <h3 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                    Send a Quick Note
                   </h3>
                   <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                    Opens pre-filled Gmail draft · Zero tracking
+                    Opens pre-filled Gmail draft
                   </span>
                 </div>
 
@@ -240,7 +297,7 @@ export const ContactSection = React.memo(function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-bold text-[var(--ink-primary)]"
+                        className="block text-xs font-semibold text-[var(--ink-primary)]"
                       >
                         Your Name
                       </label>
@@ -250,15 +307,15 @@ export const ContactSection = React.memo(function ContactSection() {
                         maxLength={80}
                         value={senderName}
                         onChange={(e) => setSenderName(e.target.value)}
-                        placeholder="Alex from ..."
-                        className="mt-1.5 w-full rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--border-ink)] focus:ring-2 focus:ring-[var(--accent-orange)]/25 focus:outline-none"
+                        placeholder="Alex from..."
+                        className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-bold text-[var(--ink-primary)]"
+                        className="block text-xs font-semibold text-[var(--ink-primary)]"
                       >
                         Reply Email (optional)
                       </label>
@@ -268,8 +325,8 @@ export const ContactSection = React.memo(function ContactSection() {
                         maxLength={120}
                         value={senderEmail}
                         onChange={(e) => setSenderEmail(e.target.value)}
-                        placeholder="you@domain.com"
-                        className="mt-1.5 w-full rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--border-ink)] focus:ring-2 focus:ring-[var(--accent-orange)]/25 focus:outline-none"
+                        placeholder="you@company.com"
+                        className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -277,7 +334,7 @@ export const ContactSection = React.memo(function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-topic"
-                      className="block text-xs font-bold text-[var(--ink-primary)]"
+                      className="block text-xs font-semibold text-[var(--ink-primary)]"
                     >
                       Topic
                     </label>
@@ -285,11 +342,11 @@ export const ContactSection = React.memo(function ContactSection() {
                       id="contact-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--border-ink)] focus:ring-2 focus:ring-[var(--accent-orange)]/25 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                     >
-                      <option>Collaboration / Project Idea</option>
-                      <option>AI / ML or Product Role</option>
-                      <option>Research &amp; Engineering Chat</option>
+                      <option>GTM / Growth Role</option>
+                      <option>Forward Deployed GTM / Founder&apos;s Office</option>
+                      <option>Product Marketing &amp; Lifecycle Chat</option>
                       <option>Just saying hello</option>
                     </select>
                   </div>
@@ -297,7 +354,7 @@ export const ContactSection = React.memo(function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-bold text-[var(--ink-primary)]"
+                      className="block text-xs font-semibold text-[var(--ink-primary)]"
                     >
                       Message
                     </label>
@@ -313,15 +370,15 @@ export const ContactSection = React.memo(function ContactSection() {
                           setValidationError(null);
                         }
                       }}
-                      placeholder="Tell me what you're building or exploring..."
-                      className="mt-1.5 w-full rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--border-ink)] focus:ring-2 focus:ring-[var(--accent-orange)]/25 focus:outline-none"
+                      placeholder="Share the role, growth challenge, or idea you're working on..."
+                      className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                     />
                   </div>
 
                   {validationError && (
                     <p
                       role="alert"
-                      className="rounded-xl border border-[var(--accent-orange)] bg-[var(--accent-orange-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-orange)]"
+                      className="rounded-lg border border-[var(--accent-orange)] bg-[var(--accent-orange-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-orange)]"
                     >
                       {validationError}
                     </p>
@@ -331,7 +388,7 @@ export const ContactSection = React.memo(function ContactSection() {
 
               <button
                 type="submit"
-                className="ink-button mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-5 py-3 text-sm font-bold text-[#FFFDF9]"
+                className="saas-btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>Compose Email</span>

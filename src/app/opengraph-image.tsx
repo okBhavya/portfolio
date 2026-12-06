@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_URL } from "@/data/profile";
 
 export const dynamic = "force-static";
-export const alt = "Bhavya Gupta — AI, Engineering & Product Portfolio";
+export const alt = "Bhavya Gupta — GTM, Growth & Technical Product Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -22,10 +22,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          backgroundColor: "#F7F3EB",
-          color: "#1F2421",
-          border: "14px solid #1F2421",
-          fontFamily: "Georgia, serif",
+          backgroundColor: "#FAFAFA",
+          color: "#09090B",
+          border: "12px solid #09090B",
+          fontFamily: "sans-serif",
         }}
       >
         <div
@@ -40,58 +40,49 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              backgroundColor: "#EFE8DA",
-              border: "2.5px solid #1F2421",
+              backgroundColor: "#ECFDF5",
+              border: "2px solid #065F46",
               borderRadius: "999px",
               padding: "10px 22px",
-              fontSize: "22px",
-              fontFamily: "sans-serif",
+              fontSize: "20px",
+              color: "#065F46",
               fontWeight: 700,
             }}
           >
-            <span
-              style={{
-                width: "12px",
-                height: "12px",
-                borderRadius: "999px",
-                backgroundColor: "#1F5E4B",
-              }}
-            />
-            BITS Pilani · B.E. CSE &apos;27
+            BITS Pilani CS &apos;27 · May &apos;27 Grad
           </div>
           <div
             style={{
-              fontSize: "22px",
+              fontSize: "20px",
               fontFamily: "monospace",
-              color: "#B54B0D",
+              color: "#52525B",
               fontWeight: 700,
             }}
           >
-            AI / ENGINEERING / PRODUCT
+            GTM / GROWTH / FORWARD DEPLOYED
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div
             style={{
-              fontSize: "48px",
-              color: "#B54B0D",
-              fontFamily: "sans-serif",
+              fontSize: "34px",
+              color: "#065F46",
               fontWeight: 800,
               letterSpacing: "-0.02em",
             }}
           >
-            Bhavya Gupta
+            {profileConfig.name}
           </div>
           <div
             style={{
               fontSize: "52px",
-              lineHeight: 1.12,
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
+              lineHeight: 1.08,
+              fontWeight: 800,
+              letterSpacing: "-0.035em",
             }}
           >
-            Building intelligent systems &amp; products people actually use.
+            {profileConfig.heroHeadline}
           </div>
         </div>
 
@@ -100,17 +91,16 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2.5px solid #D7CEBE",
+            borderTop: "2px solid #E4E4E7",
             paddingTop: "22px",
-            fontSize: "21px",
-            fontFamily: "sans-serif",
-            fontWeight: 600,
-            color: "#3A413C",
+            fontSize: "22px",
+            fontFamily: "monospace",
+            color: "#3F3F46",
           }}
         >
-          <span>{displayHost}</span>
-          <span style={{ color: "#1F5E4B", fontWeight: 700 }}>
-            github.com/okBhavya
+          <span>₹12 Cr+ SU App · 42.4M Events · 16,000+ Schools · ₹7L BOSM</span>
+          <span style={{ fontWeight: 700, color: "#09090B" }}>
+            {displayHost}
           </span>
         </div>
       </div>

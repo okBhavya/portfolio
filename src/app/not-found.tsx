@@ -1,44 +1,45 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
+import { ArrowLeft, Compass, FileText } from "lucide-react";
+import { profileConfig } from "@/data/profile";
 
 export default function NotFound() {
   return (
-    <div className="bg-lab-dots flex min-h-dvh items-center justify-center bg-[var(--bg-paper)] px-4 py-16">
-      <div className="ink-card w-full max-w-lg rounded-3xl p-7 text-center sm:p-10">
-        <div className="mx-auto inline-flex items-center gap-2 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--accent-orange-soft)] px-3 py-1 font-mono-tech text-xs font-bold text-[var(--accent-orange)]">
+    <div className="bg-saas-grid flex min-h-dvh items-center justify-center bg-[var(--bg-paper)] px-4 py-16">
+      <div className="saas-card w-full max-w-lg rounded-2xl p-7 text-center sm:p-10">
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[var(--border-ink)] bg-[var(--bg-beige)] px-3 py-1 font-mono-tech text-xs font-semibold text-[var(--accent-green)]">
           <Compass className="h-3.5 w-3.5" aria-hidden="true" />
           <span>404 · PAGE NOT FOUND</span>
         </div>
 
-        <h1 className="mt-5 font-serif-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
-          Off the desk map
+        <h1 className="font-display mt-5 text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+          Page not found
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          This route doesn&apos;t exist in Bhavya&apos;s workbench. Head back to the
-          main portfolio or explore reproducible project case studies from there.
+          This route doesn&apos;t exist on bhavya.me. Head back to the main GTM portfolio or inspect the case studies directly.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--accent-orange-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
+            className="saas-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Portfolio</span>
+            <span>Back to Home</span>
           </Link>
           <Link
-            href="/#projects"
-            className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--bg-paper)] px-5 py-2.5 text-sm font-bold text-[var(--ink-primary)]"
+            href="/#case-studies"
+            className="saas-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
-            <span>View Projects</span>
+            <span>Case Studies</span>
           </Link>
           <a
-            href="/resume.pdf"
+            href={profileConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ink-button inline-flex items-center gap-2 rounded-xl bg-[var(--accent-green-fill)] px-5 py-2.5 text-sm font-bold text-[#FFFDF9]"
+            className="saas-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
+            <FileText className="h-4 w-4 text-[var(--accent-green)]" aria-hidden="true" />
             <span>Resume PDF</span>
           </a>
         </div>

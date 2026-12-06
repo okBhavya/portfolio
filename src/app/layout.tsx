@@ -1,26 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Caveat,
-  Fraunces,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profileConfig, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -33,23 +21,15 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-hand",
-  display: "swap",
-  preload: false,
-});
-
 const sharedDescription =
-  "Personal portfolio and engineering laboratory of Bhavya Gupta (BITS Pilani '27). Applied AI, ML systems, geospatial analytics, product strategy, and interactive software.";
+  "Bhavya Gupta — Technical GTM Operator (BITS Pilani CS '27). Customer discovery, lifecycle retention, RFM/CUPED experimentation, and rapid AI/data deployment.";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-desk-theme');if(t==='night'||t==='day'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileConfig.name} — BITS Pilani '27 · AI, Engineering & Product`,
+    default: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -73,21 +53,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: `${profileConfig.name} — Portfolio`,
-    title: `${profileConfig.name} — AI, Engineering & Product`,
+    siteName: `${profileConfig.name} — GTM Portfolio`,
+    title: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
     description: sharedDescription,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${profileConfig.name} — AI, Engineering & Product Portfolio`,
+        alt: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profileConfig.name} — AI, Engineering & Product`,
+    title: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
     description: sharedDescription,
     images: ["/opengraph-image"],
   },
@@ -101,8 +81,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f3eb" },
-    { media: "(prefers-color-scheme: dark)", color: "#111722" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
 };
 
@@ -114,16 +94,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-dvh antialiased selection:bg-[var(--accent-orange-soft)] selection:text-[var(--ink-primary)]">
+      <body className="min-h-dvh antialiased selection:bg-[var(--accent-green-soft)] selection:text-[var(--ink-primary)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border-2 focus:border-[var(--border-ink)] focus:bg-[var(--bg-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--ink-primary)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-[var(--border-ink)] focus:bg-[var(--bg-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--ink-primary)]"
         >
           Skip to main content
         </a>

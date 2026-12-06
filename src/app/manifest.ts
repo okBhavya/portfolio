@@ -3,13 +3,13 @@ import { profileConfig } from "@/data/profile";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${profileConfig.name} — AI, Engineering & Product`,
+    name: `${profileConfig.name} — GTM, Growth & Technical Product Portfolio`,
     short_name: profileConfig.name,
     description: profileConfig.positioningStatement,
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f3eb",
-    theme_color: "#b54b0d",
+    background_color: "#fafafa",
+    theme_color: "#065f46",
     icons: [
       {
         src: "/favicon.ico",
