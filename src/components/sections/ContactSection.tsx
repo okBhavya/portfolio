@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Globe, Mail, Phone, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, Mail, Phone, Send } from "lucide-react";
 import {
   GitHubIcon,
   InstagramIcon,
@@ -182,58 +182,46 @@ export const ContactSection = React.memo(function ContactSection() {
                 </div>
               </div>
 
-              {/* Phone & Domain Row */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="saas-card flex flex-col justify-between rounded-2xl p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyPhone}
-                      aria-label="Copy phone number"
-                      className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                    >
-                      {copiedPhone ? (
-                        <Check className="h-3.5 w-3.5 text-[var(--accent-green)]" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                      <span>{copiedPhone ? "Copied" : "Copy"}</span>
-                    </button>
-                  </div>
-                  <div className="mt-4">
-                    <p className="text-sm font-bold text-[var(--ink-primary)]">
+              {/* Direct Phone Copy Bar */}
+              <div className="saas-card flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono-tech text-[11px] font-bold text-[var(--ink-muted)] uppercase">
                       Phone
                     </p>
                     <a
                       href={`tel:${profileConfig.phone}`}
-                      className="mt-0.5 block font-mono-tech text-xs font-semibold text-[var(--accent-green)] hover:underline"
+                      className="mt-0.5 block font-mono-tech text-xs font-semibold text-[var(--accent-green)] hover:underline sm:text-[13px]"
                     >
                       {profileConfig.phone}
                     </a>
                   </div>
                 </div>
 
-                <div className="saas-card flex flex-col justify-between rounded-2xl p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
-                      <Globe className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                      BITS Pilani &apos;27
-                    </span>
-                  </div>
-                  <div className="mt-4">
-                    <p className="text-sm font-bold text-[var(--ink-primary)]">
-                      Website
-                    </p>
-                    <p className="mt-0.5 font-mono-tech text-xs font-semibold text-[var(--accent-blue)]">
-                      bhavya.me
-                    </p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyPhone}
+                  aria-label="Copy phone number"
+                  className="saas-btn-secondary inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs font-semibold sm:self-auto"
+                >
+                  {copiedPhone ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-[var(--accent-green)]"
+                        aria-hidden="true"
+                      />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               {/* LinkedIn + Instagram + GitHub Social Grid */}

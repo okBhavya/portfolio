@@ -59,8 +59,8 @@ export const projects: CaseStudyItem[] = [
     title: "StudyDeck 2.0: Campus Study Platform Relaunch",
     shortTitle: "StudyDeck 2.0",
     tagline:
-      "The first launch stalled. I talked to students to see why, repackaged the pitch around exam prep, and ran a focused campus relaunch.",
-    role: "GTM & Product Lead",
+      "The first launch stalled. I talked to students to see why, repackaged it for PYQs, lectures, Timetable Creator, and Resume Building, and ran a focused relaunch.",
+    role: "Project Head",
     timeline: "BITS Pilani Campus Launch",
     context: "Campus Study Platform · Repositioning & Distribution",
     tags: ["Product & GTM", "Positioning", "User Research", "Onboarding"],
@@ -71,7 +71,7 @@ export const projects: CaseStudyItem[] = [
     insightDiscovery:
       "I ran qualitative interviews and sat with students prepping for tests. They weren't rejecting the product over bugs; the pitch never made clear why switching from existing shared folders saved them time right before an exam.",
     gtmExecution:
-      "Repositioned StudyDeck 2.0 from a generic file dump into one exam-prep hub combining PYQs, video lectures, and notes. Then ran a campus relaunch timed around exam weeks with tighter messaging and simpler first-run onboarding.",
+      "Repositioned StudyDeck 2.0 from a generic file dump into a go-to student app combining PYQs, video lectures, Timetable Creator, and Resume Building. Then ran a campus relaunch timed around exam weeks with tighter messaging and simpler onboarding.",
     outcomeSummary:
       "Gave students one obvious reason to switch during exam weeks instead of pitching a vague feature list.",
     executionPipeline: [
@@ -83,9 +83,9 @@ export const projects: CaseStudyItem[] = [
       },
       {
         step: "02",
-        title: "Exam Prep Pitch",
+        title: "Coursework + Tools Pitch",
         detail:
-          "Repackaged the value prop around combining PYQs, video lectures, and notes in one screen.",
+          "Repackaged the value prop around PYQs, video lectures, Timetable Creator, and Resume Building in one workspace.",
       },
       {
         step: "03",
@@ -139,9 +139,9 @@ export const projects: CaseStudyItem[] = [
     title: "SU App (SUTT, BITS Pilani): Campus Retention Strategy",
     shortTitle: "SU App Retention",
     tagline:
-      "Used RFM cohorts and churn propensity models across ₹12 Cr+ in annual transactions and 5,000+ students to target low-balance drop-offs.",
+      "Segmented 5,000+ students across ₹12 Cr+ in annual transactions, diagnosing 18% checkout drop-offs and lifting weekly repeat buys by 11%.",
     role: "Product Lead, SU App (SUTT)",
-    timeline: "Jul 2025 – Sept 2026",
+    timeline: "Sept 2025 – Sept 2026",
     context: "Campus Payments App · 5,000+ Students",
     tags: ["Retention", "RFM Cohorts", "A/B Testing", "Product Lead"],
     featured: true,
@@ -149,11 +149,11 @@ export const projects: CaseStudyItem[] = [
     contextProblem:
       "SU App processed INR 12 Cr+ a year across 5,000+ students, yet weekly repeat usage dropped quietly after initial signups and fest spikes.",
     insightDiscovery:
-      "I pulled raw transaction logs and grouped all 5,000+ students into RFM cohorts. One pattern jumped out: once a student's balance dipped near zero after small food runs, they stopped opening the app completely.",
+      "I pulled raw transaction logs and grouped all 5,000+ students into RFM cohorts, diagnosing 18% checkout drop-offs caused by wallets dipping near zero during small food runs.",
     gtmExecution:
-      "Built logistic regression and gradient-boosted churn risk models to catch dropping balances early, then set up A/B tests comparing targeted top-up and payment nudges against baseline messaging to lift weekly repeat retention.",
+      "Launched churn-triggered quick-pay nudges tested via A/B splits against baseline messaging, lifting weekly repeat transactions by 11%.",
     outcomeSummary:
-      "Shifted campus messaging off generic blasts onto targeted payment nudges triggered when wallets approach zero.",
+      "Cut low-balance checkout friction by routing raw RFM cohorts into targeted quick-pay prompts (+11% repeat transaction lift).",
     executionPipeline: [
       {
         step: "01",
@@ -193,13 +193,13 @@ export const projects: CaseStudyItem[] = [
       },
       {
         label: "Core Bottleneck",
-        value: "Low-Balance Drop",
-        context: "Wallets hitting zero caused silent churn",
+        value: "18% Drop-off",
+        context: "Diagnosed checkout drop-offs from low-balance friction",
       },
       {
-        label: "Experiment Setup",
-        value: "Churn-Triggered A/B",
-        context: "Targeted top-up nudges for at-risk segments",
+        label: "A/B Outcome",
+        value: "+11% Repeat Txns",
+        context: "Weekly repeat transaction lift from quick-pay nudges",
       },
     ],
     media: [],
@@ -220,7 +220,7 @@ export const projects: CaseStudyItem[] = [
     shortTitle: "Customer Intelligence",
     tagline:
       "Queried 42.4M eCommerce events across 3.02M users in DuckDB and Python to build RFM tiers, churn propensity models, and CUPED A/B tests.",
-    role: "Analytics & Retention Modeling Lead",
+    role: "Independent Project",
     timeline: "Lifecycle Analytics Project",
     context: "REES46 42.4M-Event Logs · DuckDB + CUPED",
     tags: ["SQL", "DuckDB", "Python", "CUPED", "Product Analytics"],
@@ -230,7 +230,7 @@ export const projects: CaseStudyItem[] = [
     contextProblem:
       "Storefronts waste campaign budget when promotions go out to everyone. Over 80% of site visitors browse and leave at $0, yet standard RFM quartiles rarely tell who is actually worth messaging.",
     insightDiscovery:
-      "Loaded 42.4M eCommerce events across 3.02M users into DuckDB with strict 10-day lookback and 7-day forward windows so no future labels leaked into predictions.",
+      "Loaded 42.4M eCommerce events across 3.02M users into DuckDB with strict 10-day lookback and 7-day forward windows, pinpointing 2.2% view-to-cart conversion as the core funnel bottleneck.",
     gtmExecution:
       "Built 7 K-Means customer segments, calibrated LightGBM churn propensity models (0.682 vs 0.519 AUC), added an expected-value gate suppressing unprofitable touches (+$310,266 simulated net lift), ranked 239 category banners with LambdaRank (+2.58% NDCG@10), and added CUPED variance reduction (-17.1% variance) for faster A/B reads.",
     outcomeSummary:
@@ -325,8 +325,8 @@ export const projects: CaseStudyItem[] = [
     title: "AgriGyan: Hyper-Local Crop Advisory MVP",
     shortTitle: "AgriGyan MVP",
     tagline:
-      "Spent three days doing field surveys with smallholder farmers, then shaped an advisory MVP tying season and land inputs to crop insurance access.",
-    role: "Product & Field Discovery",
+      "Interviewed 25 smallholder farmers over 3 days (76% cited input guesswork and insurance exclusion), then validated an advisory MVP with 82% pilot willingness.",
+    role: "Product Idea",
     timeline: "Mar 2025 · SusMafia Cohort",
     context: "SusMafia Climate Tech Entrepreneur Cohort",
     tags: ["Customer Discovery", "Value Proposition", "0-to-1 MVP"],
@@ -335,11 +335,11 @@ export const projects: CaseStudyItem[] = [
     contextProblem:
       "Smallholder farmers deal with unpredictable seasonal yields, mismatched seeds and fertilizer for their plots, and heavy friction when applying for crop insurance.",
     insightDiscovery:
-      "I ran 3-day on-ground surveys with smallholder farmers and learned generic weather alerts weren't useful. What mattered was plot-specific seed and fertilizer advice paired with an easier path to crop insurance coverage.",
+      "Over 3 days I interviewed 25 smallholder farmers on the ground; 76% pointed to input guesswork and crop-insurance exclusion rather than a lack of generic weather alerts.",
     gtmExecution:
-      "Built the AgriGyan MVP to deliver tailored climate, seed, and fertilizer guidance by season and land type, pitching the value directly around cutting seasonal yield risk and qualifying farmers for crop insurance.",
+      "Designed the AgriGyan MVP to deliver climate, seed, and fertilizer guidance by season and land type, then validated the prototype with 17 farmers and cohort mentors, reaching 82% stated willingness for pilot adoption.",
     outcomeSummary:
-      "Went from three days of field interviews to a grounded 0-to-1 product scope and pitch inside the SusMafia Climate Tech cohort.",
+      "Went from 25 field interviews to a validated 0-to-1 product scope with 82% stated pilot adoption interest across 17 farmers and cohort mentors.",
     executionPipeline: [
       {
         step: "01",
@@ -369,18 +369,18 @@ export const projects: CaseStudyItem[] = [
     metrics: [
       {
         label: "Field Discovery",
-        value: "3-Day Surveys",
-        context: "On-ground interviews directly with smallholder farmers",
+        value: "25 Farmers (76%)",
+        context: "3-day field interviews citing guesswork & insurance gaps",
+      },
+      {
+        label: "Pilot Validation",
+        value: "82% Willingness",
+        context: "Validated prototype with 17 farmers & cohort mentors",
       },
       {
         label: "Product Scope",
         value: "0-to-1 MVP",
         context: "Season & land-type climate, seed and fertilizer guidance",
-      },
-      {
-        label: "Positioning",
-        value: "Risk + Insurance",
-        context: "Tied input advice to lower yield risk & insurance access",
       },
       {
         label: "Program",

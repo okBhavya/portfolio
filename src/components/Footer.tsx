@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import { FileText, Mail } from "lucide-react";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./SocialIcons";
-import { buildGmailComposeHref, profileConfig } from "@/data/profile";
+import { profileConfig } from "@/data/profile";
 
 export const Footer = React.memo(function Footer() {
   const currentYear = new Date().getFullYear();
@@ -23,61 +22,45 @@ export const Footer = React.memo(function Footer() {
             <p className="font-display text-sm font-bold text-[var(--ink-primary)]">
               {profileConfig.name}
             </p>
-            <p className="mt-1 font-mono-tech text-xs text-[var(--ink-muted)]">
-              {profileConfig.education.shortName} ·{" "}
-              {profileConfig.education.degree} ({profileConfig.education.period})
+            <p className="mt-1 font-mono-tech text-xs leading-relaxed text-[var(--ink-muted)]">
+              <span>{profileConfig.education.shortName}</span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                {" "}
+                ·{" "}
+              </span>
+              <span className="block sm:inline">
+                {profileConfig.education.degree} ({profileConfig.education.period})
+              </span>
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={profileConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Resume PDF"
-              className="saas-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
-            >
-              <FileText
-                className="h-3.5 w-3.5 text-[var(--accent-green)]"
-                aria-hidden="true"
-              />
-              <span>Resume</span>
-            </a>
-            <a
-              href={buildGmailComposeHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Email Bhavya Gupta"
-              className="saas-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-            </a>
+          <div className="flex items-center gap-4">
             <a
               href={linkedinHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Bhavya Gupta on LinkedIn"
-              className="saas-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg"
+              className="inline-flex p-1.5 text-[var(--ink-secondary)] transition-[transform,color] duration-150 hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
             >
-              <LinkedInIcon className="h-4 w-4" />
+              <LinkedInIcon className="h-5 w-5" />
             </a>
             <a
               href={instagramHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Bhavya Gupta on Instagram"
-              className="saas-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg"
+              className="inline-flex p-1.5 text-[var(--ink-secondary)] transition-[transform,color] duration-150 hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
             >
-              <InstagramIcon className="h-4 w-4" />
+              <InstagramIcon className="h-5 w-5" />
             </a>
             <a
               href={githubHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Bhavya Gupta on GitHub"
-              className="saas-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg"
+              className="inline-flex p-1.5 text-[var(--ink-secondary)] transition-[transform,color] duration-150 hover:-translate-y-0.5 hover:text-[var(--accent-green)]"
             >
-              <GitHubIcon className="h-4 w-4" />
+              <GitHubIcon className="h-5 w-5" />
             </a>
           </div>
         </div>

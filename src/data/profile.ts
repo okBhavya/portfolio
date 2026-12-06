@@ -77,7 +77,7 @@ export const profileConfig: ProfileConfig = {
     degree: "B.E. in Computer Science",
     period: "Aug 2023 – May 2027",
     location: "Pilani, India",
-    coursework: "Relevant Coursework: Human-Computer Interaction",
+    coursework: "Relevant Coursework: Human-Computer Interaction, DBMS, Combinatorial Maths",
   },
   community: {
     organization: "National Service Scheme (NSS School)",

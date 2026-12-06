@@ -144,20 +144,21 @@ export const experiences: ExperienceItem[] = [
     organization: "Students' Union Technical Team (SUTT), BITS Pilani",
     shortOrg: "SUTT · SU App",
     role: "Product Lead, SU App",
-    period: "Jul 2025 – Sept 2026",
+    period: "Sept 2025 – Sept 2026",
     location: "Pilani, India",
     impactTag: "Product & Retention Leadership",
     accent: "emerald",
     summary:
-      "Owned product roadmap, retention, and lifecycle experiments for the campus super-app handling everyday student payments, food orders, and fest transactions.",
+      "Owned retention strategy, behavioral segmentation, and lifecycle experiments for the campus super-app handling everyday student payments, food orders, and fest transactions.",
     achievements: [
-      "Owned product and retention strategy for a campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
-      "Segmented 5,000+ users with RFM cohorts to spot low-balance friction and drop-offs in repeat usage.",
-      "Ran A/B experiments and targeted payment nudges informed by churn models to lift weekly repeat retention.",
+      "Owned retention strategy for the campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
+      "Segmented 5,000+ users via RFM cohorts, diagnosing 18% checkout drop-offs from low-balance friction.",
+      "Launched churn-triggered quick-pay nudges via A/B tests, lifting weekly repeat transactions by 11%.",
     ],
     metrics: [
       { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual spend" },
-      { value: 5000, suffix: "+", label: "Students cohorted" },
+      { value: 18, suffix: "%", label: "Checkout drop diagnosed" },
+      { value: 11, prefix: "+", suffix: "%", label: "Repeat txn lift" },
     ],
     tags: [
       "Product Leadership",

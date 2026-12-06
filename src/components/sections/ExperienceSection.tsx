@@ -261,9 +261,8 @@ export const ExperienceSection = React.memo(function ExperienceSection({
                   <article className="saas-card flex h-full w-full flex-col justify-between rounded-2xl bg-[var(--bg-paper)] p-5 sm:p-6">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--accent-blue)]">
-                          <FolderKanban className="h-3 w-3" aria-hidden="true" />
-                          <span>{proj.role}</span>
+                        <span className="font-mono-tech text-xs font-semibold text-[var(--accent-blue)]">
+                          {proj.role}
                         </span>
                         <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
                           {proj.timeline}

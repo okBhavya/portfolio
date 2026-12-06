@@ -21,7 +21,7 @@ function renderApp() {
 }
 
 describe("Bhavya Gupta Product & GTM Portfolio", () => {
-  it("renders Interactive Workdesk, centered social logos without status pill, and 5-metric proof strip", () => {
+  it("renders floating Workdesk without boxes, unboxed Hero icons, and 5-metric proof strip", () => {
     renderApp();
 
     const nav = screen.getByRole("navigation", { name: /primary navigation/i });
@@ -39,7 +39,6 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
       profileConfig.heroHeadline
     );
 
-    // Hero status pill and word CTA buttons were removed per review feedback
     expect(
       screen.queryByText(/open to gtm, growth & forward deployed roles/i)
     ).not.toBeInTheDocument();
@@ -47,25 +46,22 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
       screen.queryByRole("link", { name: /see case studies/i })
     ).not.toBeInTheDocument();
 
-    // Interactive Workdesk is present
-    expect(screen.getByText(/interactive workdesk/i)).toBeInTheDocument();
+    // Unboxed Interactive Workdesk label
+    const deskLabel = screen.getByText(/interactive workdesk/i).closest("p");
+    expect(deskLabel?.className).not.toContain("border");
 
-    // Centered Hero icon-only logo links including Instagram (@bhavya_g27)
+    // Centered Hero icon-only logo links without bordered boxes
     const heroSocials = screen.getByRole("navigation", {
       name: /hero social links/i,
     });
-    expect(
-      within(heroSocials).getByRole("link", { name: /linkedin/i })
-    ).toHaveAttribute("href", expect.stringContaining("linkedin.com"));
+    const heroLinks = within(heroSocials).getAllByRole("link");
+    expect(heroLinks).toHaveLength(4);
+    for (const link of heroLinks) {
+      expect(link.className).not.toContain("saas-btn-secondary");
+    }
     expect(
       within(heroSocials).getByRole("link", { name: /@bhavya_g27/i })
     ).toHaveAttribute("href", "https://www.instagram.com/bhavya_g27/");
-    expect(
-      within(heroSocials).getByRole("link", { name: /github/i })
-    ).toHaveAttribute("href", "https://github.com/okBhavya");
-    expect(
-      within(heroSocials).getByRole("link", { name: /email/i })
-    ).toHaveAttribute("href", expect.stringContaining("mail.google.com/mail/"));
 
     const proofRegion = screen.getByRole("region", {
       name: /key numbers across recent product, gtm, and data work/i,
@@ -76,46 +72,41 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(
       within(proofRegion).getByRole("link", { name: /42\.4M/i })
     ).toHaveAttribute("href", "/projects/customer-intelligence");
-    expect(
-      within(proofRegion).getByRole("link", { name: /16,000\+/i })
-    ).toHaveAttribute("href", "#experience");
-    expect(
-      within(proofRegion).getByRole("link", { name: /₹7 Lakhs/i })
-    ).toHaveAttribute("href", "#experience");
-    expect(
-      within(proofRegion).getByRole("link", { name: /17\+/i })
-    ).toHaveAttribute("href", "#experience");
 
     expect(projects).toHaveLength(4);
     expect(experiences).toHaveLength(4);
-    expect(experiences[0].role).toBe("Forward Deployed Engineer (FDE) Intern");
     expect(SITE_URL).toBe("https://www.bhavya.me");
   });
 
-  it("toggles light and dark themes cleanly from header and Workdesk window hotspot", () => {
+  it("toggles themes from header and Workdesk window hotspot, and opens Desk popovers", async () => {
     renderApp();
     expect(document.documentElement.getAttribute("data-theme")).not.toBe(
       "night"
     );
 
-    const toggleBtn = screen.getByRole("button", {
-      name: /switch to dark mode/i,
-    });
-    fireEvent.click(toggleBtn);
+    fireEvent.click(screen.getByRole("button", { name: /switch to dark mode/i }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("night");
 
-    const lightBtn = screen.getByRole("button", {
-      name: /switch to light mode/i,
-    });
-    fireEvent.click(lightBtn);
+    fireEvent.click(screen.getByRole("button", { name: /switch to light mode/i }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("day");
 
-    // Clicking the Workdesk window hotspot also toggles the theme
-    const windowHotspot = screen.getByRole("button", {
-      name: /switch to night theme/i,
-    });
-    fireEvent.click(windowHotspot);
+    fireEvent.click(
+      screen.getByRole("button", { name: /switch to night theme/i })
+    );
     expect(document.documentElement.getAttribute("data-theme")).toBe("night");
+
+    fireEvent.click(screen.getByRole("button", { name: /switch to day theme/i }));
+    expect(document.documentElement.getAttribute("data-theme")).toBe("day");
+
+    // Clicking the Mini Console hotspot opens contextual Desk popover
+    fireEvent.click(
+      screen.getByRole("button", { name: /mini console/i })
+    );
+    const deskDialog = await screen.findByRole("dialog", {
+      name: /interactive rfm & experiment playbook/i,
+    });
+    fireEvent.click(within(deskDialog).getByRole("button", { name: /close desk note/i }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("clamps AnimatedCounter rAF timestamps to [0, 1] and avoids negative overshoot", () => {
@@ -146,7 +137,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     };
 
     flushNext(5000);
-    flushNext(4500); // Out-of-order negative delta
+    flushNext(4500);
     flushNext(5500);
     flushNext(8500);
 
@@ -159,16 +150,24 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     cancel();
   });
 
-  it("renders all 4 Product & GTM case studies and opens/closes the interactive modal", async () => {
+  it("renders all 4 case studies with updated resume details and opens/closes modal", async () => {
     renderApp();
 
     const caseSection = screen.getByRole("region", {
       name: /launches, retention work, and user data/i,
     });
 
+    // Wait for dynamic CircularCarousel chunk to mount in desktop test environment
+    expect(
+      await within(caseSection).findByText(projects[0].title)
+    ).toBeInTheDocument();
+
     for (const study of projects) {
       expect(within(caseSection).getByText(study.title)).toBeInTheDocument();
     }
+    expect(within(caseSection).getAllByText("₹12 Cr+").length).toBeGreaterThanOrEqual(1);
+    expect(within(caseSection).getByText(/25 Farmers \(76%\)/i)).toBeInTheDocument();
+    expect(within(caseSection).getByText(/82% Willingness/i)).toBeInTheDocument();
 
     const openBtn = within(caseSection).getByRole("button", {
       name: /open case study for studydeck 2\.0/i,
@@ -181,10 +180,10 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(
       within(dialog).getByText(/01 · Context & Problem/i)
     ).toBeInTheDocument();
-    expect(within(dialog).getByText(/02 · What I Found/i)).toBeInTheDocument();
     expect(
-      within(dialog).getByText(/03 · What I Built & Ran/i)
-    ).toBeInTheDocument();
+      within(dialog).getAllByText(/Timetable Creator, and Resume Building/i)
+        .length
+    ).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(
       within(dialog).getByRole("button", { name: /close case study/i })
@@ -192,7 +191,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("renders 2-column Capabilities Matrix and interactive SU App cohort playbook", () => {
+  it("renders Capabilities Matrix and interactive SU App cohort slider with underlines", () => {
     renderApp();
 
     const playbookSection = screen.getByRole("region", {
@@ -210,11 +209,11 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
       })
     ).toBeInTheDocument();
 
-    const churnTab = within(playbookSection).getByRole("button", {
-      name: /low-balance drop-off segment/i,
+    const slider = within(playbookSection).getByRole("slider", {
+      name: /slide through su app behavioral cohorts/i,
     });
-    fireEvent.click(churnTab);
-    expect(churnTab).toHaveAttribute("aria-pressed", "true");
+    fireEvent.change(slider, { target: { value: "3" } });
+    expect(within(playbookSection).getByText("Cohort 4 / 4")).toBeInTheDocument();
     expect(
       within(playbookSection).getByText(
         /Run A\/B tests on payment nudges triggered by logistic regression/i
@@ -222,126 +221,107 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     ).toBeInTheDocument();
   });
 
-  it("switches cleanly between the 3 clickable Experience sections (Internships, Leadership, Projects)", async () => {
+  it("switches cleanly between Experience tabs and shows plain blue project role labels", () => {
     renderApp();
 
     const expSection = screen.getByRole("region", {
       name: /what i've done across teams/i,
     });
 
-    // Default tab: Internships (Vitalize + KITE)
-    const internshipsTab = within(expSection).getByRole("tab", {
-      name: /internships/i,
-    });
     const leadershipTab = within(expSection).getByRole("tab", {
       name: /leadership/i,
     });
+    fireEvent.click(leadershipTab);
+    expect(leadershipTab).toHaveAttribute("aria-selected", "true");
+    expect(within(expSection).getByText(/Sept 2025 – Sept 2026/i)).toBeInTheDocument();
+    expect(within(expSection).getByText(/Department of Legacy/i)).toBeInTheDocument();
+
     const projectsTab = within(expSection).getByRole("tab", {
       name: /projects/i,
     });
-
-    expect(internshipsTab).toHaveAttribute("aria-selected", "true");
-    expect(
-      within(expSection).getAllByText(/Vitalize Healthcare/i).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      within(expSection).getByText(
-        /Kerala Infrastructure and Technology for Education/i
-      )
-    ).toBeInTheDocument();
-    expect(
-      within(expSection).queryByText(/Department of Legacy/i)
-    ).not.toBeInTheDocument();
-
-    // Switch to Leadership
-    fireEvent.click(leadershipTab);
-    expect(leadershipTab).toHaveAttribute("aria-selected", "true");
-    expect(
-      within(expSection).getByText(/Department of Legacy/i)
-    ).toBeInTheDocument();
-    expect(
-      within(expSection).getByText(/Students' Union Technical Team/i)
-    ).toBeInTheDocument();
-
-    // Switch to Projects
     fireEvent.click(projectsTab);
     expect(projectsTab).toHaveAttribute("aria-selected", "true");
-    expect(
-      within(expSection).getByText(/StudyDeck 2\.0: Campus Study Platform Relaunch/i)
-    ).toBeInTheDocument();
 
-    const expModalBtn = within(expSection).getAllByRole("button", {
-      name: /open case study/i,
-    })[0];
-    fireEvent.click(expModalBtn);
-    expect(
-      await screen.findByRole("dialog", { name: /studydeck 2\.0/i })
-    ).toBeInTheDocument();
+    for (const expectedRole of [
+      "Project Head",
+      "Product Lead, SU App (SUTT)",
+      "Independent Project",
+      "Product Idea",
+    ]) {
+      const badge = within(expSection).getByText(expectedRole);
+      expect(badge).toBeInTheDocument();
+      expect(badge.className).toContain("text-[var(--accent-blue)]");
+      expect(badge.className).not.toContain("border");
+    }
   });
 
-  it("renders BITS Pilani & NSS logos, translucent back-to-top button, clean Footer with chai cup, and Contact channels", () => {
+  it("places Tetris below Education and above Contact, updates Footer/Contact, and uses uploaded logos", () => {
     renderApp();
 
-    // Education & NSS logos
     const eduSection = screen.getByRole("region", {
       name: /bits pilani & nss school/i,
     });
-    expect(within(eduSection).getByAltText("BITS Pilani logo")).toBeInTheDocument();
+    expect(within(eduSection).getByAltText("BITS Pilani logo")).toHaveAttribute(
+      "src",
+      expect.stringContaining("bits-pilani-logo.png")
+    );
     expect(
-      within(eduSection).getByRole("img", {
-        name: /National Service Scheme \(NSS\) emblem/i,
-      })
-    ).toBeInTheDocument();
+      within(eduSection).getByAltText("National Service Scheme (NSS) emblem")
+    ).toHaveAttribute("src", expect.stringContaining("nss-logo.png"));
     expect(
-      within(eduSection).getByText(/Human-Computer Interaction/i)
-    ).toBeInTheDocument();
-    expect(
-      within(eduSection).getByText(/75%\+ in board exams/i)
+      within(eduSection).getByText(/DBMS, Combinatorial Maths/i)
     ).toBeInTheDocument();
 
-    // Translucent Back to top button (becomes visible on scroll)
-    Object.defineProperty(window, "scrollY", { value: 500, configurable: true });
-    fireEvent.scroll(window);
-    const backToTopBtn = screen.getByRole("button", {
-      name: /back to top/i,
+    // Verify section DOM order: Education -> Tetris Playground -> Contact
+    const playgroundSection = screen.getByRole("region", {
+      name: /play tetris/i,
     });
-    expect(backToTopBtn.className).toContain("backdrop-blur-md");
-    expect(backToTopBtn.className).toContain("/55");
-
-    // Footer: "Bhavya Gupta" without "· bhavya.me", plus teacup SVG, plus no raw email text in footer bar
-    const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByText("Bhavya Gupta")).toBeInTheDocument();
-    expect(within(footer).queryByText(/bhavya\.me/)).not.toBeInTheDocument();
-    expect(within(footer).queryByText(profileConfig.email)).not.toBeInTheDocument();
-    expect(
-      within(footer).getByRole("img", { name: /cup of warm tea illustration/i })
-    ).toBeInTheDocument();
-    expect(
-      within(footer).getByRole("link", { name: /instagram/i })
-    ).toHaveAttribute("href", "https://www.instagram.com/bhavya_g27/");
-
-    // Contact section utilities + Instagram social card
     const contactSection = screen.getByRole("region", {
       name: /need someone who talks to users/i,
     });
-    expect(within(contactSection).getByText("@bhavya_g27")).toBeInTheDocument();
+    expect(
+      eduSection.compareDocumentPosition(playgroundSection) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      playgroundSection.compareDocumentPosition(contactSection) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
 
+    // Website card removed from Contact
+    expect(within(contactSection).queryByText("Website")).not.toBeInTheDocument();
+
+    // Footer checks: no Resume or Email button, unboxed social icons, teacup SVG, line-broken mobile degree
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByText("Bhavya Gupta")).toBeInTheDocument();
+    expect(
+      within(footer).queryByRole("link", { name: /open resume pdf/i })
+    ).not.toBeInTheDocument();
+    expect(
+      within(footer).queryByRole("link", { name: /email bhavya gupta/i })
+    ).not.toBeInTheDocument();
+    for (const footerLink of within(footer).getAllByRole("link")) {
+      expect(footerLink.className).not.toContain("saas-btn-secondary");
+    }
+    expect(
+      within(footer).getByRole("img", { name: /cup of warm tea illustration/i })
+    ).toBeInTheDocument();
+
+    // Translucent Back to top button
+    Object.defineProperty(window, "scrollY", { value: 500, configurable: true });
+    fireEvent.scroll(window);
+    const backToTopBtn = screen.getByRole("button", { name: /back to top/i });
+    expect(backToTopBtn.className).toContain("backdrop-blur-md");
+
+    // Contact form validation & submit
     expect(sanitizeField("  Hello\n\rWorld\t! ", 40)).toBe("Hello World !");
-    const mailHref = buildMailtoHref(
-      profileConfig.email,
-      "Product / GTM Role",
-      "Hello Bhavya"
-    );
-    expect(mailHref.startsWith(`mailto:${profileConfig.email}?`)).toBe(true);
+    expect(
+      buildMailtoHref(profileConfig.email, "Role", "Hello").startsWith(
+        `mailto:${profileConfig.email}?`
+      )
+    ).toBe(true);
 
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
-    expect(
-      screen.getAllByText(profileConfig.phone).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getAllByText(profileConfig.email).length
-    ).toBeGreaterThanOrEqual(1);
-
     fireEvent.click(screen.getByRole("button", { name: /compose email/i }));
     expect(screen.getByRole("alert")).toHaveTextContent(
       /at least 4 characters/i

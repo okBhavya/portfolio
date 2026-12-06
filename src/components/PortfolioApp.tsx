@@ -11,6 +11,7 @@ import { CaseStudiesSection } from "./projects/CaseStudiesSection";
 import { ExperienceSection } from "./sections/ExperienceSection";
 import { PlaybookSection } from "./sections/PlaybookSection";
 import { EducationCommunitySection } from "./sections/EducationCommunitySection";
+import { PlaygroundSection } from "./playground/PlaygroundSection";
 import { ContactSection } from "./sections/ContactSection";
 import { Footer } from "./Footer";
 
@@ -48,6 +49,7 @@ export function PortfolioApp() {
         <ExperienceSection onOpenProject={setSelectedProject} />
         <PlaybookSection onOpenProject={setSelectedProject} />
         <EducationCommunitySection />
+        <PlaygroundSection />
         <ContactSection />
       </main>
       <Footer />

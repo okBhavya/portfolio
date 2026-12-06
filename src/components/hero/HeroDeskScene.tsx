@@ -317,8 +317,8 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
     >
-      <div className="mb-2.5 flex items-center justify-center">
-        <p className="inline-flex cursor-default items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]">
+      <div className="mb-2 flex items-center justify-center">
+        <p className="inline-flex cursor-default items-center gap-2 px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]"
@@ -341,22 +341,19 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
         </p>
       </div>
 
-      {/* Framed Desk Container matching Day (#f7f3eb) / Night (#111722) edges cleanly */}
+      {/* Floating seamless stage container */}
       <div
-        className={`relative overflow-hidden rounded-2xl border border-[var(--border-ink)] p-1.5 shadow-[var(--shadow-card)] sm:p-2 ${
-          isNight ? "bg-[#111722]" : "bg-[#f7f3eb]"
-        }`}
+        ref={stageRef}
+        data-paused={scenePaused ? "true" : undefined}
+        onFocus={warmOtherTheme}
+        className="hero-stage relative mx-auto w-full select-none [-webkit-tap-highlight-color:transparent]"
+        style={{
+          transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0)`,
+          transition: prefersReduced ? "none" : "transform 180ms ease-out",
+        }}
       >
-        <div
-          ref={stageRef}
-          data-paused={scenePaused ? "true" : undefined}
-          onFocus={warmOtherTheme}
-          className="hero-stage relative mx-auto w-full select-none [-webkit-tap-highlight-color:transparent]"
-          style={{
-            transform: `translate3d(${tilt.x}px, ${tilt.y}px, 0)`,
-            transition: prefersReduced ? "none" : "transform 180ms ease-out",
-          }}
-        >
+        {/* Edge-feathered artwork & hotspot layer so the desk melts naturally into the page */}
+        <div className="hero-desk-feather relative h-full w-full">
           {/* Behind-window animated portal sky */}
           <svg
             viewBox={`0 0 ${dims.width} ${dims.height}`}

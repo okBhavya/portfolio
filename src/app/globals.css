@@ -257,6 +257,17 @@ html[data-theme="night"] .hero-owl-perched {
   contain: layout style paint;
 }
 
+.hero-desk-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-composite: intersect;
+}
+
 @keyframes windowCloudSlow {
   0% {
     transform: translate3d(-110px, 0, 0);
