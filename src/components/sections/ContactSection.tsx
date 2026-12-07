@@ -52,7 +52,7 @@ export const ContactSection = React.memo(function ContactSection() {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
-  const [topic, setTopic] = useState("Product / GTM Intern Role");
+  const [topic, setTopic] = useState("Product / GTM Role");
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -130,7 +130,7 @@ export const ContactSection = React.memo(function ContactSection() {
               Need someone who talks to users, checks the data, and ships fixes?
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              I graduate in May 2027 from BITS Pilani and I&apos;m looking for Product Intern, GTM Intern, Growth, or Forward Deployed roles.
+              I graduate in May 2027 from BITS Pilani and I&apos;m looking for Product, GTM, Growth, or Forward Deployed roles.
             </p>
           </div>
         </SectionReveal>
@@ -337,7 +337,7 @@ export const ContactSection = React.memo(function ContactSection() {
                       onChange={(e) => setTopic(e.target.value)}
                       className="mt-1.5 w-full rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--ink-primary)] transition-colors focus:border-[var(--accent-green)] focus:outline-none"
                     >
-                      <option>Product / GTM Intern Role</option>
+                      <option>Product / GTM Role</option>
                       <option>Growth Analytics / Forward Deployed Role</option>
                       <option>Product Strategy &amp; User Research</option>
                       <option>Just saying hello</option>

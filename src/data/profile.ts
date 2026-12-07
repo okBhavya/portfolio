@@ -183,7 +183,7 @@ export const profileConfig: ProfileConfig = {
       handle: "f20230494@pilani.bits-pilani.ac.in",
       href: "https://mail.google.com/mail/?view=cm&fs=1&to=f20230494@pilani.bits-pilani.ac.in",
       description:
-        "Best way to reach me about Product Intern, GTM Intern, Growth, or FDE roles.",
+        "Best way to reach me about Product, GTM, Growth, or FDE roles.",
     },
   ],
 };

@@ -46,7 +46,7 @@ export function PortfolioApp() {
         <HeroSection />
         <ValuePillarsSection />
         <CaseStudiesSection onOpenProject={setSelectedProject} />
-        <ExperienceSection onOpenProject={setSelectedProject} />
+        <ExperienceSection />
         <PlaybookSection onOpenProject={setSelectedProject} />
         <EducationCommunitySection />
         <PlaygroundSection />

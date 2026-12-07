@@ -248,38 +248,44 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     ).toBeInTheDocument();
   });
 
-  it("switches cleanly between Experience tabs and shows plain blue project role labels", () => {
+  it("renders 'What I've done' with Internships/Leadership tabs only, no impact badges, and unboxed KPI stats", () => {
     renderApp();
 
     const expSection = screen.getByRole("region", {
-      name: /what i've done across teams/i,
+      name: /^what i've done$/i,
     });
+
+    // Projects tab & impact tag pills removed
+    expect(
+      within(expSection).queryByRole("tab", { name: /projects/i })
+    ).not.toBeInTheDocument();
+    expect(
+      within(expSection).queryByText(/Client Scoping & Product Rollout/i)
+    ).not.toBeInTheDocument();
+
+    // Description sits before tablist
+    const subtitle = within(expSection).getByText(
+      /Switch between internships and campus leadership roles/i
+    );
+    const tablist = within(expSection).getByRole("tablist");
+    expect(
+      subtitle.compareDocumentPosition(tablist) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
 
     const leadershipTab = within(expSection).getByRole("tab", {
       name: /leadership/i,
     });
     fireEvent.click(leadershipTab);
     expect(leadershipTab).toHaveAttribute("aria-selected", "true");
-    expect(within(expSection).getByText(/Sept 2025 – Sept 2026/i)).toBeInTheDocument();
-    expect(within(expSection).getByText(/Department of Legacy/i)).toBeInTheDocument();
-
-    const projectsTab = within(expSection).getByRole("tab", {
-      name: /projects/i,
-    });
-    fireEvent.click(projectsTab);
-    expect(projectsTab).toHaveAttribute("aria-selected", "true");
-
-    for (const expectedRole of [
-      "Project Head",
-      "Product Lead, SU App (SUTT)",
-      "Independent Project",
-      "Product Idea",
-    ]) {
-      const badge = within(expSection).getByText(expectedRole);
-      expect(badge).toBeInTheDocument();
-      expect(badge.className).toContain("text-[var(--accent-blue)]");
-      expect(badge.className).not.toContain("border");
-    }
+    expect(
+      within(expSection).getByText(/Sept 2025 – Sept 2026/i)
+    ).toBeInTheDocument();
+    expect(
+      within(expSection).getByText(/Department of Legacy/i)
+    ).toBeInTheDocument();
+    expect(
+      within(expSection).queryByText(/Product & Retention Leadership/i)
+    ).not.toBeInTheDocument();
   });
 
   it("places Tetris below Education and above Contact, updates Footer/Contact, and uses uploaded logos", () => {
@@ -323,8 +329,16 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
 
-    // Website card removed from Contact
+    // Website card and word "Intern" removed from Contact copy
     expect(within(contactSection).queryByText("Website")).not.toBeInTheDocument();
+    expect(
+      within(contactSection).queryByText(/Product Intern/i)
+    ).not.toBeInTheDocument();
+    expect(
+      within(contactSection).getByText(
+        /Product, GTM, Growth, or Forward Deployed roles/i
+      )
+    ).toBeInTheDocument();
 
     // Footer checks: no Resume or Email button, unboxed social icons, teacup SVG, line-broken mobile degree
     const footer = screen.getByRole("contentinfo");
