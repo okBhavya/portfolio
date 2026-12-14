@@ -12,7 +12,10 @@ function observeReveal(el: Element, cb: RevealCallback): () => void {
     sharedObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (
+            entry.isIntersecting ||
+            entry.boundingClientRect.top < window.innerHeight
+          ) {
             const fn = revealCallbacks.get(entry.target);
             if (fn) {
               revealCallbacks.delete(entry.target);

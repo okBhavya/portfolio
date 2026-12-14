@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -65,14 +66,16 @@ export const PlaybookSection = React.memo(function PlaybookSection({
 
             return (
               <SectionReveal key={col.id} delay={idx * 0.04} className="flex">
-                <article
-                  style={{
-                    backgroundImage: "url('/images/paper-texture.jpg')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                  className="saas-card relative flex h-full w-full flex-col overflow-hidden rounded-2xl"
-                >
+                <article className="saas-card relative flex h-full w-full flex-col overflow-hidden rounded-2xl">
+                  <Image
+                    src="/images/paper-texture.webp"
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 92vw, 560px"
+                    className="pointer-events-none object-cover object-center"
+                  />
                   {/* Contrast-preserving paper veil for Light & Dark modes */}
                   <div
                     aria-hidden="true"

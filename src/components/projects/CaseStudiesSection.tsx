@@ -151,7 +151,7 @@ function CaseStudyCarouselCard({
               <Link
                 href={`/projects/${study.slug}`}
                 onClick={(e) => e.stopPropagation()}
-                aria-label={`Read standalone case study page for ${study.shortTitle}`}
+                aria-label={`Full Brief: ${study.shortTitle}`}
                 className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] px-2 py-1 font-mono-tech text-[10.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
               >
                 <FileSpreadsheet className="h-3 w-3" aria-hidden="true" />
@@ -164,7 +164,7 @@ function CaseStudyCarouselCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  aria-label={`${study.shortTitle} GitHub Repository`}
+                  aria-label={`Repo: ${study.shortTitle} on GitHub`}
                   className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-paper)] px-2 py-1 font-mono-tech text-[10.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
                 >
                   <GitBranch className="h-3 w-3" aria-hidden="true" />

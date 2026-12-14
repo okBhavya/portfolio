@@ -57,10 +57,13 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://www.bhavya.me";
 
+export const SITE_DESCRIPTION =
+  "BITS Pilani CS '27 targeting Product, GTM, Growth & Forward Deployed roles. Scoped 17+ hospital workflows, led ₹12 Cr+ app retention, analyzed 42.4M events.";
+
 export const profileConfig: ProfileConfig = {
   name: "Bhavya Gupta",
   firstName: "Bhavya",
-  roleTitle: "Product & GTM Internships | BITS Pilani CS '27",
+  roleTitle: "Product, GTM & Growth | BITS Pilani CS '27",
   heroHeadline:
     "I talk to users, find what's stuck, and ship product & GTM fixes.",
   heroSubheadline:

@@ -85,6 +85,11 @@ section[id] {
   scroll-margin-top: var(--nav-offset);
 }
 
+.cv-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
 body {
   background-color: var(--bg-paper);
   color: var(--ink-primary);

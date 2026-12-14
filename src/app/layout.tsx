@@ -2,21 +2,19 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { profileConfig, SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_DESCRIPTION, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TargetCursor } from "@/components/TargetCursor";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
   display: "swap",
   preload: false,
@@ -30,8 +28,7 @@ const caveat = Caveat({
   preload: false,
 });
 
-const sharedDescription =
-  "BITS Pilani CS '27 targeting Product & GTM Intern roles. Scoped 17+ hospital workflows, led retention on a ₹12 Cr+ campus app, and analyzed 42.4M user events.";
+const sharedDescription = SITE_DESCRIPTION;
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-desk-theme');if(t==='night'||t==='day'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
@@ -84,6 +81,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {

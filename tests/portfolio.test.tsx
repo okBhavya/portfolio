@@ -2,6 +2,10 @@ import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { PortfolioApp } from "@/components/PortfolioApp";
+import HomePage from "@/app/page";
+import ProjectCaseStudyPage from "@/app/projects/[slug]/page";
+import robots from "@/app/robots";
+import sitemap from "@/app/sitemap";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TargetCursor } from "@/components/TargetCursor";
 import { animateCount } from "@/components/AnimatedCounter";
@@ -9,7 +13,7 @@ import {
   buildMailtoHref,
   sanitizeField,
 } from "@/components/sections/ContactSection";
-import { profileConfig, SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_DESCRIPTION, SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 
@@ -231,7 +235,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
         name: /Data, AI & Technical Stack/i,
       })
     ).toBeInTheDocument();
-    expect(playbookSection.innerHTML).toContain("paper-texture.jpg");
+    expect(playbookSection.innerHTML).toContain("paper-texture.webp");
 
     expect(within(playbookSection).queryByRole("slider")).not.toBeInTheDocument();
 
@@ -412,5 +416,54 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     } finally {
       window.matchMedia = origMatchMedia;
     }
+  });
+
+  it("emits complete ProfilePage, Person, WebSite, ItemList, CreativeWork, and BreadcrumbList JSON-LD with clean metadata", async () => {
+    expect(SITE_DESCRIPTION).not.toMatch(/\bIntern\b/i);
+    expect(profileConfig.roleTitle).not.toMatch(/Intern/i);
+
+    const robotsConfig = robots();
+    expect(robotsConfig.sitemap).toBe("https://www.bhavya.me/sitemap.xml");
+    expect("host" in robotsConfig).toBe(false);
+
+    const sitemapEntries = sitemap();
+    expect(sitemapEntries).toHaveLength(1 + projects.length);
+
+    const { container: homeContainer } = render(
+      <ThemeProvider>
+        <HomePage />
+      </ThemeProvider>
+    );
+    const homeScript = homeContainer.querySelector(
+      'script[type="application/ld+json"]'
+    );
+    expect(homeScript?.textContent).toBeTruthy();
+    const homeGraph = JSON.parse(homeScript!.textContent!)["@graph"] as Array<
+      Record<string, unknown>
+    >;
+    const types = homeGraph.map((node) => node["@type"]);
+    expect(types).toEqual(
+      expect.arrayContaining(["ProfilePage", "Person", "WebSite", "ItemList"])
+    );
+    const personNode = homeGraph.find((n) => n["@type"] === "Person");
+    expect(personNode?.image).toBe("https://www.bhavya.me/opengraph-image");
+    expect(String(personNode?.jobTitle ?? "")).not.toMatch(/Intern/i);
+
+    const caseElement = await ProjectCaseStudyPage({
+      params: Promise.resolve({ slug: "customer-intelligence" }),
+    });
+    const { container: projectContainer } = render(
+      <ThemeProvider>{caseElement}</ThemeProvider>
+    );
+    const projectScript = projectContainer.querySelector(
+      'script[type="application/ld+json"]'
+    );
+    expect(projectScript?.textContent).toBeTruthy();
+    const projectGraph = JSON.parse(projectScript!.textContent!)[
+      "@graph"
+    ] as Array<Record<string, unknown>>;
+    expect(projectGraph.map((n) => n["@type"])).toEqual(
+      expect.arrayContaining(["CreativeWork", "BreadcrumbList"])
+    );
   });
 });

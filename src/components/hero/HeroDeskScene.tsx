@@ -241,9 +241,9 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
 
     if (win) {
       if (typeof win.requestIdleCallback === "function") {
-        idleId = win.requestIdleCallback(warmOtherTheme, { timeout: 1400 });
+        idleId = win.requestIdleCallback(warmOtherTheme, { timeout: 3600 });
       } else {
-        timerId = window.setTimeout(warmOtherTheme, 900);
+        timerId = window.setTimeout(warmOtherTheme, 3200);
       }
     }
 
@@ -496,7 +496,7 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
               priority={!isNight}
               loading="eager"
               fetchPriority={!isNight ? "high" : "low"}
-              decoding="sync"
+              decoding="async"
               sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
               draggable={false}
               alt={
@@ -520,7 +520,7 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
                 priority={isNight}
                 loading="eager"
                 fetchPriority={isNight ? "high" : "low"}
-                decoding="sync"
+                decoding="async"
                 sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 840px) 92vw, 780px"
                 draggable={false}
                 alt={

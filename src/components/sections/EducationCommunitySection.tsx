@@ -11,7 +11,7 @@ export const EducationCommunitySection = React.memo(
       <section
         id="education"
         aria-labelledby="education-heading"
-        className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] py-12 sm:py-16"
+        className="cv-deferred border-b border-[var(--border-soft)] bg-[var(--bg-surface)] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionReveal>

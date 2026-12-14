@@ -31,16 +31,15 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
 
   return (
     <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3">
-      <div className="relative overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff]">
+      <div className="relative h-[240px] w-full overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff] sm:h-[340px]">
         <Image
           src={activeMedia.src}
           alt={activeMedia.alt}
-          width={activeMedia.width ?? 1200}
-          height={activeMedia.height ?? 720}
+          fill
           loading="eager"
-          decoding="sync"
+          decoding="async"
           sizes="(max-width: 900px) 92vw, 820px"
-          className="mx-auto max-h-[340px] w-auto object-contain"
+          className="object-contain p-1"
         />
       </div>
       <p className="mt-2.5 px-1 text-xs font-medium text-[var(--ink-secondary)]">

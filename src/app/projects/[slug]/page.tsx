@@ -92,20 +92,60 @@ export default async function ProjectCaseStudyPage({
     { label: "Context", value: project.context },
   ];
 
+  const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+  const ogImageUrl = `/projects/${project.slug}/opengraph-image`;
+  const primaryImage = project.media[0]?.src
+    ? `${SITE_URL}${project.media[0].src}`
+    : `${SITE_URL}${ogImageUrl}`;
+
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    headline: project.title,
-    description: project.tagline,
-    url: `${SITE_URL}/projects/${project.slug}`,
-    ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
-    keywords: project.tags.join(", "),
-    author: {
-      "@type": "Person",
-      name: profileConfig.name,
-      url: SITE_URL,
-    },
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${pageUrl}#work`,
+        name: project.title,
+        headline: project.title,
+        description: project.tagline,
+        url: pageUrl,
+        mainEntityOfPage: pageUrl,
+        image: primaryImage,
+        dateModified: "2026-12-14T00:00:00Z",
+        ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+        keywords: project.tags.join(", "),
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: {
+          "@id": `${SITE_URL}/#person`,
+          "@type": "Person",
+          name: profileConfig.name,
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Case Studies",
+            item: `${SITE_URL}/#case-studies`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.shortTitle,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
   };
   const creativeWorkString = JSON.stringify(creativeWorkJsonLd).replace(
     /</g,

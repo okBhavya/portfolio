@@ -61,7 +61,7 @@ export const ExperienceSection = React.memo(function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] py-16 sm:py-22"
+      className="cv-deferred border-b border-[var(--border-soft)] bg-[var(--bg-surface)] py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
