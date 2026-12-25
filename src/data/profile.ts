@@ -73,7 +73,7 @@ export const profileConfig: ProfileConfig = {
   email: "f20230494@pilani.bits-pilani.ac.in",
   phone: "+91-9530382520",
   location: "Pilani, India",
-  resumeUrl: "/Bhavya_GTMResume.pdf",
+  resumeUrl: "/Bhavya_Resume.pdf",
   education: {
     institution: "Birla Institute of Technology and Science (BITS), Pilani",
     shortName: "BITS Pilani",

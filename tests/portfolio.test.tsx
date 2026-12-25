@@ -38,7 +38,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     const resumeNavLink = within(nav).getByRole("link", {
       name: /open bhavya gupta resume pdf/i,
     });
-    expect(resumeNavLink).toHaveAttribute("href", "/Bhavya_GTMResume.pdf");
+    expect(resumeNavLink).toHaveAttribute("href", "/Bhavya_Resume.pdf");
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       profileConfig.heroHeadline
