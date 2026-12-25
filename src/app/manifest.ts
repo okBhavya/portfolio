@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { profileConfig } from "@/data/profile";
+import { profileConfig, SITE_TITLE } from "@/data/profile";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${profileConfig.name} | Product & GTM Portfolio`,
+    name: SITE_TITLE,
     short_name: profileConfig.name,
     description: profileConfig.positioningStatement,
     start_url: "/",

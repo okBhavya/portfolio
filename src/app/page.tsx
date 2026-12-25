@@ -1,6 +1,5 @@
 import { PortfolioApp } from "@/components/PortfolioApp";
-import { experiences } from "@/data/experience";
-import { profileConfig, SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 export default function HomePage() {
@@ -15,10 +14,10 @@ export default function HomePage() {
         "@type": "ProfilePage",
         "@id": profilePageId,
         url: SITE_URL,
-        name: `${profileConfig.name} | Product & GTM Portfolio`,
-        description: profileConfig.positioningStatement,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
         dateCreated: "2026-01-01T00:00:00Z",
-        dateModified: "2026-12-14T00:00:00Z",
+        dateModified: "2026-12-25T00:00:00Z",
         mainEntity: { "@id": personId },
         isPartOf: { "@id": websiteId },
         inLanguage: "en-US",
@@ -31,7 +30,6 @@ export default function HomePage() {
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
         email: `mailto:${profileConfig.email}`,
-        // phone omitted from page & JSON-LD per user request
         jobTitle: profileConfig.roleTitle,
         description: profileConfig.positioningStatement,
         homeLocation: {
@@ -54,15 +52,11 @@ export default function HomePage() {
           "Customer Discovery",
           "Growth & Retention Analytics",
           "RFM Segmentation",
-          "A/B Testing & CUPED",
+          "A/B Testing",
           "SQL & DuckDB",
           "Python",
           "LLM & RAG Workflows",
         ],
-        memberOf: experiences.map((exp) => ({
-          "@type": "Organization",
-          name: exp.organization,
-        })),
         sameAs: profileConfig.socials
           .filter((s) => s.id !== "email")
           .map((s) => s.href),
@@ -71,15 +65,15 @@ export default function HomePage() {
       {
         "@type": "WebSite",
         "@id": websiteId,
-        name: `${profileConfig.name} | Product & GTM Portfolio`,
+        name: SITE_TITLE,
         url: SITE_URL,
-        description: profileConfig.positioningStatement,
+        description: SITE_DESCRIPTION,
         publisher: { "@id": personId },
         inLanguage: "en-US",
       },
       {
         "@type": "ItemList",
-        "@id": `${SITE_URL}/#case-studies`,
+        "@id": `${SITE_URL}/#work`,
         name: "Selected Product & GTM Case Studies",
         numberOfItems: projects.length,
         itemListElement: projects.map((project, index) => ({

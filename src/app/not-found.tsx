@@ -16,7 +16,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          This route doesn&apos;t exist on bhavya.me. Head back to the main GTM portfolio or inspect the case studies directly.
+          This route doesn&apos;t exist on bhavya.me. Head back to the portfolio or open the case studies directly.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
