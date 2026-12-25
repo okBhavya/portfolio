@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import type { CaseStudyItem } from "@/data/projects";
-import { CaseStudyVisual } from "./CaseStudyVisual";
 
 export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
   const [mediaSelection, setMediaSelection] = useState<{
@@ -20,13 +19,7 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
       : null;
 
   if (!activeMedia) {
-    return (
-      <div className="overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-beige)]">
-        <div className="h-44 w-full sm:h-48">
-          <CaseStudyVisual visualType={project.visualType} />
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (

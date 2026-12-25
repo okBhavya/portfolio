@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { profileConfig, SITE_DESCRIPTION, SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
@@ -33,7 +33,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-de
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileConfig.name} | Product & GTM Portfolio`,
+    default: SITE_TITLE,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: `${profileConfig.name} | bhavya.me`,
-    title: `${profileConfig.name} | Product & GTM Portfolio`,
+    title: SITE_TITLE,
     description: sharedDescription,
     images: [
       {
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profileConfig.name} | Product & GTM Portfolio`,
+    title: SITE_TITLE,
     description: sharedDescription,
     images: ["/opengraph-image"],
   },

@@ -1,26 +1,16 @@
+import { VERIFIED_METRICS } from "./siteContent";
+
 export interface SocialLink {
   id: "email" | "linkedin" | "github" | "instagram";
   label: string;
   handle: string;
   href: string;
-  description: string;
 }
 
-export interface ProofMetric {
+export interface ProofItem {
   id: string;
   value: string;
   label: string;
-  detail: string;
-  href: string;
-}
-
-export interface ValuePillar {
-  id: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  proofTags: string[];
-  accent: "emerald" | "slate" | "amber";
 }
 
 export interface ProfileConfig {
@@ -29,10 +19,9 @@ export interface ProfileConfig {
   roleTitle: string;
   heroHeadline: string;
   heroSubheadline: string;
+  availabilityLine: string;
   positioningStatement: string;
   email: string;
-  phone: string;
-  location: string;
   resumeUrl: string;
   education: {
     institution: string;
@@ -48,8 +37,7 @@ export interface ProfileConfig {
     period: string;
     impact: string;
   };
-  heroProofMetrics: ProofMetric[];
-  valuePillars: ValuePillar[];
+  proofRow: ProofItem[];
   socials: SocialLink[];
 }
 
@@ -57,102 +45,53 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://www.bhavya.me";
 
+export const SITE_TITLE =
+  "Bhavya Gupta — Product, APM, Growth, GTM & Founder's Office Intern";
+
 export const SITE_DESCRIPTION =
-  "BITS Pilani CS '27 targeting Product, GTM, Growth & Forward Deployed roles. Scoped 17+ hospital workflows, led ₹12 Cr+ app retention, analyzed 42.4M events.";
+  "Final-year BITS Pilani CS student looking for Product, APM, Growth, GTM, and Founder's Office internships. Product Lead for SU App (5,000+ students, ₹12 Cr+ yearly transactions).";
 
 export const profileConfig: ProfileConfig = {
   name: "Bhavya Gupta",
   firstName: "Bhavya",
-  roleTitle: "Product, GTM & Growth | BITS Pilani CS '27",
-  heroHeadline:
-    "I talk to users, find what's stuck, and ship product & GTM fixes.",
-  heroSubheadline:
-    "Final-year CSE student at BITS Pilani driven by creativity, innovation, and a strong bias for action, building bold ideas into real-world solutions.",
+  roleTitle: "Product, APM, Growth, GTM & Founder's Office Intern | BITS Pilani CS '27",
+  heroHeadline: "I find where users get stuck, then ship the fix.",
+  heroSubheadline: `Final-year Computer Science student at BITS Pilani. I was Product Lead for SU App, our campus payments app with ${VERIFIED_METRICS.suApp.students} students and ${VERIFIED_METRICS.suApp.annualTransactions} in yearly transactions.`,
+  availabilityLine:
+    "Looking for Product, APM, Growth, GTM and Founder's Office internships.",
   positioningStatement:
-    "BITS Pilani CS '27 working on product management, go-to-market launches, user discovery, and lifecycle analytics.",
+    "Final-year Computer Science student at BITS Pilani applying for Product, APM, Growth, GTM, and Founder's Office internships.",
   email: "f20230494@pilani.bits-pilani.ac.in",
-  phone: "+91-9530382520",
-  location: "Pilani, India",
   resumeUrl: "/Bhavya_GTMResume.pdf",
   education: {
     institution: "Birla Institute of Technology and Science (BITS), Pilani",
     shortName: "BITS Pilani",
     degree: "B.E. in Computer Science",
-    period: "Aug 2023 – May 2027",
+    period: "Aug 2023 – Jul 2027",
     location: "Pilani, India",
-    coursework: "Relevant Coursework: Human-Computer Interaction, DBMS, Combinatorial Maths",
+    coursework: "Human-Computer Interaction, DBMS, Sustainability Ventures",
   },
   community: {
     organization: "National Service Scheme (NSS School)",
     role: "Executive Committee Member",
-    period: "Sep 2023 – Jul 2025",
-    impact:
-      "Taught Class 12 Math to students from underprivileged backgrounds in Pilani, helping them score 75%+ in board exams.",
+    period: "Sept 2023 – Jul 2025",
+    impact: `Taught Class 12 Mathematics to underprivileged students; ${VERIFIED_METRICS.nss.studentsAbove75} scored 75%+ in board exams.`,
   },
-  heroProofMetrics: [
+  proofRow: [
     {
-      id: "su-app-txns",
-      value: "₹12 Cr+",
-      label: "Campus app spend owned",
-      detail: "Product & retention across 5,000+ students",
-      href: "#case-studies",
+      id: "su-repeat-lift",
+      value: VERIFIED_METRICS.suApp.repeatTxnLift,
+      label: "weekly repeat transactions, SU App A/B test",
     },
     {
-      id: "events-modeled",
-      value: "42.4M",
-      label: "User events queried",
-      detail: "RFM cohorts, churn models & CUPED tests",
-      href: "/projects/customer-intelligence",
+      id: "su-volume",
+      value: VERIFIED_METRICS.suApp.annualTransactions,
+      label: "yearly transactions on the app I was Product Lead for",
     },
     {
-      id: "schools-reached",
-      value: "16,000+",
-      label: "Public schools live",
-      detail: "AI search & QA dashboards rolled out at KITE",
-      href: "#experience",
-    },
-    {
-      id: "alumni-raised",
-      value: "₹7 Lakhs",
-      label: "Alumni sponsorships closed",
-      detail: "Led a 45-person outbound outreach team",
-      href: "#experience",
-    },
-    {
-      id: "hospital-workflows",
-      value: "17+",
-      label: "Hospital workflows fixed",
-      detail: "Client scoping & ML shipped to 9 dashboards",
-      href: "#experience",
-    },
-  ],
-  valuePillars: [
-    {
-      id: "discovery-relaunch",
-      eyebrow: "01 · Product & Positioning",
-      title: "User research, specs & relaunches",
-      description:
-        "Most stuck products don't need extra features; they need clearer product framing. I interview users directly, tighten onboarding flows, and relaunch around a clear daily job.",
-      proofTags: ["StudyDeck 2.0", "AgriGyan MVP", "Vitalize Scoping"],
-      accent: "emerald",
-    },
-    {
-      id: "lifecycle-experimentation",
-      eyebrow: "02 · Growth & Analytics",
-      title: "Cohorts, retention & A/B testing",
-      description:
-        "Once users activate, growth shifts to repeat habits. I pull raw transaction or event logs into SQL and Python, segment RFM cohorts, model churn risk, and size clean A/B or CUPED tests.",
-      proofTags: ["SU App (₹12 Cr+)", "42.4M Events", "CUPED Sizing"],
-      accent: "slate",
-    },
-    {
-      id: "partnerships-rollouts",
-      eyebrow: "03 · Field Rollouts",
-      title: "Stakeholder rollout & ownership",
-      description:
-        "Tools fail when engineering stops before real users adopt them. I sit with hospital teams at Vitalize, state QA leads across 16,000+ schools, and 45 students on alumni sponsorships until execution sticks.",
-      proofTags: ["KITE (16,000+ Schools)", "Dept. of Legacy (45)", "Vitalize FDE"],
-      accent: "amber",
+      id: "legacy-raised",
+      value: VERIFIED_METRICS.legacy.sponsorshipsRaised,
+      label: `raised in alumni sponsorships, leading a team of ${VERIFIED_METRICS.legacy.teamSize}`,
     },
   ],
   socials: [
@@ -161,32 +100,24 @@ export const profileConfig: ProfileConfig = {
       label: "LinkedIn",
       handle: "in/bhavya-gupta-5122861ba",
       href: "https://www.linkedin.com/in/bhavya-gupta-5122861ba/",
-      description:
-        "Full timeline, campus leadership work, and recent product & GTM projects.",
-    },
-    {
-      id: "instagram",
-      label: "Instagram",
-      handle: "@bhavya_g27",
-      href: "https://www.instagram.com/bhavya_g27/",
-      description:
-        "Campus life at BITS Pilani, badminton, and snapshots away from the screen.",
     },
     {
       id: "github",
       label: "GitHub",
       handle: "@okBhavya",
       href: "https://github.com/okBhavya",
-      description:
-        "Code behind the 42.4M-event DuckDB analytics repo, RAG pipelines, and experiments.",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      handle: "@bhavya_g27",
+      href: "https://www.instagram.com/bhavya_g27/",
     },
     {
       id: "email",
       label: "Email",
       handle: "f20230494@pilani.bits-pilani.ac.in",
       href: "mailto:f20230494@pilani.bits-pilani.ac.in",
-      description:
-        "Best way to reach me about Product, GTM, Growth, or FDE roles.",
     },
   ],
 };

@@ -1,26 +1,15 @@
-export type CaseStudyVisualType =
-  | "studydeck"
-  | "su-app"
-  | "customer-intel"
-  | "agrigyan";
-
-export interface CaseStudyMetric {
-  label: string;
-  value: string;
-  context?: string;
-}
+import { VERIFIED_METRICS } from "./siteContent";
 
 export interface CaseStudyMedia {
   src: string;
   alt: string;
   caption: string;
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
 }
 
-export interface ExecutionStep {
-  step: string;
-  title: string;
+export interface CaseStudyResultItem {
+  claim: string;
   detail: string;
 }
 
@@ -29,374 +18,189 @@ export interface CaseStudyItem {
   slug: string;
   title: string;
   shortTitle: string;
-  tagline: string;
   role: string;
   timeline: string;
-  context: string;
-  tags: string[];
-  featured: boolean;
+  label?: string;
+  cardProblem: string;
+  cardResult: string;
+  lead?: boolean;
   repoUrl?: string;
-  liveDemoUrl?: string;
-  visualType: CaseStudyVisualType;
-  contextProblem: string;
-  insightDiscovery: string;
-  gtmExecution: string;
-  outcomeSummary: string;
-  executionPipeline: ExecutionStep[];
-  metrics: CaseStudyMetric[];
+  cardImage?: CaseStudyMedia;
+  summary: string;
+  myRole?: string;
+  problem: string;
+  whatILearned: string;
+  optionsAndDecision?: string;
   media: CaseStudyMedia[];
-  highlights: string[];
-  methodologyNotes: string;
-  nextSteps: string;
+  results: CaseStudyResultItem[];
+  nextStep?: string;
+  hasCohortExplorer?: boolean;
+  datasetNotice?: string;
 }
 
 export type ProjectItem = CaseStudyItem;
 
 export const projects: CaseStudyItem[] = [
   {
-    id: "studydeck-relaunch",
-    slug: "studydeck-relaunch",
-    title: "StudyDeck 2.0: Campus Study Platform Relaunch",
-    shortTitle: "StudyDeck 2.0",
-    tagline:
-      "The first launch stalled. I talked to students to see why, repackaged it for PYQs, lectures, Timetable Creator, and Resume Building, and ran a focused relaunch.",
-    role: "Project Head",
-    timeline: "BITS Pilani Campus Launch",
-    context: "Campus Study Platform · Repositioning & Distribution",
-    tags: ["Product & GTM", "Positioning", "User Research", "Onboarding"],
-    featured: true,
-    visualType: "studydeck",
-    contextProblem:
-      "StudyDeck 2.0 launched on campus with strong course content behind it, but organic adoption stayed flat as students defaulted back to scattered Google Drive links.",
-    insightDiscovery:
-      "I ran qualitative interviews and sat with students prepping for tests. They weren't rejecting the product over bugs; the pitch never made clear why switching from existing shared folders saved them time right before an exam.",
-    gtmExecution:
-      "Repositioned StudyDeck 2.0 from a generic file dump into a go-to student app combining PYQs, video lectures, Timetable Creator, and Resume Building. Then ran a campus relaunch timed around exam weeks with tighter messaging and simpler onboarding.",
-    outcomeSummary:
-      "Gave students one obvious reason to switch during exam weeks instead of pitching a vague feature list.",
-    executionPipeline: [
-      {
-        step: "01",
-        title: "Stalled Launch Audit",
-        detail:
-          "Interviewed students to see why first-time visitors bounced instead of browsing course folders.",
-      },
-      {
-        step: "02",
-        title: "Coursework + Tools Pitch",
-        detail:
-          "Repackaged the value prop around PYQs, video lectures, Timetable Creator, and Resume Building in one workspace.",
-      },
-      {
-        step: "03",
-        title: "Simpler Onboarding",
-        detail:
-          "Trimmed steps between landing on the homepage and opening relevant course material.",
-      },
-      {
-        step: "04",
-        title: "Campus Relaunch",
-        detail:
-          "Timed channel messaging across campus cohorts right ahead of quizzes and comprehensives.",
-      },
-    ],
-    metrics: [
-      {
-        label: "Repositioning",
-        value: "Unified Prep Hub",
-        context: "PYQs, video lectures, and notes grouped by exam need",
-      },
-      {
-        label: "Research",
-        value: "Student Audits",
-        context: "Qualitative interviews uncovering why v2 stalled",
-      },
-      {
-        label: "Distribution",
-        value: "Multi-Channel Push",
-        context: "Messaging tuned to campus quiz cycles",
-      },
-      {
-        label: "Activation",
-        value: "Cleaner First Run",
-        context: "Cut steps to reach relevant course docs",
-      },
-    ],
-    media: [],
-    highlights: [
-      "Talked to stalled users before touching any code to fix the actual positioning miss.",
-      "Anchored the pitch on immediate exam prep instead of listing generic site features.",
-      "Matched channel timing and onboarding flow to real semester test deadlines.",
-    ],
-    methodologyNotes:
-      "Qualitative student interviews, stalled-launch walkthroughs, and onboarding message testing.",
-    nextSteps:
-      "Measure repeat activation by semester cohort during incoming freshmen onboarding and mid-sems.",
-  },
-  {
     id: "su-app-retention",
     slug: "su-app-retention",
-    title: "SU App (SUTT, BITS Pilani): Campus Retention Strategy",
-    shortTitle: "SU App Retention",
-    tagline:
-      "Segmented 5,000+ students across ₹12 Cr+ in annual transactions, diagnosing 18% checkout drop-offs and lifting weekly repeat buys by 11%.",
+    title: "SU App: Fixing Low-Balance Drop-Offs",
+    shortTitle: "SU App",
     role: "Product Lead, SU App (SUTT)",
     timeline: "Sept 2025 – Sept 2026",
-    context: "Campus Payments App · 5,000+ Students",
-    tags: ["Retention", "RFM Cohorts", "A/B Testing", "Product Lead"],
-    featured: true,
-    visualType: "su-app",
-    contextProblem:
-      "SU App processed INR 12 Cr+ a year across 5,000+ students, yet weekly repeat usage dropped quietly after initial signups and fest spikes.",
-    insightDiscovery:
-      "I pulled raw transaction logs and grouped all 5,000+ students into RFM cohorts, diagnosing 18% checkout drop-offs caused by wallets dipping near zero during small food runs.",
-    gtmExecution:
-      "Launched churn-triggered quick-pay nudges tested via A/B splits against baseline messaging, lifting weekly repeat transactions by 11%.",
-    outcomeSummary:
-      "Cut low-balance checkout friction by routing raw RFM cohorts into targeted quick-pay prompts (+11% repeat transaction lift).",
-    executionPipeline: [
-      {
-        step: "01",
-        title: "₹12 Cr+ Log Review",
-        detail:
-          "Mapped campus spend patterns, vendor concentration, and post-fest quiet weeks.",
-      },
-      {
-        step: "02",
-        title: "RFM Cohorts (5,000+)",
-        detail:
-          "Split students into Regulars, Vendor-Loyals, Fest Burst Users, and Low-Balance Drop-Offs.",
-      },
-      {
-        step: "03",
-        title: "Churn Risk Scoring",
-        detail:
-          "Trained logistic regression and GBDT baselines to catch wallets running dry.",
-      },
-      {
-        step: "04",
-        title: "A/B Payment Nudges",
-        detail:
-          "Tested timely recharge nudges aimed at lifting weekly repeat purchases.",
-      },
-    ],
-    metrics: [
-      {
-        label: "Annual Volume",
-        value: "₹12 Cr+",
-        context: "Campus dining, outlet & fest payments",
-      },
-      {
-        label: "Cohort Size",
-        value: "5,000+ Students",
-        context: "Segmented by RFM & vendor affinity",
-      },
-      {
-        label: "Core Bottleneck",
-        value: "18% Drop-off",
-        context: "Diagnosed checkout drop-offs from low-balance friction",
-      },
-      {
-        label: "A/B Outcome",
-        value: "+11% Repeat Txns",
-        context: "Weekly repeat transaction lift from quick-pay nudges",
-      },
-    ],
+    lead: true,
+    cardProblem:
+      "Weekly repeat usage dipped after signups and fest spikes on our campus payments app.",
+    cardResult: `Traced ${VERIFIED_METRICS.suApp.checkoutDropOff} checkout drop-off to low wallet balances; quick-pay nudges lifted weekly repeat transactions by ${VERIFIED_METRICS.suApp.repeatTxnLift} in live A/B tests.`,
+    summary: `SU App handles everyday dining, outlet, and fest payments for ${VERIFIED_METRICS.suApp.students} BITS Pilani students (${VERIFIED_METRICS.suApp.annualTransactions} annually), but repeat usage dropped after initial signups and fest bursts. I grouped transaction logs into RFM cohorts, traced ${VERIFIED_METRICS.suApp.checkoutDropOff} checkout drop-offs to low wallet balances, and shipped churn-triggered quick-pay nudges. Live A/B tests lifted weekly repeat transactions by ${VERIFIED_METRICS.suApp.repeatTxnLift}.`,
+    myRole:
+      "I owned retention strategy, funnel and RFM cohort analysis, churn risk modeling, and A/B nudge test design for SU App as Product Lead.",
+    problem: `Students used SU App heavily during onboarding and BOSM fest spikes, then quietly stopped opening it in normal weeks. With ${VERIFIED_METRICS.suApp.annualTransactions} in yearly volume across ${VERIFIED_METRICS.suApp.students} students, even a small drop in weekly repeat usage meant meaningful lost convenience at campus outlets.`,
+    whatILearned: `I pulled transaction logs and grouped ${VERIFIED_METRICS.suApp.students} students into four behavioral RFM cohorts. Funnel review traced ${VERIFIED_METRICS.suApp.checkoutDropOff} checkout drop-off specifically to low wallet balances after small food purchases — daily regulars didn't need more reminders, while low-balance wallets drifted out of habit.`,
     media: [],
-    highlights: [
-      "Analyzed ₹12 Cr+ of real campus wallet logs before picking an intervention.",
-      "Left habitual daily buyers alone and focused payment nudges on low-balance wallets.",
-      "Paired churn risk scores directly with clean A/B test groups.",
+    results: [
+      {
+        claim: `${VERIFIED_METRICS.suApp.repeatTxnLift} weekly repeat transactions`,
+        detail: "Observed in live A/B tests comparing churn-triggered quick-pay nudges against baseline messaging.",
+      },
+      {
+        claim: `${VERIFIED_METRICS.suApp.checkoutDropOff} checkout drop-off isolated`,
+        detail: "Attributed to low wallet balances after analyzing funnel and RFM cohorts across campus transactions.",
+      },
+      {
+        claim: `${VERIFIED_METRICS.suApp.annualTransactions} annual transaction volume`,
+        detail: `Platform scale across ${VERIFIED_METRICS.suApp.students} students where the retention strategy ran.`,
+      },
     ],
-    methodologyNotes:
-      "K-Means RFM clustering plus logistic regression and gradient-boosting churn models behind A/B nudge variants.",
-    nextSteps:
-      "Expand automated cross-vendor discovery prompts to convert BOSM fest top-ups into weekly buyers.",
+    nextStep:
+      "Convert BOSM fest top-ups into regular weekday buyers using post-event prompts tuned by repeat likelihood.",
+    hasCohortExplorer: true,
+  },
+  {
+    id: "studydeck-relaunch",
+    slug: "studydeck-relaunch",
+    title: "StudyDeck 2.0: Campus Platform Relaunch",
+    shortTitle: "StudyDeck 2.0",
+    role: "Project Head",
+    timeline: "BITS Pilani Campus Relaunch",
+    cardProblem:
+      "The first version had low organic adoption because students defaulted to scattered Drive links.",
+    cardResult: `Interviewed ${VERIFIED_METRICS.studydeck.studentsInterviewed} students, fixed onboarding, and relaunched — active users grew ${VERIFIED_METRICS.studydeck.activeUsersMultiple} (${VERIFIED_METRICS.studydeck.activeUsersBefore} to ${VERIFIED_METRICS.studydeck.activeUsersAfter}).`,
+    summary: `StudyDeck's first launch stalled despite useful course material. I interviewed ${VERIFIED_METRICS.studydeck.studentsInterviewed} students, found poor onboarding and unclear positioning were keeping them on shared Drive folders, and relaunched around PYQs, lectures, Timetable Creator, and Resume Building. Active users grew ${VERIFIED_METRICS.studydeck.activeUsersMultiple}, from ${VERIFIED_METRICS.studydeck.activeUsersBefore} to ${VERIFIED_METRICS.studydeck.activeUsersAfter}.`,
+    myRole:
+      "I led the campus relaunch as Project Head: running student interviews, repositioning the core exam-prep pitch, simplifying first-run onboarding, and timing outreach around semester exams.",
+    problem:
+      "The first version of StudyDeck launched with course files on campus, but organic adoption stayed low because students stuck to existing Google Drive folders they already knew.",
+    whatILearned: `I interviewed ${VERIFIED_METRICS.studydeck.studentsInterviewed} students preparing for exams. They were not rejecting the product for missing features; poor onboarding and a vague pitch made it unclear why switching right before a test saved time.`,
+    media: [],
+    results: [
+      {
+        claim: `${VERIFIED_METRICS.studydeck.activeUsersMultiple} active user growth`,
+        detail: `Grew from ${VERIFIED_METRICS.studydeck.activeUsersBefore} to ${VERIFIED_METRICS.studydeck.activeUsersAfter} active users following the campus relaunch.`,
+      },
+      {
+        claim: `${VERIFIED_METRICS.studydeck.studentsInterviewed} student interviews`,
+        detail: "Qualitative interviews that surfaced onboarding friction before rewriting messaging.",
+      },
+    ],
+    nextStep:
+      "Track repeat activation across incoming cohorts during freshman onboarding and mid-semester exams.",
+  },
+  {
+    id: "agrigyan-mvp",
+    slug: "agrigyan-mvp",
+    title: "AgriGyan: Hyper-Local Crop Advisory MVP",
+    shortTitle: "AgriGyan",
+    role: "SusMafia Cohort Project",
+    timeline: "Mar 2025",
+    cardProblem:
+      "Smallholder farmers dealt with input guesswork and crop-insurance exclusion.",
+    cardResult: `Interviewed ${VERIFIED_METRICS.agrigyan.farmersInterviewed} farmers; ${VERIFIED_METRICS.agrigyan.pilotWillingnessShare} of ${VERIFIED_METRICS.agrigyan.mvpFarmersTested} farmers tested expressed willingness to pilot the MVP.`,
+    summary: `Smallholder farmers struggled with mismatched seeds and fertilizers and limited access to crop insurance. Over ${VERIFIED_METRICS.agrigyan.interviewDays} days I interviewed ${VERIFIED_METRICS.agrigyan.farmersInterviewed} farmers, built an MVP offering season and land-type climate, seed, and fertilizer advisories, and tested it with ${VERIFIED_METRICS.agrigyan.mvpFarmersTested} farmers. ${VERIFIED_METRICS.agrigyan.pilotWillingnessShare} expressed stated willingness to pilot (not live paid demand).`,
+    problem:
+      "Generic weather alerts did not help smallholder farmers pick the right seeds or fertilizer for their specific land, and applying for crop insurance stayed hard to navigate.",
+    whatILearned: `In ${VERIFIED_METRICS.agrigyan.interviewDays}-day field interviews with ${VERIFIED_METRICS.agrigyan.farmersInterviewed} smallholder farmers, ${VERIFIED_METRICS.agrigyan.inputGuessworkShare} cited input guesswork and crop-insurance exclusion as the real blockers — rather than a lack of general weather updates.`,
+    media: [],
+    results: [
+      {
+        claim: `${VERIFIED_METRICS.agrigyan.pilotWillingnessShare} stated willingness to pilot`,
+        detail: `Reported by ${VERIFIED_METRICS.agrigyan.mvpFarmersTested} farmers shown the MVP prototype. This is stated interest, not verified adoption or revenue.`,
+      },
+      {
+        claim: `${VERIFIED_METRICS.agrigyan.inputGuessworkShare} cited input & insurance gaps`,
+        detail: `Across ${VERIFIED_METRICS.agrigyan.farmersInterviewed} smallholder farmers interviewed over ${VERIFIED_METRICS.agrigyan.interviewDays} days.`,
+      },
+    ],
+    nextStep:
+      "Test simple vernacular SMS or WhatsApp check-ins with local farmer collectives and agri-insurance partners.",
   },
   {
     id: "customer-intelligence",
     slug: "customer-intelligence",
-    title: "Customer Intelligence & Retention Analytics Engine",
+    title: "Customer Intelligence & Retention Analytics",
     shortTitle: "Customer Intelligence",
-    tagline:
-      "Queried 42.4M eCommerce events across 3.02M users in DuckDB and Python to build RFM tiers, churn propensity models, and CUPED A/B tests.",
     role: "Independent Project",
-    timeline: "Lifecycle Analytics Project",
-    context: "REES46 42.4M-Event Logs · DuckDB + CUPED",
-    tags: ["SQL", "DuckDB", "Python", "CUPED", "Product Analytics"],
-    featured: true,
+    timeline: "Public Dataset · REES46",
+    label: "Independent project on a public e-commerce dataset (REES46)",
+    datasetNotice: `Built on REES46, a public e-commerce clickstream dataset (${VERIFIED_METRICS.customerIntel.events} events across ${VERIFIED_METRICS.customerIntel.users} users). The +${VERIFIED_METRICS.customerIntel.simulatedNetLift} figure is an offline policy simulation, not real revenue.`,
+    cardProblem:
+      "Sending promotions to every visitor wastes spend when over 80% browse and buy nothing.",
+    cardResult: `Built RFM segments, ${VERIFIED_METRICS.customerIntel.aucLightGbm} AUC churn model, CUPED (${VERIFIED_METRICS.customerIntel.cupedVarianceReduction} variance cut), and +${VERIFIED_METRICS.customerIntel.simulatedNetLift} offline simulation.`,
+    cardImage: {
+      src: "/projects/customer-seg/segment_outcomes.png",
+      alt: "Out-of-time behavioral customer segment outcomes across 7 K-Means clusters on REES46",
+      caption:
+        "Seven customer segments verified out of time on the public REES46 dataset.",
+      width: 1784,
+      height: 1482,
+    },
     repoUrl: "https://github.com/okBhavya/Customer-Segmentation",
-    visualType: "customer-intel",
-    contextProblem:
-      "Storefronts waste campaign budget when promotions go out to everyone. Over 80% of site visitors browse and leave at $0, yet standard RFM quartiles rarely tell who is actually worth messaging.",
-    insightDiscovery:
-      "Loaded 42.4M eCommerce events across 3.02M users into DuckDB with strict 10-day lookback and 7-day forward windows, pinpointing 2.2% view-to-cart conversion as the core funnel bottleneck.",
-    gtmExecution:
-      "Built 7 K-Means customer segments, calibrated LightGBM churn propensity models (0.682 vs 0.519 AUC), added an expected-value gate suppressing unprofitable touches (+$310,266 simulated net lift), ranked 239 category banners with LambdaRank (+2.58% NDCG@10), and added CUPED variance reduction (-17.1% variance) for faster A/B reads.",
-    outcomeSummary:
-      "Put funnel audits, propensity scoring, campaign cost gating, and CUPED sizing in one pipeline so teams test retention ideas faster without burning budget.",
-    executionPipeline: [
-      {
-        step: "01",
-        title: "DuckDB Funnel Audit",
-        detail:
-          "Processed 42.4M events (3.02M users) using clean 10-day lookback / 7-day forward splits.",
-      },
-      {
-        step: "02",
-        title: "RFM & Churn Models",
-        detail:
-          "Built 7 buyer cohorts and pushed churn/purchase ROC-AUC from 0.519 to 0.682.",
-      },
-      {
-        step: "03",
-        title: "Campaign Cost Gate",
-        detail:
-          "Withheld negative-margin promo touches in an offline policy simulation (+$310K EV).",
-      },
-      {
-        step: "04",
-        title: "CUPED A/B Sizing",
-        detail:
-          "Cut required experiment variance by 17.11% using pre-period buyer spend.",
-      },
-    ],
-    metrics: [
-      {
-        label: "Events / Users",
-        value: "42.4M / 3.02M",
-        context: "165,647 items across 239 category banners",
-      },
-      {
-        label: "Churn ROC-AUC",
-        value: "0.682 vs 0.519",
-        context: "Calibrated LightGBM over RFM baseline",
-      },
-      {
-        label: "CUPED Variance",
-        value: "-17.1% Variance",
-        context: "1.21x effective sample size in A/B sizing",
-      },
-      {
-        label: "Simulated NBA Lift",
-        value: "+$310,266 EV",
-        context: "Offline policy EV by dropping bad touches",
-      },
-    ],
+    summary: `This independent project uses the public REES46 e-commerce dataset (${VERIFIED_METRICS.customerIntel.events} events, ${VERIFIED_METRICS.customerIntel.users} users) to show how storefronts can stop blasting promotions to non-buyers. I built DuckDB out-of-time pipelines, ${VERIFIED_METRICS.customerIntel.segmentsCount} behavioral RFM segments, a calibrated LightGBM churn model, a LambdaRank banner ranker, and CUPED variance sizing. An offline policy simulation suppressing unprofitable touches estimated +${VERIFIED_METRICS.customerIntel.simulatedNetLift} net lift (not live revenue).`,
+    problem:
+      "When storefronts message every shopper identically, budget gets wasted on low-intent browsers. In the public REES46 logs, over 80% of visitors browse without purchasing.",
+    whatILearned: `Loading ${VERIFIED_METRICS.customerIntel.events} events (${VERIFIED_METRICS.customerIntel.users} users) into DuckDB with strict 10-day lookback and 7-day forward windows prevented future label leakage. View-to-cart conversion was ${VERIFIED_METRICS.customerIntel.viewToCart}, and the top buyer tier drove ${VERIFIED_METRICS.customerIntel.topTierTestRevenueShare} of test-period revenue.`,
     media: [
       {
         src: "/projects/customer-seg/segment_outcomes.png",
         alt: "Behavioral customer segment outcomes across 7 K-Means clusters",
-        caption:
-          "Seven customer segments verified out of time (top buyer tier drives 47.4% of test revenue).",
+        caption: `Seven segments verified out of time (top buyer tier drives ${VERIFIED_METRICS.customerIntel.topTierTestRevenueShare} of test revenue).`,
         width: 1784,
         height: 1482,
       },
       {
         src: "/projects/customer-seg/nba_policy_simulation.png",
-        alt: "Next-Best-Action expected value policy simulation chart",
-        caption:
-          "Policy curve suppressing promo messages whenever marginal cost exceeds expected return.",
+        alt: "Next-Best-Action expected value offline policy simulation chart",
+        caption: `Offline simulation suppressing promo touches when contact cost exceeds expected return (+${VERIFIED_METRICS.customerIntel.simulatedNetLift} simulated EV, not real revenue).`,
         width: 1350,
         height: 750,
       },
       {
         src: "/projects/customer-seg/power_curve.png",
         alt: "Statistical power and MDE curve with CUPED variance reduction",
-        caption:
-          "CUPED pre-period adjustment reduces required sample variance by 17.11%.",
+        caption: `CUPED pre-period adjustment reduced required metric variance by ${VERIFIED_METRICS.customerIntel.cupedVarianceReduction}.`,
         width: 1050,
         height: 750,
       },
     ],
-    highlights: [
-      "Backed by 37 pytest checks validating SQL-vs-pandas parity and shuffled-label leakage safety.",
-      "Separates observational SNIPS banner estimates and offline EV simulation from live A/B claims.",
-      "Directly compares campaign contact cost against expected cohort payoff.",
-    ],
-    methodologyNotes:
-      "DuckDB SQL windowing, zero-inflated RFM binning, isotonic LightGBM calibration, SNIPS offline evaluation, and CUPED A/B sizing.",
-    nextSteps:
-      "Wire CRM triggers to the expected-value contact gate for a live randomized holdout test.",
-  },
-  {
-    id: "agrigyan-mvp",
-    slug: "agrigyan-mvp",
-    title: "AgriGyan: Hyper-Local Crop Advisory MVP",
-    shortTitle: "AgriGyan MVP",
-    tagline:
-      "Interviewed 25 smallholder farmers over 3 days (76% cited input guesswork and insurance exclusion), then validated an advisory MVP with 82% pilot willingness.",
-    role: "Product Idea",
-    timeline: "Mar 2025 · SusMafia Cohort",
-    context: "SusMafia Climate Tech Entrepreneur Cohort",
-    tags: ["Customer Discovery", "Value Proposition", "0-to-1 MVP"],
-    featured: true,
-    visualType: "agrigyan",
-    contextProblem:
-      "Smallholder farmers deal with unpredictable seasonal yields, mismatched seeds and fertilizer for their plots, and heavy friction when applying for crop insurance.",
-    insightDiscovery:
-      "Over 3 days I interviewed 25 smallholder farmers on the ground; 76% pointed to input guesswork and crop-insurance exclusion rather than a lack of generic weather alerts.",
-    gtmExecution:
-      "Designed the AgriGyan MVP to deliver climate, seed, and fertilizer guidance by season and land type, then validated the prototype with 17 farmers and cohort mentors, reaching 82% stated willingness for pilot adoption.",
-    outcomeSummary:
-      "Went from 25 field interviews to a validated 0-to-1 product scope with 82% stated pilot adoption interest across 17 farmers and cohort mentors.",
-    executionPipeline: [
+    results: [
       {
-        step: "01",
-        title: "3-Day Farm Surveys",
-        detail:
-          "Interviewed smallholder farmers on the ground about crop risks, inputs, and insurance barriers.",
+        claim: `${VERIFIED_METRICS.customerIntel.aucLightGbm} vs ${VERIFIED_METRICS.customerIntel.aucBaseline} ROC-AUC`,
+        detail: "Calibrated LightGBM propensity model over the RFM baseline on out-of-time splits.",
       },
       {
-        step: "02",
-        title: "Gap Mapping",
-        detail:
-          "Pinpointed mismatches between standard recommendations and local soil or land conditions.",
+        claim: `-${VERIFIED_METRICS.customerIntel.cupedVarianceReduction} A/B variance (CUPED)`,
+        detail: "Pre-period spend adjustment (1.21x effective sample size). Note: CUPED was used on this public dataset project, not SU App.",
       },
       {
-        step: "03",
-        title: "Advisory MVP",
-        detail:
-          "Scoped season and land-type recommendations across seeds, fertilizer, and weather.",
+        claim: `+${VERIFIED_METRICS.customerIntel.simulatedNetLift} offline policy simulation`,
+        detail: "Simulated expected-value lift from suppressing negative-margin promo touches. Not live revenue.",
       },
       {
-        step: "04",
-        title: "Insurance Wedge",
-        detail:
-          "Framed the product around reducing seasonal risk and improving crop insurance access.",
+        claim: `${VERIFIED_METRICS.customerIntel.ndcgLift} NDCG@10 banner ranking`,
+        detail: `LambdaRank evaluated across ${VERIFIED_METRICS.customerIntel.bannersRanked} category banners; backed by ${VERIFIED_METRICS.customerIntel.pytestChecks} pytest checks.`,
       },
     ],
-    metrics: [
-      {
-        label: "Field Discovery",
-        value: "25 Farmers (76%)",
-        context: "3-day field interviews citing guesswork & insurance gaps",
-      },
-      {
-        label: "Pilot Validation",
-        value: "82% Willingness",
-        context: "Validated prototype with 17 farmers & cohort mentors",
-      },
-      {
-        label: "Product Scope",
-        value: "0-to-1 MVP",
-        context: "Season & land-type climate, seed and fertilizer guidance",
-      },
-      {
-        label: "Program",
-        value: "SusMafia Cohort",
-        context: "Climate Tech Entrepreneur sprint",
-      },
-    ],
-    media: [],
-    highlights: [
-      "Validated input and insurance pain directly in field interviews before scoping the build.",
-      "Anchored the pitch on tangible financial protection (crop insurance access) rather than abstract yield stats.",
-      "Scoped season and land-type inputs so recommendations fit small plots cleanly.",
-    ],
-    methodologyNotes:
-      "3-day qualitative on-ground farmer surveys paired with rapid 0-to-1 MVP scoping in the SusMafia Climate Tech cohort.",
-    nextSteps:
-      "Test vernacular SMS or WhatsApp check-ins with local farmer collectives and agri-insurance partners.",
+    nextStep:
+      "Connect an expected-value contact gate to live CRM triggers for a randomized holdout test.",
   },
 ];

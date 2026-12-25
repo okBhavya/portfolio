@@ -31,7 +31,7 @@ export default function HomePage() {
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
         email: `mailto:${profileConfig.email}`,
-        telephone: profileConfig.phone,
+        // phone omitted from page & JSON-LD per user request
         jobTitle: profileConfig.roleTitle,
         description: profileConfig.positioningStatement,
         homeLocation: {

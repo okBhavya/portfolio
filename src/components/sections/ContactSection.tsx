@@ -10,7 +10,7 @@ export const ContactSection = React.memo(function ContactSection() {
 
   const directEmailHref = buildMailtoHref(
     profileConfig.email,
-    "Reaching out from bhavya.me"
+    "Internship opportunity via bhavya.me"
   );
   const linkedin = profileConfig.socials.find((s) => s.id === "linkedin");
 
@@ -28,9 +28,9 @@ export const ContactSection = React.memo(function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-16 sm:py-20"
+      className="bg-[var(--bg-surface)] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
             Contact
@@ -39,16 +39,17 @@ export const ContactSection = React.memo(function ContactSection() {
             id="contact-heading"
             className="text-balance font-display mt-2 text-2xl font-bold text-[var(--ink-primary)] sm:text-4xl"
           >
-            Need someone who talks to users, checks the data, and ships fixes?
+            Hiring a product, growth or founder&apos;s office intern?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            I graduate from BITS Pilani in 2027 and I&apos;m looking for Product, APM, Growth, GTM, and Founder&apos;s Office internships.
+            {profileConfig.availabilityLine}
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={directEmailHref}
+            data-analytics-contact="email"
             className="saas-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
@@ -81,6 +82,7 @@ export const ContactSection = React.memo(function ContactSection() {
               href={linkedin.href}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-contact="linkedin"
               className="saas-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
             >
               <LinkedInIcon className="h-4 w-4" />
@@ -93,6 +95,7 @@ export const ContactSection = React.memo(function ContactSection() {
             href={profileConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-resume="contact"
             className="saas-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
           >
             <FileText

@@ -532,29 +532,6 @@ html[data-theme="night"] .hero-owl-perched {
   animation: modalSurfaceRise 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.proof-marquee-viewport {
-  container-type: inline-size;
-}
-
-@keyframes proofMarqueeLoop {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.proof-marquee-track {
-  animation: proofMarqueeLoop 24s linear infinite;
-  will-change: transform;
-}
-
-.proof-marquee-viewport:hover .proof-marquee-track,
-.proof-marquee-viewport:focus-within .proof-marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

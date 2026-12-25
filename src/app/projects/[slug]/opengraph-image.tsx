@@ -21,7 +21,7 @@ export default async function ProjectOpenGraphImage({
 }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug || p.id === slug);
-  const headlineMetric = project?.metrics[0];
+  const headlineResult = project?.results[0];
   const displayHost = SITE_URL.replace(/^https?:\/\//, "");
 
   return new ImageResponse(
@@ -60,7 +60,7 @@ export default async function ProjectOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            {project ? project.tags.slice(0, 3).join(" · ") : "Case Study"}
+            {project?.role ?? "Case Study"}
           </div>
           <div
             style={{
@@ -87,12 +87,12 @@ export default async function ProjectOpenGraphImage({
             {project?.title ?? "Case Study"}
           </div>
 
-          {headlineMetric && (
+          {headlineResult && (
             <div
               style={{
                 display: "flex",
-                alignItems: "baseline",
-                gap: "16px",
+                flexDirection: "column",
+                gap: "6px",
                 backgroundColor: "#FFFFFF",
                 border: "2px solid #D4D4D8",
                 borderRadius: "16px",
@@ -101,22 +101,13 @@ export default async function ProjectOpenGraphImage({
             >
               <span
                 style={{
-                  fontSize: "34px",
+                  fontSize: "30px",
                   fontFamily: "monospace",
                   fontWeight: 800,
                   color: "#065F46",
                 }}
               >
-                {headlineMetric.value}
-              </span>
-              <span
-                style={{
-                  fontSize: "22px",
-                  fontWeight: 600,
-                  color: "#3F3F46",
-                }}
-              >
-                {headlineMetric.label}
+                {headlineResult.claim}
               </span>
             </div>
           )}
@@ -134,9 +125,7 @@ export default async function ProjectOpenGraphImage({
           }}
         >
           <span>{`${displayHost}/projects/${project?.slug ?? ""}`}</span>
-          <span style={{ fontWeight: 700, color: "#065F46" }}>
-            Case Study Notes
-          </span>
+          <span style={{ fontWeight: 700, color: "#065F46" }}>Case Study</span>
         </div>
       </div>
     ),

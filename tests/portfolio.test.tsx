@@ -1,13 +1,19 @@
 import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { PortfolioApp } from "@/components/PortfolioApp";
 import HomePage from "@/app/page";
 import ProjectCaseStudyPage from "@/app/projects/[slug]/page";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { buildMailtoHref, profileConfig, SITE_DESCRIPTION, SITE_URL } from "@/data/profile";
+import {
+  buildMailtoHref,
+  profileConfig,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 
@@ -19,43 +25,105 @@ function renderApp() {
   );
 }
 
-describe("Phase 1 bug fixes", () => {
-  it("renders visible content immediately with no TargetCursor, no AnimatedCounter 0s, and mailto email links", () => {
+describe("Restructured bhavya.me portfolio (Phase 2)", () => {
+  it("renders streamlined Hero, static 3-item proof row, 4-card Work section, single-list Experience with LeMiCi IQ, 3-group Skills, and clean Contact/Footer", () => {
     const { container } = renderApp();
 
+    // Primary nav: Work, Experience, Skills, Contact + Resume
+    const nav = screen.getByRole("navigation", { name: /primary navigation/i });
+    for (const label of ["Work", "Experience", "Skills", "Contact"]) {
+      expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
+    }
+    expect(within(nav).getByRole("link", { name: /resume/i })).toHaveAttribute(
+      "href",
+      "/Bhavya_GTMResume.pdf"
+    );
+
+    // Hero content & CTAs (no Interactive Workdesk label, no Instagram in hero)
+    const home = screen.getByRole("region", { name: profileConfig.heroHeadline });
+    expect(within(home).getByRole("link", { name: /see the su app case study/i })).toHaveAttribute(
+      "href",
+      "/projects/su-app-retention"
+    );
+    expect(within(home).getByRole("link", { name: /^resume$/i })).toHaveAttribute(
+      "href",
+      "/Bhavya_GTMResume.pdf"
+    );
+    expect(screen.queryByText(/interactive workdesk/i)).not.toBeInTheDocument();
+    expect(within(home).queryByRole("link", { name: /instagram/i })).not.toBeInTheDocument();
+
+    // Static 3-item proof row
+    const proof = screen.getByTestId("proof-row");
+    expect(within(proof).getByText("+11%")).toBeInTheDocument();
+    expect(within(proof).getByText("₹12 Cr+")).toBeInTheDocument();
+    expect(within(proof).getByText("₹7 Lakhs")).toBeInTheDocument();
+
+    // Work section order: SU App lead, StudyDeck 2.0, AgriGyan, Customer Intelligence
+    const work = screen.getByRole("region", { name: /case studies/i });
+    const workLinks = within(work).getAllByRole("link");
+    expect(workLinks.map((a) => a.getAttribute("href"))).toEqual([
+      "/projects/su-app-retention",
+      "/projects/studydeck-relaunch",
+      "/projects/agrigyan-mvp",
+      "/projects/customer-intelligence",
+    ]);
+    expect(within(work).getByText(/public e-commerce dataset \(REES46\)/i)).toBeInTheDocument();
+
+    // Experience: single visible list, NO tabs, includes LeMiCi IQ
+    const exp = screen.getByRole("region", { name: /roles and leadership/i });
+    expect(within(exp).queryByRole("tab")).not.toBeInTheDocument();
+    expect(experiences).toHaveLength(5);
+    expect(within(exp).getByText("LeMiCi IQ")).toBeInTheDocument();
+    expect(within(exp).getByText(/1,518 funding rounds/i)).toBeInTheDocument();
+
+    // Skills: 3 groups
+    const skills = screen.getByRole("region", { name: /what i work with/i });
+    for (const heading of ["Product", "Growth and GTM", "Data"]) {
+      expect(within(skills).getByRole("heading", { name: heading })).toBeInTheDocument();
+    }
+
+    // Contact: no phone, no Instagram, no form, mailto link
+    const contact = screen.getByRole("region", {
+      name: /hiring a product, growth or founder's office intern\?/i,
+    });
+    expect(within(contact).queryByText(/9530382520/)).not.toBeInTheDocument();
+    expect(within(contact).queryByRole("link", { name: /instagram/i })).not.toBeInTheDocument();
+    expect(within(contact).queryByRole("button", { name: /compose email/i })).not.toBeInTheDocument();
+    expect(within(contact).getByRole("link", { name: profileConfig.email })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^mailto:/)
+    );
+
+    // Footer: Instagram + Play Tetris link
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("link", { name: /play tetris/i })).toHaveAttribute("href", "/play");
+    expect(within(footer).getByRole("link", { name: /instagram/i })).toBeInTheDocument();
+
+    // No Tetris canvas on homepage, no TargetCursor, no opacity-0 hiding
+    expect(container.querySelector("canvas")).toBeNull();
     expect(screen.queryByTestId("target-cursor")).not.toBeInTheDocument();
     expect(container.querySelector(".opacity-0:not(button)")).toBeNull();
-    expect(screen.queryByText(/0\+ Workflows/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Send a Quick Note/i)).not.toBeInTheDocument();
 
-    const contact = screen.getByRole("region", { name: /need someone who talks/i });
-    const emailLink = within(contact).getByRole("link", { name: profileConfig.email });
-    expect(emailLink).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
     expect(buildMailtoHref(profileConfig.email, "Hi")).toBe(
       `mailto:${profileConfig.email}?subject=Hi`
     );
-
-    const openBtns = screen.queryAllByRole("button", { name: /open case study/i });
-    expect(openBtns).toHaveLength(0);
-
     expect(SITE_URL).toBe("https://www.bhavya.me");
-    expect(projects).toHaveLength(4);
-    expect(experiences).toHaveLength(4);
+    expect(SITE_TITLE).toMatch(/APM/);
+    expect(SITE_TITLE).toMatch(/Founder's Office/);
+    expect(SITE_DESCRIPTION).toMatch(/internship/i);
   });
 
-  it("links case study cards directly to /projects/[slug]", async () => {
+  it("toggles light/dark theme via header button and desk window", () => {
     renderApp();
-    const caseSection = screen.getByRole("region", {
-      name: /launches, retention work, and user data/i,
-    });
-    const studyLink = await within(caseSection).findByRole("link", {
-      name: /studydeck 2\.0/i,
-    });
-    expect(studyLink).toHaveAttribute("href", "/projects/studydeck-relaunch");
+    fireEvent.click(screen.getByRole("button", { name: /^switch to dark mode$/i }));
+    expect(document.documentElement.getAttribute("data-theme")).toBe("night");
+    fireEvent.click(
+      screen.getByRole("button", { name: /bits clock tower window — switch to light mode/i })
+    );
+    expect(document.documentElement.getAttribute("data-theme")).toBe("day");
   });
 
-  it("emits valid JSON-LD on / and /projects/[slug]", async () => {
-    expect(SITE_DESCRIPTION).not.toMatch(/\bIntern\b/i);
+  it("emits valid JSON-LD without phone number and clean robots/sitemap", async () => {
     expect(robots().sitemap).toBe("https://www.bhavya.me/sitemap.xml");
     expect(sitemap()).toHaveLength(1 + projects.length);
 
@@ -64,9 +132,9 @@ describe("Phase 1 bug fixes", () => {
         <HomePage />
       </ThemeProvider>
     );
-    const homeGraph = JSON.parse(
-      homeContainer.querySelector('script[type="application/ld+json"]')!.textContent!
-    )["@graph"] as Array<Record<string, unknown>>;
+    const homeRaw = homeContainer.querySelector('script[type="application/ld+json"]')!.textContent!;
+    expect(homeRaw).not.toContain("9530382520");
+    const homeGraph = JSON.parse(homeRaw)["@graph"] as Array<Record<string, unknown>>;
     expect(homeGraph.map((n) => n["@type"])).toEqual(
       expect.arrayContaining(["ProfilePage", "Person", "WebSite", "ItemList"])
     );
@@ -83,19 +151,5 @@ describe("Phase 1 bug fixes", () => {
     expect(projectGraph.map((n) => n["@type"])).toEqual(
       expect.arrayContaining(["CreativeWork", "BreadcrumbList"])
     );
-  });
-
-  it("toggles themes from header and Workdesk window hotspot", () => {
-    renderApp();
-    fireEvent.click(screen.getByRole("button", { name: /switch to dark mode/i }));
-    expect(document.documentElement.getAttribute("data-theme")).toBe("night");
-    fireEvent.click(screen.getByRole("button", { name: /switch to light mode/i }));
-    expect(document.documentElement.getAttribute("data-theme")).toBe("day");
-
-    const playgroundEl = document.getElementById("playground");
-    const scrollSpy = vi.fn();
-    playgroundEl!.scrollIntoView = scrollSpy;
-    fireEvent.click(screen.getByRole("button", { name: /mini console - play tetris/i }));
-    expect(scrollSpy).toHaveBeenCalled();
   });
 });

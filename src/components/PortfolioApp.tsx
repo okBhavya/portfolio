@@ -1,64 +1,28 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import React from "react";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./hero/HeroSection";
-import { ValuePillarsSection } from "./sections/ValuePillarsSection";
 import { CaseStudiesSection } from "./projects/CaseStudiesSection";
 import { ExperienceSection } from "./sections/ExperienceSection";
-import { PlaybookSection } from "./sections/PlaybookSection";
+import { SkillsSection } from "./sections/SkillsSection";
 import { EducationCommunitySection } from "./sections/EducationCommunitySection";
-import { PlaygroundSection } from "./playground/PlaygroundSection";
 import { ContactSection } from "./sections/ContactSection";
 import { Footer } from "./Footer";
+import { BackToTopButton } from "./BackToTopButton";
 
 export function PortfolioApp() {
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 420);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-dvh bg-[var(--bg-paper)]">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
-        <ValuePillarsSection />
         <CaseStudiesSection />
         <ExperienceSection />
-        <PlaybookSection />
+        <SkillsSection />
         <EducationCommunitySection />
-        <PlaygroundSection />
         <ContactSection />
       </main>
       <Footer />
-
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        title="Back to top"
-        aria-hidden={!showBackToTop}
-        tabIndex={showBackToTop ? 0 : -1}
-        className={`fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-ink)]/70 bg-[var(--bg-surface)]/80 text-[var(--ink-primary)] backdrop-blur-md shadow-[var(--shadow-card)] transition-[transform,opacity,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[var(--bg-surface)] sm:right-6 sm:bottom-6 ${
-          showBackToTop
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none translate-y-2 opacity-0"
-        }`}
-      >
-        <ArrowUp className="h-4 w-4" aria-hidden="true" />
-      </button>
+      <BackToTopButton />
     </div>
   );
 }

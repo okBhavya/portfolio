@@ -2,6 +2,10 @@ import React from "react";
 import "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
 // Mock next/image synchronously for fast Vitest + jsdom runs without Next server image loader overhead
 vi.mock("next/image", () => ({
   default: (props: Record<string, unknown>) => {
