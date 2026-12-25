@@ -18,26 +18,24 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
       ? project.media[activeMediaIdx] ?? project.media[0]
       : null;
 
-  if (!activeMedia) {
-    return null;
-  }
+  if (!activeMedia) return null;
 
   return (
-    <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3">
-      <div className="relative h-[240px] w-full overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff] sm:h-[340px]">
+    <figure className="my-8">
+      <div className="relative h-[260px] w-full overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff] sm:h-[400px]">
         <Image
           src={activeMedia.src}
           alt={activeMedia.alt}
           fill
-          loading="eager"
+          loading="lazy"
           decoding="async"
-          sizes="(max-width: 900px) 92vw, 820px"
-          className="object-contain p-1"
+          sizes="(max-width: 960px) 94vw, 896px"
+          className="object-contain p-2"
         />
       </div>
-      <p className="mt-2.5 px-1 text-xs font-medium text-[var(--ink-secondary)]">
+      <figcaption className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
         {activeMedia.caption}
-      </p>
+      </figcaption>
       {project.media.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {project.media.map((item, idx) => {
@@ -53,10 +51,10 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
                     index: idx,
                   })
                 }
-                className={`rounded-lg border px-2.5 py-1 font-mono-tech text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] rounded-lg border px-4 font-mono-tech text-xs font-semibold transition-colors duration-150 ${
                   isSelected
                     ? "border-[var(--cta-primary)] bg-[var(--cta-primary)] text-[var(--cta-primary-text)]"
-                    : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]"
+                    : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
                 }`}
               >
                 Chart {idx + 1}
@@ -65,6 +63,6 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
           })}
         </div>
       )}
-    </div>
+    </figure>
   );
 }
