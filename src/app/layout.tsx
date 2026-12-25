@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profileConfig, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -114,7 +115,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AnalyticsTracker />
+          {children}
+        </ThemeProvider>
         {(process.env.VERCEL === "1" ||
           Boolean(process.env.NEXT_PUBLIC_VERCEL_ENV)) && (
           <>

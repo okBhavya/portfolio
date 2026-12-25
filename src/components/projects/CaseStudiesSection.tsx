@@ -34,6 +34,7 @@ export function CaseStudiesSection() {
         {lead && (
           <Link
             href={`/projects/${lead.slug}`}
+            data-analytics-case={lead.slug}
             className="saas-card saas-card-interactive group mt-8 block rounded-2xl bg-[var(--bg-paper)] p-6 sm:p-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -84,6 +85,7 @@ export function CaseStudiesSection() {
             <Link
               key={study.id}
               href={`/projects/${study.slug}`}
+              data-analytics-case={study.slug}
               className="saas-card saas-card-interactive group flex h-full flex-col justify-between rounded-2xl bg-[var(--bg-paper)] p-5 sm:p-6"
             >
               <div>

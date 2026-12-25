@@ -14,6 +14,7 @@ import { profileConfig, SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { ProjectMediaGallery } from "@/components/projects/ProjectMediaGallery";
 import { SuAppCohortExplorer } from "@/components/projects/SuAppCohortExplorer";
+import { CaseStudyReadTracker } from "@/components/projects/CaseStudyReadTracker";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -128,6 +129,7 @@ export default async function ProjectCaseStudyPage({
         }}
       />
       <Navbar />
+      <CaseStudyReadTracker slug={project.slug} />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <article className="px-4 py-10 sm:px-6 sm:py-16">
           {/* Header (single 680px reading column) */}

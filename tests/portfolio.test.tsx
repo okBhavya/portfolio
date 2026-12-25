@@ -1,7 +1,9 @@
 import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PortfolioApp } from "@/components/PortfolioApp";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { CaseStudyReadTracker } from "@/components/projects/CaseStudyReadTracker";
 import HomePage from "@/app/page";
 import ProjectCaseStudyPage from "@/app/projects/[slug]/page";
 import robots from "@/app/robots";
@@ -151,5 +153,30 @@ describe("Restructured bhavya.me portfolio (Phase 2)", () => {
     expect(projectGraph.map((n) => n["@type"])).toEqual(
       expect.arrayContaining(["CreativeWork", "BreadcrumbList"])
     );
+  });
+
+  it("mounts analytics trackers safely without throwing and tags resume/case/contact triggers", () => {
+    const origScrollHeight = Object.getOwnPropertyDescriptor(document.documentElement, "scrollHeight");
+    Object.defineProperty(document.documentElement, "scrollHeight", { value: 1000, configurable: true });
+    const spy = vi.spyOn(window, "addEventListener");
+    try {
+      const { container } = render(
+        <ThemeProvider>
+          <AnalyticsTracker />
+          <CaseStudyReadTracker slug="su-app-retention" />
+          <PortfolioApp />
+        </ThemeProvider>
+      );
+      expect(container.querySelector('[data-analytics-resume="nav"]')).toBeInTheDocument();
+      expect(container.querySelector('[data-analytics-resume="hero"]')).toBeInTheDocument();
+      expect(container.querySelector('[data-analytics-case="su-app-retention"]')).toBeInTheDocument();
+      expect(container.querySelector('[data-analytics-contact="email"]')).toBeInTheDocument();
+      expect(container.querySelector('[data-analytics-contact="linkedin"]')).toBeInTheDocument();
+      fireEvent.click(container.querySelector('[data-analytics-resume="hero"]')!);
+      expect(spy).toHaveBeenCalledWith("scroll", expect.any(Function), { passive: true });
+    } finally {
+      spy.mockRestore();
+      if (origScrollHeight) Object.defineProperty(document.documentElement, "scrollHeight", origScrollHeight);
+    }
   });
 });

@@ -37,6 +37,7 @@ export default function NotFound() {
             href={profileConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-resume="404"
             className="saas-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             <FileText className="h-4 w-4 text-[var(--accent-green)]" aria-hidden="true" />
