@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
 
-const LAST_MODIFIED = new Date("2026-12-25T00:00:00Z");
+const LAST_MODIFIED = new Date("2026-12-14T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${SITE_URL}/projects/${project.slug}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
-    priority: project.lead ? 0.9 : 0.8,
+    priority: project.featured ? 0.85 : 0.7,
   }));
 
   return [

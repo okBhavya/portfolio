@@ -1,12 +1,26 @@
-import { VERIFIED_METRICS } from "./siteContent";
+export interface ExperienceMetric {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  decimals?: number;
+}
 
 export interface ExperienceItem {
   id: string;
+  section: "internships" | "leadership";
   organization: string;
+  shortOrg: string;
   role: string;
   period: string;
-  location?: string;
-  bullets: [string, string];
+  location: string;
+  impactTag: string;
+  accent: "emerald" | "slate" | "amber";
+  summary: string;
+  achievements: string[];
+  metrics: ExperienceMetric[];
+  tags: string[];
+  hasProductExplorer?: boolean;
 }
 
 export interface SuttCohortRow {
@@ -22,7 +36,7 @@ export const suttProductPlaybook: SuttCohortRow[] = [
   {
     id: "power",
     cohort: "High-Frequency Regulars",
-    share: "Daily buyers",
+    share: "Daily campus buyers",
     pattern:
       "Repeat small food and outlet purchases across multiple campus vendors every day.",
     productAction:
@@ -39,7 +53,7 @@ export const suttProductPlaybook: SuttCohortRow[] = [
     productAction:
       "Show relevant nearby campus outlets and fest stalls without cluttering checkout.",
     experimentHypothesis:
-      "Measure second-vendor trial rates when nearby options are ranked by past affinity.",
+      "Measure second-vendor trial rates when we rank nearby options by past affinity.",
   },
   {
     id: "episodic",
@@ -48,7 +62,7 @@ export const suttProductPlaybook: SuttCohortRow[] = [
     pattern:
       "Heavy wallet top-ups during BOSM followed by quiet weeks once the fest ends.",
     productAction:
-      "Follow up right after the fest to convert event signups into weekday buyers.",
+      "Convert fest signups into regular weekday campus users right after the event.",
     experimentHypothesis:
       "Test post-fest reminder prompts scored with a gradient-boosted repeat likelihood model.",
   },
@@ -57,9 +71,9 @@ export const suttProductPlaybook: SuttCohortRow[] = [
     cohort: "Low-Balance Drop-Off Segment",
     share: "At-risk wallets",
     pattern:
-      "Balances fall near zero after a string of small purchases, and users stop opening the app.",
+      "Balances fall near zero after a string of small purchases, and users quietly stop opening the app.",
     productAction:
-      "Send a top-up nudge before their next usual purchase without pinging daily regulars.",
+      "Send a well-timed top-up reminder right before their next usual buy without pinging daily users.",
     experimentHypothesis:
       "Run A/B tests on payment nudges triggered by logistic regression and GBDT churn risk scores.",
   },
@@ -67,56 +81,119 @@ export const suttProductPlaybook: SuttCohortRow[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "sutt",
-    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
-    role: "Product Lead, SU App",
-    period: "Sept 2025 – Sept 2026",
-    location: "Pilani, India",
-    bullets: [
-      `Traced ${VERIFIED_METRICS.suApp.checkoutDropOff} checkout drop-off to low wallet balances via funnel and RFM cohort analysis across ${VERIFIED_METRICS.suApp.students} students.`,
-      "Owned retention strategy and shipped churn-triggered quick-pay nudges tested in live A/B experiments.",
-    ],
-  },
-  {
     id: "vitalize",
+    section: "internships",
     organization: "Vitalize Healthcare",
+    shortOrg: "Vitalize Healthcare",
     role: "Forward Deployed Engineer (FDE) Intern",
     period: "May 2026 – Jul 2026",
-    bullets: [
-      `Scoped clinical requirements with client teams across ${VERIFIED_METRICS.vitalize.workflowsScoped} hospital workflows and deployed ML extraction pipelines across ${VERIFIED_METRICS.vitalize.clientDashboards} client dashboards.`,
-      `Benchmarked ${VERIFIED_METRICS.vitalize.nlpModelsBenchmarked} NLP models (CRF, spaCy, BiLSTM) on clinical records to balance accuracy and latency.`,
+    location: "Healthcare SaaS",
+    impactTag: "Client Scoping & Product Rollout",
+    accent: "emerald",
+    summary:
+      "Worked alongside hospital teams to track down slow manual workflows and wire clinical extraction pipelines into client dashboards.",
+    achievements: [
+      "Scoped product requirements directly with client teams and cut bottlenecks across 17+ hospital workflows.",
+      "Deployed ML extraction pipelines across 9 client dashboards so clinical data flowed automatically between modules.",
+      "Benchmarked 3 NLP models (CRF, spaCy, BiLSTM) on clinical records to balance accuracy against response time.",
     ],
-  },
-  {
-    id: "lemici",
-    organization: "LeMiCi IQ",
-    role: "Product Management Intern",
-    period: "Nov 2025 – Dec 2025",
-    bullets: [
-      `Lifted task completion by ${VERIFIED_METRICS.lemici.taskCompletionLift} in an A/B test with ${VERIFIED_METRICS.lemici.usersTested} users after owning investor-matching PRDs and discovery flows.`,
-      `Analyzed ${VERIFIED_METRICS.lemici.fundingRoundsAnalyzed} funding rounds (${VERIFIED_METRICS.lemici.investorsMapped} investors), benchmarked ${VERIFIED_METRICS.lemici.competitorsBenchmarked} competitors, and built time-aware backtesting to validate rankings.`,
+    metrics: [
+      { value: 17, suffix: "+", label: "Workflows scoped" },
+      { value: 9, label: "Client dashboards" },
+      { value: 3, label: "NLP models tested" },
+    ],
+    tags: [
+      "Product Discovery",
+      "FDE",
+      "Clinical Workflows",
+      "CRF · spaCy · BiLSTM",
     ],
   },
   {
     id: "kite",
+    section: "internships",
     organization: "KITE (Kerala Infrastructure and Technology for Education)",
+    shortOrg: "KITE · Samagra",
     role: "AI/ML Intern",
     period: "May 2025 – Jul 2025",
     location: "Kerala, India",
-    bullets: [
-      `Cut policy query turnaround by ${VERIFIED_METRICS.kite.policyTurnaroundReduction} with a LangChain RAG assistant and reduced QA workload by ${VERIFIED_METRICS.kite.qaWorkloadReduction} using anomaly checks and Streamlit dashboards.`,
-      `Worked with KITE teams on tools rolled out to ${VERIFIED_METRICS.kite.publicSchools} public schools.`,
+    impactTag: "Stakeholder Rollout",
+    accent: "slate",
+    summary:
+      "Worked with KITE policy and QA leads to roll out Samagra tools across Kerala's public school system.",
+    achievements: [
+      "Partnered with policy and QA stakeholders to roll out Samagra tools across 16,000+ public schools.",
+      "Cut policy query turnaround by 60% by shipping a LangChain RAG assistant over policy docs.",
+      "Reduced manual QA workload by 70% using automated anomaly checks and Streamlit dashboards.",
+    ],
+    metrics: [
+      { value: 16000, suffix: "+", label: "Public schools" },
+      { value: 70, suffix: "%", label: "Less manual QA" },
+      { value: 60, suffix: "%", label: "Faster policy lookup" },
+    ],
+    tags: [
+      "Stakeholder Rollout",
+      "LangChain RAG",
+      "Streamlit",
+      "Anomaly Checks",
     ],
   },
   {
+    id: "sutt",
+    section: "leadership",
+    organization: "Students' Union Technical Team (SUTT), BITS Pilani",
+    shortOrg: "SUTT · SU App",
+    role: "Product Lead, SU App",
+    period: "Sept 2025 – Sept 2026",
+    location: "Pilani, India",
+    impactTag: "Product & Retention Leadership",
+    accent: "emerald",
+    summary:
+      "Owned retention strategy, behavioral segmentation, and lifecycle experiments for the campus super-app handling everyday student payments, food orders, and fest transactions.",
+    achievements: [
+      "Owned retention strategy for the campus app driving INR 12 Cr+ in annual transactions across 5,000+ students.",
+      "Segmented 5,000+ users via RFM cohorts, diagnosing 18% checkout drop-offs from low-balance friction.",
+      "Launched churn-triggered quick-pay nudges via A/B tests, lifting weekly repeat transactions by 11%.",
+    ],
+    metrics: [
+      { value: 12, prefix: "₹", suffix: " Cr+", label: "Annual spend" },
+      { value: 18, suffix: "%", label: "Checkout drop diagnosed" },
+      { value: 11, prefix: "+", suffix: "%", label: "Repeat txn lift" },
+    ],
+    tags: [
+      "Product Leadership",
+      "Retention",
+      "RFM Cohorts",
+      "Churn & A/B Testing",
+    ],
+    hasProductExplorer: true,
+  },
+  {
     id: "legacy",
+    section: "leadership",
     organization: "Department of Legacy, BITS Pilani",
+    shortOrg: "Dept. of Legacy",
     role: "President",
     period: "Aug 2025 – Apr 2026",
     location: "Pilani, India",
-    bullets: [
-      `Raised ${VERIFIED_METRICS.legacy.sponsorshipsRaised} in alumni sponsorships for BOSM through targeted donor outreach.`,
-      `Led a ${VERIFIED_METRICS.legacy.teamSize}-member team across prospecting, pitching, and stewardship with the BITS Alumni Association.`,
+    impactTag: "Partnerships & Org Leadership",
+    accent: "amber",
+    summary:
+      "Led alumni sponsorship outreach and ran a 45-person student organization raising funds for BOSM (BITS Pilani's annual sports fest).",
+    achievements: [
+      "Raised INR 7 Lakhs in alumni sponsorships for BOSM through targeted donor outreach and pitches.",
+      "Managed a 45-member team across alumni prospecting, sponsorship pitching, and campaign tracking.",
+      "Set up structured donor stewardship channels with the BITS Alumni Association for BOSM.",
+    ],
+    metrics: [
+      { value: 7, prefix: "₹", suffix: " Lakhs", label: "Raised for BOSM" },
+      { value: 45, label: "Team managed" },
+    ],
+    tags: [
+      "Org Leadership",
+      "Sponsorships",
+      "Team of 45",
+      "BITSAA Partnerships",
     ],
   },
 ];

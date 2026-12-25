@@ -16,7 +16,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          This route doesn&apos;t exist on bhavya.me. Head back to the portfolio or open the case studies directly.
+          This route doesn&apos;t exist on bhavya.me. Head back to the main GTM portfolio or inspect the case studies directly.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -37,7 +37,6 @@ export default function NotFound() {
             href={profileConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            data-analytics-resume="404"
             className="saas-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             <FileText className="h-4 w-4 text-[var(--accent-green)]" aria-hidden="true" />

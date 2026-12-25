@@ -341,7 +341,7 @@ function MiniPiecePreview({
 }) {
   if (!kind) {
     return (
-      <div className="flex h-10 w-full items-center justify-center font-mono-tech text-xs tracking-wider text-[#9BA6B8]">
+      <div className="flex h-10 w-full items-center justify-center font-mono-tech text-[10px] tracking-wider text-[#9BA6B8]">
         EMPTY
       </div>
     );
@@ -1608,11 +1608,11 @@ export function TetrisGame() {
       {/* Arcade Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border-ink)] bg-[var(--bg-beige)] px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-ink)] bg-[var(--accent-orange-fill)] px-2.5 py-0.5 font-mono-tech text-xs font-bold text-[#FFFDF9]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-ink)] bg-[var(--accent-orange-fill)] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-[#FFFDF9]">
             <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>TETRIS</span>
           </span>
-          <span className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tech text-xs font-bold text-[var(--ink-primary)]">
+          <span className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-[var(--ink-primary)]">
             {ruleMultiplier.toFixed(2)}x Score Multiplier
           </span>
           <span className="hidden font-mono-tech text-xs text-[var(--ink-secondary)] lg:inline">
@@ -1731,7 +1731,7 @@ export function TetrisGame() {
 
             {status === "start" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/94 p-5 text-center">
-                <p className="font-mono-tech text-xs font-bold tracking-widest text-[#EA8343] uppercase">
+                <p className="font-mono-tech text-[11px] font-bold tracking-widest text-[#EA8343] uppercase">
                   Arcade Engine
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-[#F7F3EB]">
@@ -1787,7 +1787,7 @@ export function TetrisGame() {
 
             {status === "gameover" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#151A22]/95 p-5 text-center">
-                <p className="font-mono-tech text-xs font-bold tracking-wider text-[#E06A6A] uppercase">
+                <p className="font-mono-tech text-[11px] font-bold tracking-wider text-[#E06A6A] uppercase">
                   Stack Overflowed
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-bold text-[#F7F3EB]">
@@ -1798,7 +1798,7 @@ export function TetrisGame() {
                 </p>
                 <div className="mt-4 grid w-full grid-cols-3 gap-2 rounded-xl border border-[#2F3B4D] bg-[#1D2532] p-2.5 text-center">
                   <div>
-                    <div className="font-mono-tech text-xs text-[#9BA6B8]">
+                    <div className="font-mono-tech text-[10px] text-[#9BA6B8]">
                       SCORE
                     </div>
                     <div className="font-mono-tech text-sm font-bold text-[#F7F3EB]">
@@ -1806,7 +1806,7 @@ export function TetrisGame() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono-tech text-xs text-[#9BA6B8]">
+                    <div className="font-mono-tech text-[10px] text-[#9BA6B8]">
                       LINES
                     </div>
                     <div className="font-mono-tech text-sm font-bold text-[#5AB896]">
@@ -1814,7 +1814,7 @@ export function TetrisGame() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono-tech text-xs text-[#9BA6B8]">
+                    <div className="font-mono-tech text-[10px] text-[#9BA6B8]">
                       BEST
                     </div>
                     <div className="font-mono-tech text-sm font-bold text-[#E6B84E]">
@@ -1836,7 +1836,7 @@ export function TetrisGame() {
 
           {/* Mobile Touch Guide + Hold (Mobile Only) */}
           <div className="mt-3 flex w-full max-w-[300px] items-center justify-between gap-3 md:hidden">
-            <p className="font-mono-tech text-xs leading-snug text-[var(--ink-secondary)]">
+            <p className="font-mono-tech text-[11px] leading-snug text-[var(--ink-secondary)]">
               <strong className="text-[var(--ink-primary)]">Tap</strong> rotate ·{" "}
               <strong className="text-[var(--ink-primary)]">Drag</strong> ←/→ &amp; ↓
             </p>
@@ -1940,17 +1940,17 @@ export function TetrisGame() {
                 <div className="h-1.5 w-full bg-[var(--accent-orange)]" />
                 <div className="p-3.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                       Score
                     </span>
-                    <span className="rounded-md bg-[var(--accent-orange-soft)] px-1.5 py-0.5 font-mono-tech text-xs font-bold text-[var(--accent-orange)]">
+                    <span className="rounded-md bg-[var(--accent-orange-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-orange)]">
                       {ruleMultiplier.toFixed(2)}x
                     </span>
                   </div>
                   <p className="mt-1.5 font-mono-tech text-2xl font-extrabold tabular-nums tracking-tight text-[var(--ink-primary)]">
                     {hud.score.toLocaleString()}
                   </p>
-                  <p className="mt-1 flex items-center gap-1 truncate font-mono-tech text-xs font-semibold text-[var(--accent-orange)]">
+                  <p className="mt-1 flex items-center gap-1 truncate font-mono-tech text-[11px] font-semibold text-[var(--accent-orange)]">
                     <Flame className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span className="truncate">{hud.lastCallout}</span>
                   </p>
@@ -1962,7 +1962,7 @@ export function TetrisGame() {
                 <div className="h-1.5 w-full bg-[var(--accent-mustard)]" />
                 <div className="p-3.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="flex items-center gap-1 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                       <Trophy
                         className="h-3 w-3 text-[var(--accent-mustard)]"
                         aria-hidden="true"
@@ -1978,7 +1978,7 @@ export function TetrisGame() {
                   <p className="mt-1.5 font-mono-tech text-2xl font-extrabold tabular-nums tracking-tight text-[var(--ink-primary)]">
                     {effectiveBest.toLocaleString()}
                   </p>
-                  <p className="mt-1 font-mono-tech text-xs font-medium text-[var(--ink-secondary)]">
+                  <p className="mt-1 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]">
                     Peak Streak: {hud.maxCombo}x
                   </p>
                 </div>
@@ -1989,14 +1989,14 @@ export function TetrisGame() {
                 <div className="h-1.5 w-full bg-[var(--accent-blue)]" />
                 <div className="p-3.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="flex items-center gap-1 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                       <Gauge
                         className="h-3 w-3 text-[var(--accent-blue)]"
                         aria-hidden="true"
                       />
                       <span>Level</span>
                     </span>
-                    <span className="rounded-md bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-mono-tech text-xs font-bold text-[var(--accent-blue)]">
+                    <span className="rounded-md bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-blue)]">
                       {getPaceLabel(hud.level)}
                     </span>
                   </div>
@@ -2004,7 +2004,7 @@ export function TetrisGame() {
                     <p className="font-mono-tech text-2xl font-extrabold tabular-nums text-[var(--accent-blue)]">
                       Lv {hud.level}
                     </p>
-                    <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                    <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
                       {getDropIntervalMs(hud.level)} ms
                     </span>
                   </div>
@@ -2018,7 +2018,7 @@ export function TetrisGame() {
                         style={{ width: `${levelProgressPct}%` }}
                       />
                     </div>
-                    <p className="mt-1 font-mono-tech text-xs text-[var(--ink-muted)]">
+                    <p className="mt-1 font-mono-tech text-[10px] text-[var(--ink-muted)]">
                       {linesToNext} line{linesToNext === 1 ? "" : "s"} to Lv{" "}
                       {Math.min(18, hud.level + 1)}
                     </p>
@@ -2031,14 +2031,14 @@ export function TetrisGame() {
                 <div className="h-1.5 w-full bg-[var(--accent-green)]" />
                 <div className="p-3.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="flex items-center gap-1 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                    <span className="flex items-center gap-1 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                       <Sparkles
                         className="h-3 w-3 text-[var(--accent-green)]"
                         aria-hidden="true"
                       />
                       <span>Lines</span>
                     </span>
-                    <span className="rounded-md bg-[var(--accent-green-soft)] px-1.5 py-0.5 font-mono-tech text-xs font-bold text-[var(--accent-green)]">
+                    <span className="rounded-md bg-[var(--accent-green-soft)] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold text-[var(--accent-green)]">
                       {hud.tetrises} Tetris
                     </span>
                   </div>
@@ -2058,12 +2058,12 @@ export function TetrisGame() {
                           }}
                         />
                       </div>
-                      <p className="mt-1 font-mono-tech text-xs text-[var(--accent-orange)]">
+                      <p className="mt-1 font-mono-tech text-[10px] text-[var(--accent-orange)]">
                         Row push {Math.round(hud.garbageProgress * 100)}%
                       </p>
                     </div>
                   ) : (
-                    <p className="mt-2 font-mono-tech text-xs text-[var(--ink-muted)]">
+                    <p className="mt-2 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
                       Floor: Steady
                     </p>
                   )}
@@ -2075,14 +2075,14 @@ export function TetrisGame() {
             <div className="flex flex-col gap-3 sm:col-span-5">
               <div className="rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3.5 shadow-[0_3px_0_var(--border-ink)]">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-xs font-bold tracking-wider text-[#CBD3DF] uppercase">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#CBD3DF] uppercase">
                     Hold Slot
                   </span>
                   <button
                     type="button"
                     onClick={() => holdCurrentPiece()}
                     disabled={!rules.holdEnabled || !hud.canHold || status !== "playing"}
-                    className="rounded-md border border-[#334158] bg-[#1E2736] px-2 py-0.5 font-mono-tech text-xs font-bold text-[#EA8343] hover:border-[#EA8343] disabled:opacity-50"
+                    className="rounded-md border border-[#334158] bg-[#1E2736] px-2 py-0.5 font-mono-tech text-[10px] font-bold text-[#EA8343] hover:border-[#EA8343] disabled:opacity-50"
                   >
                     {rules.holdEnabled ? "C / Tap" : "LOCKED"}
                   </button>
@@ -2091,7 +2091,7 @@ export function TetrisGame() {
                   {rules.holdEnabled ? (
                     <MiniPiecePreview kind={hud.holdPiece} />
                   ) : (
-                    <span className="font-mono-tech text-xs text-[#9BA6B8]">
+                    <span className="font-mono-tech text-[10px] text-[#9BA6B8]">
                       HOLD DISABLED
                     </span>
                   )}
@@ -2100,10 +2100,10 @@ export function TetrisGame() {
 
               <div className="flex-1 rounded-2xl border-2 border-[var(--border-ink)] bg-[#151A22] p-3.5 shadow-[0_3px_0_var(--border-ink)]">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-xs font-bold tracking-wider text-[#CBD3DF] uppercase">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#CBD3DF] uppercase">
                     Up Next
                   </span>
-                  <span className="font-mono-tech text-xs text-[#9BA6B8]">
+                  <span className="font-mono-tech text-[10px] text-[#9BA6B8]">
                     Queue (3)
                   </span>
                 </div>
@@ -2138,7 +2138,7 @@ export function TetrisGame() {
                 />
                 <span>Game Modes &amp; Rules</span>
               </p>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-green-soft)] px-2.5 py-1 font-mono-tech text-xs font-bold text-[var(--accent-green)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-green-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-bold text-[var(--accent-green)]">
                 Multiplier {ruleMultiplier.toFixed(2)}x
               </span>
             </div>
@@ -2174,7 +2174,7 @@ export function TetrisGame() {
                         <span>{preset.label}</span>
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 font-mono-tech text-xs font-bold ${
+                        className={`rounded-full px-2 py-0.5 font-mono-tech text-[10px] font-bold ${
                           isSelected
                             ? "bg-[var(--accent-green-soft)] text-[var(--accent-green)]"
                             : "bg-[var(--bg-surface)] text-[var(--ink-muted)]"
@@ -2183,7 +2183,7 @@ export function TetrisGame() {
                         {boost}x
                       </span>
                     </div>
-                    <p className="mt-1.5 pl-4 text-xs leading-snug text-[var(--ink-secondary)]">
+                    <p className="mt-1.5 pl-4 text-[11px] leading-snug text-[var(--ink-secondary)]">
                       {preset.description}
                     </p>
                   </button>
@@ -2195,7 +2195,7 @@ export function TetrisGame() {
             <div className="mt-4 grid gap-4 border-t border-[var(--border-soft)] pt-4 sm:grid-cols-2">
               <div className="space-y-3">
                 <div>
-                  <p className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                  <p className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                     Start Level
                   </p>
                   <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-xl bg-[var(--bg-beige)] p-1">
@@ -2207,7 +2207,7 @@ export function TetrisGame() {
                           type="button"
                           onClick={() => updateCustomRule("startLevel", lv)}
                           aria-pressed={active}
-                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-xs font-bold transition-all ${
+                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-[11px] font-bold transition-all ${
                             active
                               ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
                               : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
@@ -2221,7 +2221,7 @@ export function TetrisGame() {
                 </div>
 
                 <div>
-                  <p className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                  <p className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                     Rising Rows
                   </p>
                   <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-beige)] p-1">
@@ -2241,7 +2241,7 @@ export function TetrisGame() {
                             updateCustomRule("garbageIntervalSec", opt.val)
                           }
                           aria-pressed={active}
-                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-xs font-bold transition-all ${
+                          className={`min-h-[34px] touch-manipulation rounded-lg font-mono-tech text-[11px] font-bold transition-all ${
                             active
                               ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
                               : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"

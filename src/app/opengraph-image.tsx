@@ -49,7 +49,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            BITS Pilani CS &apos;27 · B.E. Computer Science
+            BITS Pilani CS &apos;27 · May &apos;27 Grad
           </div>
           <div
             style={{
@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            PRODUCT · APM · GROWTH · GTM · FOUNDER&apos;S OFFICE
+            PRODUCT / GTM / ANALYTICS
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export default function OpenGraphImage() {
             color: "#3F3F46",
           }}
         >
-          <span>+11% SU App Repeat Txns · ₹12 Cr+ Yearly Volume · ₹7L BOSM</span>
+          <span>₹12 Cr+ SU App · 42.4M Events · 16,000+ Schools · ₹7L BOSM</span>
           <span style={{ fontWeight: 700, color: "#09090B" }}>
             {displayHost}
           </span>

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { profileConfig, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/profile";
+import { profileConfig, SITE_DESCRIPTION, SITE_URL } from "@/data/profile";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { TargetCursor } from "@/components/TargetCursor";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -34,7 +34,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bhavya-de
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_TITLE,
+    default: `${profileConfig.name} | Product & GTM Portfolio`,
     template: `%s | ${profileConfig.name}`,
   },
   description: sharedDescription,
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: `${profileConfig.name} | bhavya.me`,
-    title: SITE_TITLE,
+    title: `${profileConfig.name} | Product & GTM Portfolio`,
     description: sharedDescription,
     images: [
       {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: `${profileConfig.name} | Product & GTM Portfolio`,
     description: sharedDescription,
     images: ["/opengraph-image"],
   },
@@ -116,7 +116,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ThemeProvider>
-          <AnalyticsTracker />
+          <TargetCursor />
           {children}
         </ThemeProvider>
         {(process.env.VERCEL === "1" ||

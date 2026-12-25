@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import type { CaseStudyItem } from "@/data/projects";
+import { CaseStudyVisual } from "./CaseStudyVisual";
 
 export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
   const [mediaSelection, setMediaSelection] = useState<{
@@ -18,24 +19,32 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
       ? project.media[activeMediaIdx] ?? project.media[0]
       : null;
 
-  if (!activeMedia) return null;
+  if (!activeMedia) {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-beige)]">
+        <div className="h-44 w-full sm:h-48">
+          <CaseStudyVisual visualType={project.visualType} />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <figure className="my-8">
-      <div className="relative h-[260px] w-full overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff] sm:h-[400px]">
+    <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-3">
+      <div className="relative h-[240px] w-full overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[#ffffff] sm:h-[340px]">
         <Image
           src={activeMedia.src}
           alt={activeMedia.alt}
           fill
-          loading="lazy"
+          loading="eager"
           decoding="async"
-          sizes="(max-width: 960px) 94vw, 896px"
-          className="object-contain p-2"
+          sizes="(max-width: 900px) 92vw, 820px"
+          className="object-contain p-1"
         />
       </div>
-      <figcaption className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mt-2.5 px-1 text-xs font-medium text-[var(--ink-secondary)]">
         {activeMedia.caption}
-      </figcaption>
+      </p>
       {project.media.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {project.media.map((item, idx) => {
@@ -51,10 +60,10 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
                     index: idx,
                   })
                 }
-                className={`min-h-[44px] rounded-lg border px-4 font-mono-tech text-xs font-semibold transition-colors duration-150 ${
+                className={`rounded-lg border px-2.5 py-1 font-mono-tech text-[11px] font-semibold transition-colors ${
                   isSelected
                     ? "border-[var(--cta-primary)] bg-[var(--cta-primary)] text-[var(--cta-primary-text)]"
-                    : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]"
+                    : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]"
                 }`}
               >
                 Chart {idx + 1}
@@ -63,6 +72,6 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
           })}
         </div>
       )}
-    </figure>
+    </div>
   );
 }
