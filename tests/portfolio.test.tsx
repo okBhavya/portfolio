@@ -91,7 +91,7 @@ describe("Bhavya Gupta Product & GTM Portfolio", () => {
     ).toHaveAttribute("href", "/projects/customer-intelligence");
 
     expect(projects).toHaveLength(4);
-    expect(experiences).toHaveLength(4);
+    expect(experiences).toHaveLength(5);
     expect(SITE_URL).toBe("https://www.bhavya.me");
   });
 

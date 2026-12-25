@@ -110,6 +110,35 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
+    id: "lemici",
+    section: "internships",
+    organization: "LeMiCi IQ",
+    shortOrg: "LeMiCi IQ",
+    role: "Product Management Intern",
+    period: "Nov 2025 – Dec 2025",
+    location: "Investor Matching",
+    impactTag: "PRDs & Experimentation",
+    accent: "amber",
+    summary:
+      "Owned investor-matching PRDs, analyzed funding rounds to shape LLM-powered matching requirements, and validated rankings with time-aware backtesting.",
+    achievements: [
+      "Owned investor-matching PRDs; A/B tested 83 users, lifting task completion ~25% via discovery flows.",
+      "Analyzed 1,518 funding rounds, mapping ~3,170 investors to guide LLM-powered matching requirements.",
+      "Benchmarked 3 competitors; built time-aware backtesting with sourced deal data to validate rankings.",
+    ],
+    metrics: [
+      { value: 25, prefix: "~", suffix: "%", label: "Task completion lift" },
+      { value: 83, label: "Users A/B tested" },
+      { value: 1518, label: "Funding rounds analyzed" },
+    ],
+    tags: [
+      "PRDs",
+      "A/B Testing",
+      "Discovery Flows",
+      "LLM Matching",
+    ],
+  },
+  {
     id: "kite",
     section: "internships",
     organization: "KITE (Kerala Infrastructure and Technology for Education)",
