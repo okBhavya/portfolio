@@ -180,7 +180,7 @@ export default async function ProjectCaseStudyPage({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-beige)] px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]"
+                  className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-beige)] px-2.5 py-0.5 font-mono-tech text-xs font-medium text-[var(--ink-secondary)]"
                 >
                   {tag}
                 </span>
@@ -198,7 +198,7 @@ export default async function ProjectCaseStudyPage({
             <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:grid-cols-2 lg:grid-cols-4">
               {metaItems.map((item) => (
                 <div key={item.label}>
-                  <dt className="font-mono-tech text-[10px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                  <dt className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                     {item.label}
                   </dt>
                   <dd className="mt-1 text-xs font-semibold leading-snug text-[var(--ink-primary)]">
@@ -222,7 +222,7 @@ export default async function ProjectCaseStudyPage({
                     {m.label}
                   </p>
                   {m.context && (
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--ink-muted)]">
+                    <p className="mt-1 text-xs leading-snug text-[var(--ink-muted)]">
                       {m.context}
                     </p>
                   )}
@@ -237,7 +237,7 @@ export default async function ProjectCaseStudyPage({
             {/* 4-Stage GTM Breakdown */}
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
-                <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                   01 · Context &amp; Problem
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -245,7 +245,7 @@ export default async function ProjectCaseStudyPage({
                 </p>
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
-                <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
+                <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-blue)] uppercase">
                   02 · What I Found
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -253,7 +253,7 @@ export default async function ProjectCaseStudyPage({
                 </p>
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-paper)] p-4 sm:p-5">
-                <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
                   03 · What I Built &amp; Ran
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -261,7 +261,7 @@ export default async function ProjectCaseStudyPage({
                 </p>
               </section>
               <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--accent-green-soft)]/50 p-4 sm:p-5">
-                <h2 className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                <h2 className="font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
                   04 · Results
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -373,7 +373,7 @@ export default async function ProjectCaseStudyPage({
               href={`/projects/${prevProject.slug}`}
               className="saas-card saas-card-interactive group flex flex-col justify-between rounded-2xl p-4 sm:p-5"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                 <ArrowLeft
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
                   aria-hidden="true"
@@ -389,7 +389,7 @@ export default async function ProjectCaseStudyPage({
               href={`/projects/${nextProject.slug}`}
               className="saas-card saas-card-interactive group flex flex-col justify-between rounded-2xl p-4 text-left sm:p-5 sm:text-right"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase sm:justify-end">
+              <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase sm:justify-end">
                 <span>Next case study</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"

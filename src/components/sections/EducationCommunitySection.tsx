@@ -41,7 +41,7 @@ export const EducationCommunitySection = React.memo(
                     className="h-14 w-14 shrink-0 rounded-full object-contain"
                   />
                   <div>
-                    <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--accent-green)] uppercase">
+                    <span className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
                       Education
                     </span>
                     <h3 className="font-display mt-1 text-lg font-bold text-[var(--ink-primary)]">
@@ -77,7 +77,7 @@ export const EducationCommunitySection = React.memo(
                     className="h-14 w-14 shrink-0 rounded-full object-contain"
                   />
                   <div>
-                    <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--accent-blue)] uppercase">
+                    <span className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-blue)] uppercase">
                       Community
                     </span>
                     <h3 className="font-display mt-1 text-lg font-bold text-[var(--ink-primary)]">

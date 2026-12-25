@@ -9,7 +9,7 @@ import {
   LinkedInIcon,
 } from "@/components/SocialIcons";
 import {
-  buildGmailComposeHref,
+  buildMailtoHref,
   profileConfig,
   type ProofMetric,
 } from "@/data/profile";
@@ -37,10 +37,10 @@ function ProofMetricCard({
         />
       </div>
       <div className="mt-3">
-        <p className="text-xs font-semibold leading-snug text-[var(--ink-primary)]">
+        <p className="text-sm font-semibold leading-snug text-[var(--ink-primary)]">
           {metric.label}
         </p>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--ink-muted)]">
+        <p className="mt-0.5 text-xs leading-snug text-[var(--ink-muted)]">
           {metric.detail}
         </p>
       </div>
@@ -74,7 +74,7 @@ export const HeroSection = React.memo(function HeroSection() {
   const linkedin = profileConfig.socials.find((s) => s.id === "linkedin");
   const instagram = profileConfig.socials.find((s) => s.id === "instagram");
   const github = profileConfig.socials.find((s) => s.id === "github");
-  const gmailHref = buildGmailComposeHref();
+  const emailHref = buildMailtoHref();
 
   const heroLogos = [
     {
@@ -102,7 +102,7 @@ export const HeroSection = React.memo(function HeroSection() {
       id: "email",
       label: `Email Bhavya Gupta (${profileConfig.email})`,
       title: `Email (${profileConfig.email})`,
-      href: gmailHref,
+      href: emailHref,
       Icon: Mail,
     },
   ];

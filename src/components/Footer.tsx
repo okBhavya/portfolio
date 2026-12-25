@@ -65,7 +65,7 @@ export const Footer = React.memo(function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--border-soft)] pt-4 pr-16 font-mono-tech text-[11px] text-[var(--ink-muted)] sm:pr-14">
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--border-soft)] pt-4 pr-16 font-mono-tech text-xs text-[var(--ink-muted)] sm:pr-14">
           <span>
             &copy; {currentYear} {profileConfig.name}.
           </span>

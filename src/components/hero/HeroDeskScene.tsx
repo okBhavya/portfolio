@@ -322,7 +322,7 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
       onPointerLeave={resetPointer}
     >
       <div className="mb-2 flex items-center justify-center">
-        <p className="inline-flex cursor-default items-center gap-2 px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]">
+        <p className="inline-flex cursor-default items-center gap-2 px-2 py-0.5 font-mono-tech text-xs font-medium text-[var(--ink-secondary)]">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]"
@@ -332,13 +332,13 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
           </span>
           <span
             aria-hidden="true"
-            className="hidden text-[10.5px] text-[var(--ink-muted)] sm:inline"
+            className="hidden text-xs text-[var(--ink-muted)] sm:inline"
           >
             · hover or click desk items
           </span>
           <span
             aria-hidden="true"
-            className="text-[10.5px] text-[var(--ink-muted)] sm:hidden"
+            className="text-xs text-[var(--ink-muted)] sm:hidden"
           >
             · tap items
           </span>
@@ -706,7 +706,7 @@ export const HeroDeskScene = React.memo(function HeroDeskScene() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--accent-green)] uppercase">
+                <p className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-green)] uppercase">
                   {activePopover.handNote}
                 </p>
                 <h3 className="font-display mt-0.5 text-lg font-bold text-[var(--ink-primary)]">

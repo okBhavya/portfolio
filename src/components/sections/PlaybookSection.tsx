@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,17 +12,11 @@ import {
 } from "lucide-react";
 import { capabilityColumns } from "@/data/skills";
 import { suttProductPlaybook } from "@/data/experience";
-import { projects, type CaseStudyItem } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { SectionReveal } from "@/components/SectionReveal";
 import { useDeskTheme } from "@/components/ThemeProvider";
 
-interface PlaybookSectionProps {
-  onOpenProject: (project: CaseStudyItem) => void;
-}
-
-export const PlaybookSection = React.memo(function PlaybookSection({
-  onOpenProject,
-}: PlaybookSectionProps) {
+export const PlaybookSection = React.memo(function PlaybookSection() {
   const { theme } = useDeskTheme();
   const isNight = theme === "night";
   const [selectedCohortId, setSelectedCohortId] = useState<string>(
@@ -89,7 +84,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                   <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8">
                     <div>
                       <p
-                        className={`font-mono-tech text-[11px] font-bold tracking-wider uppercase ${
+                        className={`font-mono-tech text-xs font-bold tracking-wider uppercase ${
                           isEmerald
                             ? "text-[var(--accent-green)]"
                             : "text-[var(--accent-blue)]"
@@ -132,19 +127,18 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                     </div>
 
                     <div className="mt-6 flex min-h-[56px] flex-wrap content-start items-center gap-2 border-t border-[var(--border-ink)]/65 pt-4">
-                      <span className="font-mono-tech text-[10.5px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                      <span className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                         Proven in
                       </span>
                       {matchedProjects.map((proj) => (
-                        <button
+                        <Link
                           key={proj.id}
-                          type="button"
-                          onClick={() => onOpenProject(proj)}
+                          href={`/projects/${proj.slug}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-ink)]/60 bg-[var(--bg-surface)]/90 px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-ink)] hover:text-[var(--accent-green)]"
                         >
                           <span>{proj.shortTitle}</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -194,7 +188,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
                     }`}
                   >
                     <span
-                      className={`block font-mono-tech text-[10px] font-semibold tracking-wider uppercase ${
+                      className={`block font-mono-tech text-xs font-semibold tracking-wider uppercase ${
                         active
                           ? "text-[var(--accent-green)]"
                           : "text-[var(--ink-muted)]"
@@ -214,10 +208,10 @@ export const PlaybookSection = React.memo(function PlaybookSection({
             <div className="grid divide-y divide-[var(--border-soft)] md:grid-cols-3 md:divide-x md:divide-y-0">
               <div className="p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                  <span className="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-muted)] uppercase">
                     01 · Cohort Signal
                   </span>
-                  <span className="rounded-full border border-[var(--border-soft)] bg-[var(--bg-beige)] px-2.5 py-0.5 font-mono-tech text-[10.5px] font-semibold text-[var(--ink-secondary)]">
+                  <span className="rounded-full border border-[var(--border-soft)] bg-[var(--bg-beige)] px-2.5 py-0.5 font-mono-tech text-xs font-semibold text-[var(--ink-secondary)]">
                     {selectedCohort.share}
                   </span>
                 </div>
@@ -232,7 +226,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
 
               <div className="p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-green)] uppercase">
+                  <span className="font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
                     02 · Lifecycle Lever
                   </span>
                   <ArrowRight
@@ -250,7 +244,7 @@ export const PlaybookSection = React.memo(function PlaybookSection({
               </div>
 
               <div className="p-6 sm:p-7">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-blue)] uppercase">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-blue)] uppercase">
                   <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>03 · Experiment Hypothesis</span>
                 </span>

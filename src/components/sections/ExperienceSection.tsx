@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { Briefcase, Users } from "lucide-react";
 import { experiences, type ExperienceItem } from "@/data/experience";
-import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { SectionReveal } from "@/components/SectionReveal";
 
 type ExperienceTabId = "internships" | "leadership";
@@ -105,7 +104,7 @@ export const ExperienceSection = React.memo(function ExperienceSection() {
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{label}</span>
                     <span
-                      className={`font-mono-tech text-[11px] ${
+                      className={`font-mono-tech text-xs ${
                         isSelected ? "opacity-80" : "text-[var(--ink-muted)]"
                       }`}
                     >
@@ -168,14 +167,13 @@ export const ExperienceSection = React.memo(function ExperienceSection() {
                               }
                             >
                               <div
-                                className={`font-mono-tech text-xl font-extrabold tracking-tight sm:text-2xl ${tone.stat}`}
+                                className={`font-mono-tech text-xl font-extrabold tracking-tight tabular-nums sm:text-2xl ${tone.stat}`}
                               >
-                                <AnimatedCounter
-                                  value={metric.value}
-                                  prefix={metric.prefix}
-                                  suffix={metric.suffix}
-                                  decimals={metric.decimals}
-                                />
+                                {metric.prefix ?? ""}
+                                {metric.decimals
+                                  ? metric.value.toFixed(metric.decimals)
+                                  : Math.round(metric.value).toLocaleString("en-IN")}
+                                {metric.suffix ?? ""}
                               </div>
                               <div className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
                                 {metric.label}
@@ -208,7 +206,7 @@ export const ExperienceSection = React.memo(function ExperienceSection() {
                         {exp.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]"
+                            className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tech text-xs font-medium text-[var(--ink-secondary)]"
                           >
                             {tag}
                           </span>

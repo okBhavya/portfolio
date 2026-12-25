@@ -60,7 +60,7 @@ export function ProjectMediaGallery({ project }: { project: CaseStudyItem }) {
                     index: idx,
                   })
                 }
-                className={`rounded-lg border px-2.5 py-1 font-mono-tech text-[11px] font-semibold transition-colors ${
+                className={`rounded-lg border px-2.5 py-1 font-mono-tech text-xs font-semibold transition-colors ${
                   isSelected
                     ? "border-[var(--cta-primary)] bg-[var(--cta-primary)] text-[var(--cta-primary-text)]"
                     : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]"

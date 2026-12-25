@@ -7,7 +7,7 @@ import { SectionReveal } from "@/components/SectionReveal";
 
 function TetrisLoadingShell() {
   return (
-    <div className="saas-card flex min-h-[580px] flex-col items-center justify-center rounded-2xl bg-[var(--bg-paper)] p-6 text-center">
+    <div className="saas-card flex min-h-[820px] flex-col items-center justify-center rounded-2xl bg-[var(--bg-paper)] p-6 text-center">
       <p className="font-mono-tech text-xs font-bold tracking-wider text-[var(--accent-green)] uppercase">
         Interactive Playground
       </p>

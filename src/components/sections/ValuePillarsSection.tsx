@@ -77,7 +77,7 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
 
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                      <span className="font-mono-tech text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
                         {pillar.eyebrow}
                       </span>
                       <Icon
@@ -98,7 +98,7 @@ export const ValuePillarsSection = React.memo(function ValuePillarsSection() {
                     {pillar.proofTags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]"
+                        className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-tech text-xs font-medium text-[var(--ink-secondary)]"
                       >
                         {tag}
                       </span>

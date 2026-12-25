@@ -184,24 +184,18 @@ export const profileConfig: ProfileConfig = {
       id: "email",
       label: "Email",
       handle: "f20230494@pilani.bits-pilani.ac.in",
-      href: "https://mail.google.com/mail/?view=cm&fs=1&to=f20230494@pilani.bits-pilani.ac.in",
+      href: "mailto:f20230494@pilani.bits-pilani.ac.in",
       description:
         "Best way to reach me about Product, GTM, Growth, or FDE roles.",
     },
   ],
 };
 
-export function buildGmailComposeHref(
+export function buildMailtoHref(
   email: string = profileConfig.email,
-  subject = "",
-  body = ""
+  subject = ""
 ): string {
-  const params = new URLSearchParams({
-    view: "cm",
-    fs: "1",
-    to: email,
-  });
-  if (subject.trim()) params.set("su", subject.trim().slice(0, 120));
-  if (body.trim()) params.set("body", body.trim().slice(0, 1200));
-  return `https://mail.google.com/mail/?${params.toString()}`;
+  if (!subject.trim()) return `mailto:${email}`;
+  const params = new URLSearchParams({ subject: subject.trim().slice(0, 120) });
+  return `mailto:${email}?${params.toString()}`;
 }
